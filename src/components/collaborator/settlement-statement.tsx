@@ -59,7 +59,7 @@ export function SettlementStatement({
           <Row label="TVA 21%" value={-r.vat} />
           <Row label="Taxe OCPI plătite" value={-r.ocpiCosts} />
           <Row label="Comisioane plată cu cardul (Stripe)" value={-r.stripeFees} />
-          {r.otherCosts > 0 && <Row label="Reclamă" value={-r.otherCosts} />}
+          {r.otherCosts > 0 && <Row label="Reclamă, găzduire, domenii, programe" value={-r.otherCosts} />}
           <Row label="Profit" value={r.grossProfit} strong />
           <Row label="Impozite firmă (16% profit + 16% dividende)" value={-(r.profitTax + r.dividendTax)} />
           <Row label="De împărțit" value={r.distributable} strong />

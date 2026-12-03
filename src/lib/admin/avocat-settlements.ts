@@ -46,7 +46,12 @@ export const AVOCAT_SETTLEMENTS: AvocatSettlement[] = [
   {
     month: '2026-10', positions: 99, servicesTotal: 30924.92, onorarii: 1470, facturaLunara: 1250, transfer: 957.44,
     splitRaul: 55, checkedOn: '2026-11-03', paid: false,
-    note: 'Toate 4 platformele; include o comandă prin proformă scăpată din septembrie și o apostilă plătită ca extra. Fără reclamă.',
+    note: 'Toate 4 platformele; include o comandă prin proformă scăpată din septembrie și o apostilă plătită ca extra. Fără reclamă. Plătite factura lunară și transferul; rămâne de plătit factura de onorarii 1.470 (Raul, 03.12.2026).',
+  },
+  {
+    month: '2026-11', positions: 93, servicesTotal: 31553.89, onorarii: 1395, facturaLunara: 1250, transfer: 678.53,
+    splitRaul: 55, checkedOn: '2026-12-03', paid: false,
+    note: 'Cheltuieli: angajați 12.000, programe 1.000, contabilitate 1.500, reclamă cazier fiscal 377. Celibat E-260711-TFVDH (decontat în iulie): partea cabinetului din retur 488,60 și din disputa bancară 751,33; dacă disputa se câștigă (decizie până pe 06.01.2027), 751,33 revin în decontul următor.',
   },
 ];
 

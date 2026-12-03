@@ -4,7 +4,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { requirePermission, getCollaboratorServices } from '@/lib/admin/permissions';
 import { formatPersonName } from '@/lib/format/person-name';
 import { buildMonthlyStatement, bucharestMonth } from '@/lib/collaborator/statement';
-import { computeSettlementBreakdown, sumAncpiCosts, hasAncpiFeeRow, platformCostForRange, estimatePendingOcpi, SETTLEMENT_PERIOD_START } from '@/lib/collaborator/settlement';
+import { computeSettlementBreakdown, sumAncpiCosts, hasAncpiFeeRow, platformCostForRange, estimatePendingOcpi, SETTLEMENT_PERIOD_START, withFixedMonthlyCosts } from '@/lib/collaborator/settlement';
 
 /**
  * Orders handled by a collaborator (across all their assigned services), with a
@@ -168,7 +168,10 @@ export async function GET(request: NextRequest) {
         .from('collaborator_period_costs')
         .select('amount_ron, period_start')
         .eq('collaborator_id', collaboratorId);
-      costRowsAll = (costRows ?? []) as Array<{ amount_ron: number; period_start: string }>;
+      costRowsAll = withFixedMonthlyCosts(
+        (costRows ?? []) as Array<{ amount_ron: number; period_start: string }>,
+        bucharestMonth(new Date().toISOString())
+      );
       for (const c of costRowsAll) {
         if (/^\d{4}-\d{2}$/.test(month) && !c.period_start.startsWith(month)) continue;
         periodCosts += Number(c.amount_ron) || 0;

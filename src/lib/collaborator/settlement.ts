@@ -43,6 +43,32 @@ export const PROFIT_SPLIT = 0.5;
  */
 export const PLATFORM_COST_PER_MONTH = 0;
 
+/**
+ * Fixed monthly cost the shared area carries from November 2026 on:
+ * hosting, domains and software (Raul, 03.12.2026: „500 lei în fiecare lună,
+ * nu putem ține noi tot"). Earlier months stay as settled.
+ */
+export const FIXED_MONTHLY_COST = { fromMonth: '2026-11', amountRon: 500, label: 'Găzduire, domenii, programe' } as const;
+
+/**
+ * Period cost rows plus one synthetic FIXED_MONTHLY_COST row per month from
+ * `fromMonth` through `untilMonth` (YYYY-MM, inclusive).
+ */
+export function withFixedMonthlyCosts<T extends { amount_ron: number; period_start: string }>(
+  rows: T[],
+  untilMonth: string
+): Array<{ amount_ron: number; period_start: string }> {
+  const out: Array<{ amount_ron: number; period_start: string }> = [...rows];
+  let [y, m] = FIXED_MONTHLY_COST.fromMonth.split('-').map(Number);
+  const [uy, um] = untilMonth.split('-').map(Number);
+  while (y! < uy! || (y === uy && m! <= um!)) {
+    out.push({ amount_ron: FIXED_MONTHLY_COST.amountRon, period_start: `${y}-${String(m).padStart(2, '0')}-01` });
+    m = m! + 1;
+    if (m > 12) { m = 1; y = y! + 1; }
+  }
+  return out;
+}
+
 /** Prima comandă plătită pe serviciile lui — începutul colaborării. */
 export const SETTLEMENT_PERIOD_START = '2026-07-07T00:00:00.000Z';
 

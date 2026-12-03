@@ -10,6 +10,7 @@ import {
   sumAncpiCosts,
   hasAncpiFeeRow,
   platformCostForRange,
+  withFixedMonthlyCosts,
   pendingOcpiSummary,
   averageOcpiBySlug,
   estimateOrderOcpi,
@@ -177,10 +178,14 @@ export async function GET(request: NextRequest) {
     const commissionTotal = billable.reduce((s: number, o: any) => s + o.commission, 0);
     const platformCost = platformCostForRange(start, end ?? new Date().toISOString());
     // Cheltuielile de perioadă (reclamă etc.) — transparente și pentru el.
-    const { data: periodCostRows } = await admin
+    const { data: storedCostRows } = await admin
       .from('collaborator_period_costs')
       .select('amount_ron, period_start')
       .eq('collaborator_id', collaboratorId);
+    const periodCostRows = withFixedMonthlyCosts(
+      (storedCostRows ?? []) as Array<{ amount_ron: number; period_start: string }>,
+      bucharestMonth(new Date().toISOString())
+    );
     const statement = month === 'all'
       ? null
       : buildMonthlyStatement(
