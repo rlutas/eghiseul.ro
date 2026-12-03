@@ -1,4 +1,5 @@
 import type { MonthlyStatement } from '@/lib/collaborator/statement';
+import { FIXED_MONTHLY_COST } from '@/lib/collaborator/settlement';
 
 /**
  * The monthly settlement statement, the same for the collaborator portal and
@@ -44,6 +45,8 @@ export function SettlementStatement({
   const collaboratorLabel = you ? 'Tu' : 'Mircea';
   const ownerLabel = you ? 'eGhiseul' : 'Raul';
   const fmtDate = (d: string) => new Date(d).toLocaleDateString('ro-RO');
+  const fixedCost = s.month >= FIXED_MONTHLY_COST.fromMonth ? Math.min(FIXED_MONTHLY_COST.amountRon, r.otherCosts) : 0;
+  const adsCost = Math.round((r.otherCosts - fixedCost) * 100) / 100;
 
   return (
     <div className="mb-6 grid gap-4 lg:grid-cols-2">
@@ -59,7 +62,18 @@ export function SettlementStatement({
           <Row label="TVA 21%" value={-r.vat} />
           <Row label="Taxe OCPI plătite" value={-r.ocpiCosts} />
           <Row label="Comisioane plată cu cardul (Stripe)" value={-r.stripeFees} />
-          {r.otherCosts > 0 && <Row label="Reclamă, găzduire, domenii, programe" value={-r.otherCosts} />}
+          {fixedCost > 0 && (
+            <>
+              <Row label="Costuri comune ale platformei (500 lei pe lună)" value={-fixedCost} />
+              <p className="pb-1.5 pl-4 text-xs text-slate-500">
+                Găzduire și servere, email, domenii, programe și AI (inclusiv preluarea automată a datelor din acte),
+                trimiterea emailurilor către clienți, unelte de reclamă. Firma plătește în total mult mai mult pe lună;
+                zona imobiliară poartă doar 500 de lei. Se scad înainte de împărțire, deci fiecare parte suportă
+                jumătate (~176 de lei după impozite).
+              </p>
+            </>
+          )}
+          {adsCost > 0 && <Row label="Reclamă" value={-adsCost} />}
           <Row label="Profit" value={r.grossProfit} strong />
           <Row label="Impozite firmă (16% profit + 16% dividende)" value={-(r.profitTax + r.dividendTax)} />
           <Row label="De împărțit" value={r.distributable} strong />

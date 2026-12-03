@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Download, Users, ClipboardList, Wallet, Receipt, ListChecks, Eye, FileSpreadsheet, Plus, X, Loader2, Lock } from 'lucide-react';
 import { useAdminPermissions } from '@/hooks/use-admin-permissions';
 import { findStatusLabel } from '@/lib/admin/status-options';
-import { AVOCAT_SETTLEMENTS, settlementTotal } from '@/lib/admin/avocat-settlements';
+import { AVOCAT_SETTLEMENTS, settlementTotal, settlementOutstanding } from '@/lib/admin/avocat-settlements';
 
 interface Collaborator {
   id: string;
@@ -567,6 +567,8 @@ const dataRo = (d: string) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4
 function AvocatSettlementsHistory() {
   const lei = (n: number) => n.toLocaleString('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const rows = [...AVOCAT_SETTLEMENTS].reverse();
+  const owed = rows.map((s) => ({ s, o: settlementOutstanding(s) })).filter((x) => x.o.amount > 0);
+  const owedTotal = owed.reduce((sum, x) => sum + x.o.amount, 0);
   return (
     <div className="mb-6 rounded-xl border border-slate-200 bg-white">
       <div className="border-b border-slate-100 px-4 py-3">
@@ -608,7 +610,11 @@ function AvocatSettlementsHistory() {
                   <td className="px-3 py-2 text-right text-slate-700">{lei(s.transfer)}</td>
                   <td className="px-3 py-2 text-right font-semibold text-slate-900">{lei(settlementTotal(s))}</td>
                   <td className="px-3 py-2">
-                    {s.paid ? (
+                    {s.unpaid && settlementOutstanding(s).amount > 0 ? (
+                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
+                        De plătit {lei(settlementOutstanding(s).amount)} ({settlementOutstanding(s).parts.join(', ')})
+                      </span>
+                    ) : s.paid ? (
                       <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">Plătit{s.paidOn ? ` ${dataRo(s.paidOn)}` : ''}</span>
                     ) : (
                       <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-700">
@@ -620,6 +626,17 @@ function AvocatSettlementsHistory() {
               );
             })}
           </tbody>
+          {owed.length > 0 && (
+            <tfoot className="border-t border-slate-200 bg-amber-50/50">
+              <tr>
+                <td colSpan={6} className="px-3 py-2 text-right text-xs text-slate-600">
+                  Rămas de plătit cabinetului: {owed.map((x) => `${lunaRo(x.s.month)} ${lei(x.o.amount)}`).join(' + ')}
+                </td>
+                <td className="px-3 py-2 text-right font-semibold text-amber-800">{lei(owedTotal)}</td>
+                <td />
+              </tr>
+            </tfoot>
+          )}
         </table>
       </div>
     </div>

@@ -12,6 +12,7 @@
 - **De plătit acum: 655,37 lei pentru fiecare parte.** Taxele OCPI întârziate au coborât octombrie la 1.114,95 lei, deci s-au plătit 46,05 lei în plus, iar suma asta se scade din noiembrie.
 - Topograful facturează comisionul pe noiembrie, 60 de lei (4 comenzi × 15, TVA inclus), și primește 595,37 lei prin transfer.
 - Două comenzi de pe standby n-au încă taxa OCPI trecută (~47 de lei). Intră singure în decontul pe decembrie.
+- În decont, cei 500 de lei apar pe un rând separat, „Costuri comune ale platformei”, cu explicația: găzduire și servere, email, domenii, programe și AI, trimiterea emailurilor, unelte de reclamă. Se scad înainte de împărțire, deci fiecare parte suportă jumătate. Reclama apare separat.
 - În portal, la „Decont lunar”, octombrie apare plătit, iar noiembrie arată suma de mai sus.
 
 ---
