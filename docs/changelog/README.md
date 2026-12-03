@@ -4,6 +4,7 @@
  
  | Data | Ce s-a livrat | Detalii |
  |---|---|---|
+| 2026-12-03 | ✅ **Decont topograf: octombrie plătit, noiembrie calculat** — `DISTRIBUTIONS` #3 (1.161/parte); noiembrie 877,82/parte, de plătit 831,77 (−46,05 corecție octombrie), comision 60 + transfer 771,77 | [2026-12-03-decont-topograf-noiembrie.md](2026-12-03-decont-topograf-noiembrie.md) |
 | 2026-11-26 | 🟣 **Documente de semnat după comandă (cerere arhivă OCPI + convenție)** — migrarea 207 `order_signature_requests`, șabloane `cerere-arhiva-ocpi`/`conventie-semnare`, compozitor în admin + portal topograf, card client cu semnătură pe ecran și cerere de buletin, PDF-uri semnate în `order_documents` | [2026-11-26-documente-de-semnat.md](2026-11-26-documente-de-semnat.md) |
 | 2026-11-25 | 🔴 **Portal topograf: mesaj pe comanda greșită** — banda cu destinatarul, confirmare la trimitere, avertisment pe comenzi închise (`OrderMessagesPanel.recipient`) | [2026-11-25-portal-topograf-mesaj-pe-comanda-gresita.md](2026-11-25-portal-topograf-mesaj-pe-comanda-gresita.md) |
 | 2026-11-25 | ✅ **certificat-constatator-express.ro: primul ghid (valabilitate) + audit** — `published: true` pe valabilitate, „Ghiduri” în nav, `/ghiduri/` în sitemap, link din pagina principală; fraza falsă „formularul recunoaște PFA” scoasă; ghidul PFA corectat (PFA/II/IF pe persoană fizică după CNP, apar și funcțiile din trecut) și publicat; audit GSC/tehnic/similaritate | [2026-11-25-constatator-primul-ghid-audit.md](2026-11-25-constatator-primul-ghid-audit.md) |

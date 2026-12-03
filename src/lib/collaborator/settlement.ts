@@ -89,6 +89,20 @@ export const DISTRIBUTIONS = [
     collaboratorInvoicedRon: 180,
     reference: 'docs/changelog/2026-10-06-decont-mircea-taxe-si-plati.md',
   },
+  {
+    // October, settled as verified on 03.11 (1.161 per side): commission
+    // invoice Mirandsof SM 162 = 135 (9 × 15, VAT included, paid 03.11 from
+    // the company account) + transfer 1.026. Raul confirmed it paid on
+    // 03.12.2026. Late OCPI fees since then lowered October to 1.114,95; the
+    // cumulative calc takes the 46,05 back from November by itself.
+    on: '2026-11-03',
+    forMonth: '2026-10',
+    perSideRon: 1161,
+    collaboratorCashRon: 1026,
+    collaboratorCommissionRon: 135,
+    collaboratorInvoicedRon: 135,
+    reference: 'docs/changelog/2026-11-03-decont-topograf-octombrie.md',
+  },
 ] as const;
 
 /** Total primit de colaborator până acum: transferuri + facturi de comision plătite. */
