@@ -37,6 +37,22 @@ export function isDisputeRow(row: {
   return /chargeback|dispută bancară/i.test(d) || (row.type === 'stripe_fee' && /dispute/i.test(d));
 }
 
+/**
+ * Notes for the accountant on a dispute row, shown whatever the status.
+ * Keyed by the disputed charge id, or by the balance transaction id for fee
+ * lines (they carry no charge reference). Only the owner (Raul) adds entries.
+ */
+export const DISPUTE_NOTES: Record<string, string> = {
+  // E-260711-TFVDH, celibat paid 11.07.2026. Refund 916,16 (70%) on 11.11,
+  // then a chargeback on the full 1.308,80 on 16.11. Countered by Stripe
+  // Smart Disputes on 02.12.2026, decision expected by 06.01.2027.
+  ch_3Ts4HgHGb8JBHhcl0R0FQ7tm:
+    'ATENȚIE: clientul a primit deja retur 916,16 lei pe 11.11 și a deschis apoi disputa pe toată suma; contestată pe 02.12.2026 (Stripe Smart Disputes), decizie până pe 06.01.2027',
+  // Fee lines with no charge reference.
+  txn_1UR174HGb8JBHhclkBT4Z48r:
+    'taxa de contestare (100 lei) pentru disputa de 79,99 lei din 05.09 (factura EGI2024-24278, plată prin vechiul WordPress); contestată pe 15.10, pierdută pe 29.10',
+};
+
 const STATUS_RO: Record<string, string> = {
   needs_response: 'deschisă, fără răspuns de la noi',
   warning_needs_response: 'deschisă, fără răspuns de la noi',
@@ -105,11 +121,12 @@ export function describeDisputeRow(
   row: DisputeRowInput,
   dispute: DisputeInfo | null,
   original: OriginalCharge | null,
-  chargeId?: string | null
+  chargeId?: string | null,
+  rowId?: string | null
 ): string {
   const parts: string[] = [];
   if (row.type === 'stripe_fee') {
-    parts.push('Comision Stripe pentru dispută (cheltuială, nu se trece pe factura clientului)');
+    parts.push('Comision Stripe pentru dispută (cheltuială, nu se trece pe factura clientului; Stripe îl ia la deschidere și încă 100 lei când contestăm)');
   } else if (row.gross_bani > 0) {
     parts.push(`Dispută bancară: bani returnați nouă ${ron(row.gross_bani)} lei`);
   } else {
@@ -128,6 +145,8 @@ export function describeDisputeRow(
   }
   if (original?.invoice_number) parts.push(`factura inițială ${original.invoice_number}`);
   if (original?.available_on) parts.push(`plata din ${original.available_on}`);
+  const note = (chargeId && DISPUTE_NOTES[chargeId]) || (rowId && DISPUTE_NOTES[rowId]);
+  if (note) parts.push(note);
   return parts.join(' · ');
 }
 
@@ -195,7 +214,7 @@ export async function refreshDisputeRows(
       original = orig ?? null;
     }
 
-    const description = describeDisputeRow(row, dispute, original, chargeId);
+    const description = describeDisputeRow(row, dispute, original, chargeId, row.id);
     const patch: Record<string, unknown> = { description };
     if (chargeId) patch.charge_id = chargeId;
     if (original) {
