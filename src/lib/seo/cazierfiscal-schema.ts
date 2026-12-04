@@ -174,7 +174,7 @@ export function cazierFiscalHomeGraph() {
         '@type': 'WebPage',
         '@id': `${BASE}/#webpage`,
         url: `${BASE}/`,
-        name: 'cazierfiscal.com — cazier fiscal prin avocat, fără SPV',
+        name: 'cazierfiscal.com — cazier fiscal online, fără SPV',
         inLanguage: 'ro-RO',
         isPartOf: { '@id': `${BASE}/#website` },
       },

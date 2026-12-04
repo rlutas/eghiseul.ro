@@ -37,7 +37,7 @@ export default function Page() {
         {
           slug: 'certificat-casatorie',
           label: 'Certificat de Căsătorie',
-          desc: 'Exemplar nou obținut de la starea civilă, cu împuternicire avocațială, livrat prin curier.',
+          desc: 'Exemplar nou de la starea civilă, livrat prin curier.',
         },
         {
           slug: 'certificat-celibat',
@@ -260,9 +260,9 @@ export default function Page() {
         legalizează după un original pe care trebuie să îl ai.
       </p>
       <p>
-        Pe împuternicirea avocațială funcționează{' '}
+        Pe bază de împuternicire, pe care o semnezi online, funcționează{' '}
         <Link href={serviceUrl('certificat-casatorie')}>serviciul nostru de certificat de căsătorie</Link>
-        : depunem cererea, starea civilă eliberează documentul, iar el ajunge la adresa ta, în țară
+        : cererea se depune la starea civilă, care eliberează documentul, iar el ajunge la adresa ta, în țară
         sau în străinătate. Ce plătești e demersul și transportul; dacă ești în România și ai un
         ghișeu aproape, mergi personal.
       </p>

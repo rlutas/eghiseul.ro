@@ -15,7 +15,7 @@ interface ServiceItem {
 }
 
 const PF_SERVICES: ServiceItem[] = [
-  { name: 'Cazier Judiciar Online', slug: 'cazier-judiciar', href: '/servicii/cazier-judiciar-online/', img: '/images/specimens/cazier-judiciar.png', badge: 'popular', desc: 'Cazier judiciar online pentru angajare, permis auto sau viză. Fără deplasare la ghișeu: cererea o depune avocatul.' },
+  { name: 'Cazier Judiciar Online', slug: 'cazier-judiciar', href: '/servicii/cazier-judiciar-online/', img: '/images/specimens/cazier-judiciar.png', badge: 'popular', desc: 'Cazier judiciar online pentru angajare, permis auto sau viză. Fără deplasare la ghișeu: completezi formularul online.' },
   { name: 'Certificat de Integritate Comportamentală', slug: 'certificat-integritate', href: '/servicii/certificat-de-integritate-comportamentala/', img: '/images/specimens/certificat-integritate.png', badge: null, desc: 'Certificat de integritate comportamentală online pentru profesori, medici și personal care lucrează cu minori.' },
   { name: 'Cazier Fiscal Online', slug: 'cazier-fiscal', href: '/servicii/cazier-fiscal-online/', img: '/images/specimens/cazier-fiscal.png', badge: null, desc: 'Cazier fiscal online de la ANAF. Necesar pentru licitații publice, contracte cu statul și acte notariale.' },
   { name: 'Cazier Auto Online', slug: 'cazier-auto', href: '/servicii/cazier-auto-online/', img: '/images/specimens/cazier-auto.png', badge: null, desc: 'Cazier auto online cu istoricul sancțiunilor rutiere. Pentru angajare șofer profesionist, Uber, Bolt sau taxi.' },

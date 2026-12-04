@@ -13,9 +13,9 @@ import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 export const revalidate = 3600;
 
 const PATH = '/certificat-de-celibat/';
-const TITLE = 'Certificat de Celibat Online (Anexa 18), Obținut prin Avocat';
+const TITLE = 'Certificat de Celibat Online (Anexa 18), Fără Drum în Țară';
 const DESCRIPTION =
-  'Certificat de celibat (adeverința privind statutul civil, Anexa 18, fosta Anexa 9) obținut de un avocat de la starea civilă, fără să vii în țară. Pentru căsătorie, ședere sau notar în străinătate. Apostilă și traducere opționale.';
+  'Certificat de celibat (adeverința privind statutul civil, Anexa 18, fosta Anexa 9) obținut de la starea civilă, fără să vii în țară. Pentru căsătorie, ședere sau notar în străinătate. Apostilă și traducere opționale.';
 const DATE_PUBLISHED = '2026-09-19';
 const DATE_MODIFIED = '2026-11-02';
 
@@ -45,16 +45,16 @@ const NAMES = [
 const ROUTES = [
   ['Procură la notar, în străinătate', 'Notarul din țara unde stai face procura, apoi apostilă pe ea, apoi traducere în România. Cineva din familie merge cu ea la primărie. Trei drumuri, două taxe, și tot depinzi de un om din țară.'],
   ['Procură la consulat', 'Programarea la consulat durează săptămâni în orașele mari. Procura e gratuită sau ieftină, dar tot trebuie cineva în România care să depună și să ridice.'],
-  ['Împuternicire avocațială (noi)', `Semnezi pe telefon, fără notar și fără drum. Avocatul depune, ridică și trimite. Temeiul: ${LEGAL_BASIS.short}. Nu ai nevoie de nimeni în țară.`],
+  ['Împuternicire semnată pe telefon (prin noi)', 'Semnezi pe telefon, fără notar și fără drum. Cererea se depune pe baza ei, iar actul ți-l trimitem. Nu ai nevoie de nimeni în țară.'],
 ] as const;
 
 const FAQ = [
   { q: 'Certificat de celibat, Anexa 9 sau adeverință privind statutul civil?', a: 'Același document. Numele legal actual este „adeverință privind statutul civil”, Anexa 18 la Normele metodologice aprobate prin H.G. 255/2024; înainte de 2024 era Anexa 9. Instituțiile străine îi spun „certificat de celibat”, „certificate of no impediment” sau „nulla osta”.' },
-  { q: 'Îl pot cere de la consulat?', a: 'Întreabă consulatul înainte de programare. Normele de stare civilă dau explicit consulatelor de carieră eliberarea certificatelor și a extraselor multilingve, dar adeverința privind statutul civil o pun în sarcina serviciilor de stare civilă din țară. Prin noi, avocatul depune cererea direct la un serviciu de stare civilă din România.' },
+  { q: 'Îl pot cere de la consulat?', a: 'Întreabă consulatul înainte de programare. Normele de stare civilă dau explicit consulatelor de carieră eliberarea certificatelor și a extraselor multilingve, dar adeverința privind statutul civil o pun în sarcina serviciilor de stare civilă din țară. Prin noi, cererea se depune direct la un serviciu de stare civilă din România.' },
   { q: 'Am fost căsătorit și am divorțat. Îl pot obține?', a: 'Da. Documentul arată starea civilă actuală, cu mențiunea divorțului. Pentru unele state ai nevoie și de certificatul de căsătorie cu mențiunea de divorț.' },
   { q: 'Cât e valabil certificatul de celibat?', a: 'Formularul din Anexa 18 nu are termen de valabilitate: arată starea civilă la data eliberării. Termenul îl pune instituția care îl primește, de obicei 3 sau 6 luni de la data eliberării (Germania, de exemplu, 6 luni). Comandă-l când știi data depunerii, nu „ca să-l ai”. Detalii pe țări în ghidul despre valabilitatea certificatului de celibat.' },
   { q: 'Cum știu ce cere statul unde mă căsătoresc?', a: 'Spune-ne țara în formular. Îți spunem dacă e nevoie de apostilă, de traducere sau de extras multilingv în locul certificatului de naștere.' },
-  { q: 'Cât costă certificatul de celibat la primărie?', a: 'Nimic, sau o taxă locală de câțiva lei. La noi costă mai mult fiindcă plătești avocatul, dosarul, urmărirea și livrarea, nu documentul.' },
+  { q: 'Cât costă certificatul de celibat la primărie?', a: 'Nimic, sau o taxă locală de câțiva lei. La noi costă mai mult fiindcă plătești cererea completată online, urmărirea și livrarea, nu documentul.' },
   { q: 'Pot cere certificatul de celibat pentru logodnicul meu?', a: 'Nu. Împuternicirea o semnează doar titularul, chiar dacă plata o faci tu. Îi trimitem linkul comenzii și semnează de pe telefonul lui.' },
   { q: 'Cât durează?', a: `Termenul legal e de cel mult 30 de zile de la depunere. La comenzile noastre din vara lui 2026, jumătate au ajuns la client în cel mult ${PROCESSING_STATS.byService['certificat-celibat'].medianDays} zile de la plată, cu curier cu tot. Apostila și traducerea, dacă le alegi, adaugă câteva zile.` },
 ];
@@ -90,7 +90,7 @@ export default async function CelibatPage() {
     path: PATH,
     name: 'Certificat de celibat (adeverință privind statutul civil, Anexa 18)',
     description: DESCRIPTION,
-    serviceType: 'Obținere acte de stare civilă prin avocat',
+    serviceType: 'Obținere acte de stare civilă',
     offers: [
       { name: 'Certificat de celibat', price: p.basePrice },
       { name: 'Apostilă de la Haga', price: p.basePrice + apostila },
@@ -111,12 +111,12 @@ export default async function CelibatPage() {
           crumb="Certificat de celibat"
           eyebrow="Adeverință privind statutul civil · Anexa 18 (fosta Anexa 9)"
           title="Certificat de celibat pentru căsătoria în străinătate, fără să vii în țară."
-          intro="În lege, documentul se numește „adeverință privind statutul civil” (Anexa 18, până în 2024 Anexa 9) și confirmă că nu ești căsătorit în România. Îl cere primăria, notarul sau consulatul din țara unde te căsătorești. Avocatul nostru îl obține de la starea civilă și ți-l trimite oriunde ești."
+          intro="În lege, documentul se numește „adeverință privind statutul civil” (Anexa 18, până în 2024 Anexa 9) și confirmă că nu ești căsătorit în România. Îl cere primăria, notarul sau consulatul din țara unde te căsătorești. Îl obții de la starea civilă fără să vii în țară și ți-l trimitem oriunde ești."
           orderSlug="certificat-celibat"
           cta="Comandă certificatul"
           secondary={{ label: 'Cât e valabil', href: '#valabilitate' }}
           facts={[['fără termen', 'pe formularul românesc'], ['3–6 luni', 'cât de nou îl cer de obicei statele străine'], ['≤ 30 de zile', 'termen legal de eliberare']]}
-          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Avocata depune cererea la ghișeul de stare civilă" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
+          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Cererea depusă la ghișeul de stare civilă" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
           priceLabel="Certificat de celibat (Anexa 18)"
           price={p.basePrice}
           optionsTitle="Opțional, pentru străinătate"
@@ -130,7 +130,7 @@ export default async function CelibatPage() {
         />
 
         <QuickAnswer updated={DATE_MODIFIED}>
-          Certificatul de celibat este, în legea română, adeverința privind statutul civil (Anexa 18 la H.G. 255/2024, fosta Anexa 9). O eliberează serviciul de stare civilă, iar din 2024 cererea se poate depune la oricare din țară, nu doar la cel care păstrează actul tău de naștere. Confirmă că în registrele din România nu figurezi căsătorit. Cererea o poate depune titularul sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}); nu e nevoie să vii în țară. Formularul nu are termen de valabilitate; statul care îl primește îl vrea, de regulă, eliberat în ultimele 3 sau 6 luni. Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală. Prin documentero.ro costă {lei(p.basePrice)} lei, preț final, cu onorariul avocatului inclus, iar originalul îți vine prin curier, și în străinătate.
+          Certificatul de celibat este, în legea română, adeverința privind statutul civil (Anexa 18 la H.G. 255/2024, fosta Anexa 9). O eliberează serviciul de stare civilă, iar din 2024 cererea se poate depune la oricare din țară, nu doar la cel care păstrează actul tău de naștere. Confirmă că în registrele din România nu figurezi căsătorit. Cererea o poate depune titularul sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}); nu e nevoie să vii în țară. Formularul nu are termen de valabilitate; statul care îl primește îl vrea, de regulă, eliberat în ultimele 3 sau 6 luni. Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală. Prin documentero.ro costă {lei(p.basePrice)} lei, preț final, iar originalul îți vine prin curier, și în străinătate.
         </QuickAnswer>
 
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -228,7 +228,7 @@ export default async function CelibatPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ['Completezi datele', '5 minute, de pe telefon. Poză act de identitate, semnătură în formular.'],
-              ['Avocatul depune cererea', 'Cu împuternicire avocațială, la starea civilă competentă.'],
+              ['Cererea se depune', 'Pe baza împuternicirii semnate, la starea civilă competentă.'],
               ['Apostilă și traducere', 'Doar dacă le-ai ales. Le facem noi, în ordinea corectă.'],
               ['Curier la tine', 'Scan pe email imediat, originalul prin curier, în RO sau în lume.'],
             ].map(([t, d], i) => (
@@ -242,19 +242,19 @@ export default async function CelibatPage() {
         </Section>
 
         <SeoBlock
-          title="Certificat de celibat online: cum îl obținem și de ce prin avocat"
+          title="Certificat de celibat online: cum îl obții fără să vii în țară"
           intro={[
             'Certificatul de celibat nu există sub acest nume în legea română. Ce primești este adeverința privind statutul civil, formularul Anexa 18 din Normele metodologice de stare civilă aprobate prin H.G. 255/2024 (fosta Anexa 9), eliberată de serviciul de stare civilă; din 2024 cererea se poate depune la oricare din țară. Confirmă că în registrele din România nu figurezi căsătorit. Ambasadele și primăriile din alte țări îi spun certificat de celibat, „certificate of no impediment” sau „nulla osta”, și îl cer înainte de a oficia o căsătorie cu un cetățean român.',
-            'Legea 119/1996, articolul 10, permite ca cererea să fie depusă și de un avocat cu împuternicire avocațială, iar Legea 51/1995 dă împuternicirii avocațiale forța unei procuri. Asta facem: tu semnezi împuternicirea pe telefon, avocatul nostru depune cererea la starea civilă competentă, ridică documentul și îl trimitem la tine. Nu trebuie să vii în țară și nu ai nevoie de programare la consulat.',
+            'Legea 119/1996, articolul 10, permite ca cererea să fie depusă și de un avocat cu împuternicire avocațială, iar Legea 51/1995 dă împuternicirii avocațiale forța unei procuri. La noi: tu semnezi împuternicirea pe telefon, cererea se depune pe baza ei la starea civilă competentă, iar documentul ți-l trimitem. Nu trebuie să vii în țară și nu ai nevoie de programare la consulat.',
             'Motivul cel mai des de refuz în străinătate nu e documentul, ci datele: data nașterii sau numele scrise altfel în pașaportul străin decât în actul de naștere românesc. Adeverința reproduce actul de naștere. Dacă știi de o diferență, spune-ne în formular; uneori soluția e un duplicat nou de naștere sau o rectificare, nu încă o adeverință.',
           ]}
           acte={['Act de identitate valabil (buletin sau pașaport), poză față-verso', 'Datele nașterii: data, localitatea, numele părinților', 'Țara și scopul: căsătorie, ședere, notar', 'Semnătura ta, în formular']}
           rows={[
-            ['Unde depui', 'la orice serviciu de stare civilă, cu programare', 'nicăieri; depune avocatul'],
-            ['Cine merge', 'tu, personal, sau cu procură notarială', 'avocatul, cu împuternicire semnată pe telefon'],
+            ['Unde depui', 'la orice serviciu de stare civilă, cu programare', 'nicăieri; semnezi online împuternicirea'],
+            ['Cine merge', 'tu, personal, sau cu procură notarială', 'nu tu; cererea se depune pe bază de împuternicire semnată pe telefon'],
             ['Taxă', '0 lei sau taxă locală', `${lei(p.basePrice)} lei, tot inclus`],
             ['Termen', 'legal, până la 30 de zile', 'același termen legal; te anunțăm la fiecare pas'],
-            ['Din străinătate', 'procură pentru cineva din țară sau întrebi consulatul', 'avocatul depune în România, curier internațional'],
+            ['Din străinătate', 'procură pentru cineva din țară sau întrebi consulatul', 'cererea se depune în România, curier internațional'],
             ['Apostilă, traducere', 'alte două instituții, alte două drumuri', 'le facem noi, în ordinea corectă'],
           ]}
           diasporaTitle="Te căsătorești în Italia, Spania, Germania sau Regatul Unit"
@@ -284,8 +284,7 @@ export default async function CelibatPage() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea avocațială, cu număr din registrul Baroului',
-                'Depunerea cererii și ridicarea adeverinței de la primărie',
+                'Cererea completată online și împuternicirea semnată pe telefon',
                 'Apostila și traducerea, dacă le alegi, făcute în ordinea corectă',
                 'Scanul pe email în ziua ridicării, originalul prin curier, oriunde',
                 'Banii înapoi dacă primăria refuză și nu se poate rezolva',
@@ -293,7 +292,7 @@ export default async function CelibatPage() {
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
               ))}
             </ul>
-            <span className="text-[13px] text-d-muted">Adeverința în sine e gratuită la ghișeu. Noi vindem drumul și dosarul.</span>
+            <span className="text-[13px] text-d-muted">Adeverința în sine e gratuită la ghișeu. La noi plătești cererea, urmărirea și livrarea.</span>
           </Card>
         </Section>
 

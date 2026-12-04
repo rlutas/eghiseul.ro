@@ -6,14 +6,14 @@ import { ReviewersStack, ReviewsDocumentero } from '@/components/documentero/rev
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroHomeGraph } from '@/lib/seo/documentero-schema';
 import { getAllPricing, lei } from '@/lib/documentero/services';
-import { HOME_FAQ, LAWYER } from '@/lib/documentero/content';
+import { HOME_FAQ } from '@/lib/documentero/content';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
 export const revalidate = 3600;
 
-const TITLE = 'Acte de Stare Civilă Online, prin Avocat — documentero.ro';
+const TITLE = 'Acte de Stare Civilă Online, Livrate Acasă — documentero.ro';
 const DESCRIPTION =
-  'Certificat de naștere, de căsătorie, certificat de celibat și extrase multilingve, obținute de un avocat de la starea civilă și livrate prin curier, în România sau în străinătate. Semnezi pe telefon, fără programare, fără notar.';
+  'Certificat de naștere, de căsătorie, certificat de celibat și extrase multilingve, obținute de la starea civilă și livrate prin curier, în România sau în străinătate. Semnezi pe telefon, fără programare, fără notar.';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -25,8 +25,8 @@ export const metadata = buildPageMetadata({
 });
 
 const WHY = [
-  ['Un avocat depune, nu tu', 'Legea 119/1996 permite avocaților să ceară acte de stare civilă cu împuternicire avocațială. Semnezi pe telefon, fără notar, fără programare.'],
-  ['Un preț, cu tot inclus', 'Onorariu, împuternicire, depunere, ridicare, scan pe email. Curierul îl alegi la final. Nicio taxă de stat, fiindcă nu există.'],
+  ['Nu mergi tu la ghișeu', 'Semnezi împuternicirea pe telefon, fără notar, fără programare. Cererea se depune pe baza ei la starea civilă.'],
+  ['Un preț, cu tot inclus', 'Cererea online, împuternicirea, urmărirea dosarului, scan pe email. Curierul îl alegi la final. Nicio taxă de stat, fiindcă nu există.'],
   ['Spunem ce e realist', 'Termenul legal e 30 de zile. Te anunțăm la fiecare schimbare de stare, nu promitem „3 zile” ca să vindem.'],
   ['Oriunde ai fi', 'Curier în România și internațional. În 23 de state, între care Italia, Spania și Germania, extrasul multilingv ține loc de traducere și apostilă.'],
 ] as const;
@@ -42,15 +42,15 @@ export default async function DocumenteroHome() {
   const acte = [
     { k: 'Naștere', t: 'Certificat de naștere', d: 'Duplicat: pierdut, deteriorat, model vechi, pentru străinătate.', pr: nastere.basePrice, h: '/certificat-de-nastere/', img: '/images/documentero/clienta-usa-certificat.webp', alt: 'Clientă în ușa apartamentului, cu certificatul de naștere scos din plic' },
     { k: 'Căsătorie', t: 'Certificat de căsătorie', d: 'Duplicat, inclusiv cu mențiunea de divorț sau pentru schimbarea numelui.', pr: casatorie.basePrice, h: '/certificat-de-casatorie/', img: '/images/documentero/cuplu-certificat-casatorie.webp', alt: 'Cuplu verificând certificatul de căsătorie' },
-    { k: 'Celibat', t: 'Certificat de celibat (Anexa 18)', d: 'Pentru căsătorie, ședere sau notar în străinătate. Apostilă și traducere opționale.', pr: celibat.basePrice, h: '/certificat-de-celibat/', img: '/images/documentero/avocat-ghiseu-stare-civila.webp', alt: 'Avocata la ghișeul de stare civilă' },
+    { k: 'Celibat', t: 'Certificat de celibat (Anexa 18)', d: 'Pentru căsătorie, ședere sau notar în străinătate. Apostilă și traducere opționale.', pr: celibat.basePrice, h: '/certificat-de-celibat/', img: '/images/documentero/avocat-ghiseu-stare-civila.webp', alt: 'Ghișeul de stare civilă' },
     { k: 'Străinătate', t: 'Extras multilingv de naștere', d: 'Acceptat fără traducere și fără apostilă în 23 de state, între care Italia, Spania și Germania.', pr: mlN.basePrice, h: '/extras-multilingv/', img: null, alt: '' },
     { k: 'Străinătate', t: 'Extras multilingv de căsătorie', d: 'Aceeași procedură, pentru actul de căsătorie.', pr: mlC.basePrice, h: '/extras-multilingv/#casatorie', img: null, alt: '' },
   ];
 
   const steps = [
-    { media: <Image src="/images/documentero/semnatura-pe-telefon.webp" alt="Semnătura desenată cu degetul pe telefon, la masa din bucătărie" width={1370} height={1148} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 1', t: 'Completezi și semnezi pe telefon', d: 'Date, poză a actului de identitate, semnătură. Împuternicirea avocațială se generează automat, fără notar.' },
-    { media: <Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Avocata predă dosarul la ghișeul de stare civilă" width={1264} height={848} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 2', t: 'Avocatul depune cererea', d: 'La starea civilă care păstrează actul tău. Urmărim dosarul și te anunțăm la fiecare schimbare.' },
-    { media: <Image src="/images/documentero/curier-livrare-plic.webp" alt="Curierul predă plicul la ușa blocului" width={1264} height={848} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 3', t: 'Primești originalul acasă', d: 'Scan pe email imediat ce îl ridicăm. Originalul prin curier, în România sau în străinătate.' },
+    { media: <Image src="/images/documentero/semnatura-pe-telefon.webp" alt="Semnătura desenată cu degetul pe telefon, la masa din bucătărie" width={1370} height={1148} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 1', t: 'Completezi și semnezi pe telefon', d: 'Date, poză a actului de identitate, semnătură. Împuternicirea se generează automat, fără notar.' },
+    { media: <Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Dosarul predat la ghișeul de stare civilă" width={1264} height={848} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 2', t: 'Cererea se depune', d: 'La starea civilă care păstrează actul tău. Urmărim dosarul și te anunțăm la fiecare schimbare.' },
+    { media: <Image src="/images/documentero/curier-livrare-plic.webp" alt="Curierul predă plicul la ușa blocului" width={1264} height={848} className="h-[200px] w-full object-cover" sizes="(min-width: 1024px) 400px, 100vw" />, e: 'Pasul 3', t: 'Primești originalul acasă', d: 'Scan pe email imediat ce e ridicat. Originalul prin curier, în România sau în străinătate.' },
   ];
 
   return (
@@ -63,14 +63,14 @@ export default async function DocumenteroHome() {
           <div className="flex flex-col gap-6 lg:col-span-6">
             <div className="d-rise inline-flex items-center gap-2.5 self-start rounded-full bg-d-soft px-3.5 py-2 text-[13px] font-bold">
               <span className="h-2 w-2 rounded-full bg-d-acc" />
-              Acte de stare civilă · depuse de avocat · livrate prin curier
+              Acte de stare civilă · semnezi pe telefon · livrate prin curier
             </div>
             <h1 className="d-rise m-0 text-[40px] font-bold leading-[1] tracking-[-0.035em] sm:text-[56px] lg:text-[64px]" style={{ animationDelay: '80ms' }}>
-              Actele de stare civilă, obținute de un avocat și aduse la ușa ta.
+              Actele de stare civilă, comandate online și aduse la ușa ta.
             </h1>
             <p className="d-rise m-0 max-w-[560px] text-[17px] leading-[1.55] text-d-muted sm:text-[19px]" style={{ animationDelay: '160ms' }}>
               Certificat de naștere, de căsătorie, certificat de celibat sau extras multilingv pentru străinătate. Completezi în 5
-              minute, semnezi pe telefon, avocatul nostru depune cererea la starea civilă. Originalul vine prin curier,
+              minute, semnezi împuternicirea pe telefon, iar cererea se depune la starea civilă. Originalul vine prin curier,
               oriunde în România sau în lume.
             </p>
             <div className="d-rise flex flex-wrap items-center gap-3.5" style={{ animationDelay: '240ms' }}>
@@ -95,7 +95,7 @@ export default async function DocumenteroHome() {
                 <span className="text-d-acc">livrată</span>
               </div>
               <div className="flex flex-col gap-1.5 text-[14px]">
-                {['Cerere depusă de avocat', 'Certificat ridicat de la primărie', 'Predat curierului · AWB pe email'].map((t) => (
+                {['Cerere depusă la starea civilă', 'Certificat ridicat de la primărie', 'Predat curierului · AWB pe email'].map((t) => (
                   <div key={t} className="flex items-center gap-2"><Check className="text-d-acc" /> {t}</div>
                 ))}
               </div>
@@ -107,7 +107,7 @@ export default async function DocumenteroHome() {
         <Section id="acte" className="mt-20 flex flex-col gap-6 lg:mt-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <H2 className="sm:text-[40px]">Ce act ai nevoie?</H2>
-            <span className="max-w-[420px] text-[15px] text-d-muted">Toate se obțin de la starea civilă, prin avocat, cu împuternicire semnată pe telefon. Fiecare are pagina ei, cu prețul, actele și termenul.</span>
+            <span className="max-w-[420px] text-[15px] text-d-muted">Toate se obțin de la starea civilă, cu împuternicire semnată pe telefon. Fiecare are pagina ei, cu prețul, actele și termenul.</span>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
             {acte.slice(0, 3).map((a) => (
@@ -149,7 +149,7 @@ export default async function DocumenteroHome() {
           <Card className="grid gap-6 p-6 sm:grid-cols-2 lg:grid-cols-4 lg:px-7">
             {[
               ['≤ 30 zile', 'termen legal de eliberare'],
-              ['Avocat în Barou', 'Legea 119/1996, art. 10'],
+              ['Fără notar', 'împuternicire semnată pe telefon'],
               ['0 lei taxă de stat', 'plătești doar serviciul'],
               ['RO + diaspora', 'curier oriunde, plată prin Stripe'],
             ].map(([a, b]) => (
@@ -164,7 +164,7 @@ export default async function DocumenteroHome() {
         {/* Steps */}
         <Section id="cum" className="mt-24 flex flex-col gap-8 lg:mt-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <H2 className="max-w-[640px] sm:text-[44px]">Trei pași. Tu faci primul, noi restul.</H2>
+            <H2 className="max-w-[640px] sm:text-[44px]">Trei pași. Tu faci primul, restul îl urmărim noi.</H2>
             <p className="m-0 max-w-[380px] text-[16px] leading-[1.55] text-d-muted">Comanda se salvează pe măsură ce o completezi. Poți reveni oricând, de pe alt dispozitiv.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -188,7 +188,7 @@ export default async function DocumenteroHome() {
               <Eyebrow>Ce primești</Eyebrow>
               <h2 className="m-0 text-[32px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[40px]">Un singur preț, cu tot inclus. Fără surprize la final.</h2>
               <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px]">
-                {['Onorariul avocatului și împuternicirea avocațială', 'Depunerea și ridicarea de la starea civilă', 'Scan pe email + originalul pe hârtie securizată', 'Factură, status pe email și pe pagina de urmărire, TVA inclus'].map((t) => (
+                {['Cererea completată online și împuternicirea semnată pe telefon', 'Urmărirea dosarului la starea civilă', 'Scan pe email + originalul pe hârtie securizată', 'Factură, status pe email și pe pagina de urmărire, TVA inclus'].map((t) => (
                   <li key={t} className="flex items-center gap-2.5"><Check className="shrink-0 text-d-acc" /> {t}</li>
                 ))}
               </ul>
@@ -213,12 +213,12 @@ export default async function DocumenteroHome() {
           </div>
         </Section>
 
-        {/* Why through a lawyer */}
+        {/* Why documentero */}
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
           <div className="flex flex-col gap-3 lg:col-span-4">
             <Eyebrow>De ce documentero</Eyebrow>
-            <H2 className="sm:text-[36px]">Serviciu privat, cu un avocat în spate și fără promisiuni goale.</H2>
-            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">Nu suntem instituție. Actele le poți cere și singur, gratuit, la ghișeu. Noi vindem drumul și dosarul făcute corect, de cineva care le face în fiecare zi.</p>
+            <H2 className="sm:text-[36px]">Serviciu privat, fără promisiuni goale.</H2>
+            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">Nu suntem instituție. Actele le poți cere și singur, gratuit, la ghișeu. La noi plătești cererea făcută corect, urmărirea ei și livrarea.</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
             {WHY.map(([t, d]) => (
@@ -243,8 +243,7 @@ export default async function DocumenteroHome() {
               <Link href="/certificat-de-celibat/" className="font-semibold underline underline-offset-2 hover:text-d-acc">certificatul de celibat</Link>{' '}
               (adeverința privind statutul civil, Anexa 18) și{' '}
               <Link href="/extras-multilingv/" className="font-semibold underline underline-offset-2 hover:text-d-acc">extrasele multilingve</Link>{' '}
-              pentru Uniunea Europeană. Cererile le depune{' '}
-              <Link href="/despre/" className="font-semibold underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link>, cu împuternicirea avocațială pe care o semnezi pe telefon, în temeiul Legii 119/1996 și al Legii 51/1995. Dacă ai pierdut certificatul, citește întâi{' '}
+              pentru Uniunea Europeană. Cererile se depun pe baza împuternicirii pe care o semnezi pe telefon. Dacă ai pierdut certificatul, citește întâi{' '}
               <Link href="/ghiduri/certificat-de-nastere-pierdut/" className="font-semibold underline underline-offset-2 hover:text-d-acc">ce faci când ai pierdut certificatul de naștere</Link>; dacă ai nevoie de el în afara UE,{' '}
               <Link href="/ghiduri/apostila-acte-stare-civila/" className="font-semibold underline underline-offset-2 hover:text-d-acc">când e nevoie de apostilă și când nu</Link>; iar dacă te grăbești,{' '}
               <Link href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/" className="font-semibold underline underline-offset-2 hover:text-d-acc">cât durează duplicatul și unde se poate mai repede</Link>. Toate ghidurile sunt la{' '}

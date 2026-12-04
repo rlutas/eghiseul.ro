@@ -44,8 +44,8 @@ export async function GET(): Promise<Response> {
 > funciară, certificat constatator ONRC, certificat de urbanism și servicii
 > cadastrale prin topograf autorizat. Serviciu privat, nu instituție publică:
 > documentele le eliberează instituțiile competente (IGPR, ANAF, ONRC, ANCPI,
-> primării); noi depunem cererea în numele clientului pe baza unui contract de
-> prestări servicii (OUG 34/2014, Legea 214/2024, eIDAS). Prețurile includ TVA;
+> primării). Clientul comandă online, pe baza unui contract de prestări servicii
+> (OUG 34/2014, Legea 214/2024, eIDAS). Prețurile includ TVA;
 > termenele sunt cele de pe pagina fiecărui serviciu.
 
 ## Servicii principale
@@ -90,8 +90,8 @@ Articolele cu date verificabile, utile pentru citare:
 
 ## Cine suntem
 
-- [Despre noi](https://eghiseul.ro/despre-noi/): eDigitalizare SRL (CUI RO49278701, Reg. Com. J2023001097301), sediu în jud. Satu Mare; cum funcționează serviciul, rolul cabinetului de avocatură partener, ce facem și ce NU facem
-- [Luțaș Raul Cătălin](https://eghiseul.ro/despre-noi/raul-lutas/): fondator, responsabil de conținutul publicat; BSc Computing Technologies, University of Roehampton. Partea juridică a fiecărui dosar o face avocatul partener, cu numere de delegație din registrul Baroului Satu Mare
+- [Despre noi](https://eghiseul.ro/despre-noi/): eDigitalizare SRL (CUI RO49278701, Reg. Com. J2023001097301), sediu în jud. Satu Mare; cum funcționează serviciul, ce facem și ce NU facem
+- [Luțaș Raul Cătălin](https://eghiseul.ro/despre-noi/raul-lutas/): fondator, responsabil de conținutul publicat; BSc Computing Technologies, University of Roehampton
 
 ## Fapte cheie
 

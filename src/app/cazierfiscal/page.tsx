@@ -16,7 +16,7 @@ const UPDATED = '2026-11-11';
 /** Short, exact-match title (Raul, 10.11.2026): the query is „cazier fiscal online”. */
 const TITLE = 'Cazier fiscal online – certificat de cazier fiscal fără SPV';
 const DESCRIPTION =
-  'Cazier fiscal online, fără SPV: completezi cererea pe telefon, avocatul o depune la ANAF, iar certificatul îl primești pe email în 1–3 zile lucrătoare.';
+  'Cazier fiscal online, fără SPV: completezi cererea pe telefon, semnezi împuternicirea, iar certificatul îl primești pe email în 1–3 zile lucrătoare.';
 
 export const metadata = buildPageMetadata({
   brand: 'cazierfiscal',
@@ -40,15 +40,15 @@ const ANAF_SPV = 'https://www.anaf.ro/anaf/internet/ANAF/servicii_online/inregis
 const FAQ = [
   {
     q: 'Cum obțin cazierul fiscal online?',
-    a: 'Ai două căi. Dacă ai cont în Spațiul Privat Virtual (SPV), îl ceri singur din Solicitări → Eliberare documente și îl primești gratuit, ca PDF semnat electronic. Dacă nu ai cont SPV, comanzi aici: completezi formularul pe telefon, semnezi împuternicirea, avocatul depune cererea la ANAF și primești certificatul pe email.',
+    a: 'Ai două căi. Dacă ai cont în Spațiul Privat Virtual (SPV), îl ceri singur din Solicitări → Eliberare documente și îl primești gratuit, ca PDF semnat electronic. Dacă nu ai cont SPV, comanzi aici: completezi formularul pe telefon, semnezi împuternicirea, cererea se depune la ANAF pe baza ei și primești certificatul pe email.',
   },
   {
     q: 'Sunteți ANAF?',
-    a: 'Nu. cazierfiscal.com este un serviciu privat; datele firmei sunt în Termeni și condiții. Certificatul de cazier fiscal îl eliberează numai ANAF; noi depunem cererea în numele tău, prin avocat, și ți-l trimitem.',
+    a: 'Nu. cazierfiscal.com este un serviciu privat; datele firmei sunt în Termeni și condiții. Certificatul de cazier fiscal îl eliberează numai ANAF; cererea se depune pe bază de împuternicire, iar certificatul ți-l trimitem.',
   },
   {
     q: 'Pot să-l iau gratuit?',
-    a: 'Da. La ghișeul ANAF sau din SPV, dacă ai cont, certificatul nu costă nimic. La noi plătești avocatul, depunerea și livrarea, nu documentul.',
+    a: 'Da. La ghișeul ANAF sau din SPV, dacă ai cont, certificatul nu costă nimic. La noi plătești cererea completată online, urmărirea ei și livrarea, nu documentul.',
   },
   {
     q: 'Apar datoriile mele în cazierul fiscal?',
@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: 'Poate cere altcineva cazierul fiscal pentru mine?',
-    a: 'Da, un împuternicit (OG 39/2015, art. 9 alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). La noi, cererea o depune avocatul, pe baza împuternicirii avocațiale pe care o semnezi în formular.',
+    a: 'Da, un împuternicit (OG 39/2015, art. 9 alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). La noi, semnezi împuternicirea direct în formular, iar cererea se depune pe baza ei.',
   },
   {
     q: 'Sunt cetățean străin. Am nevoie de el?',
@@ -72,7 +72,7 @@ const FAQ = [
   },
   {
     q: 'De unde se scoate cazierul fiscal?',
-    a: 'De la ANAF: din Spațiul Privat Virtual, dacă ai cont, sau de la ghișeul oricărei unități ANAF, indiferent de domiciliu (OG 39/2015, art. 9). Fără SPV și fără drum la ghișeu, îl poți obține prin avocat, ca aici.',
+    a: 'De la ANAF: din Spațiul Privat Virtual, dacă ai cont, sau de la ghișeul oricărei unități ANAF, indiferent de domiciliu (OG 39/2015, art. 9). Fără SPV și fără drum la ghișeu, îl poți obține printr-un împuternicit sau online, ca aici.',
   },
   {
     q: 'Se poate cere de pe ghiseul.ro sau de pe Hub MAI?',
@@ -95,8 +95,8 @@ const FAQ = [
 const STEPS: Array<[string, string]> = [
   ['Completezi formularul', 'Datele tale, actul de identitate, scopul și semnătura. Câteva minute, de pe telefon.'],
   ['Plătești online', 'Cu cardul sau prin transfer bancar. Factura vine pe email.'],
-  ['Avocatul depune cererea', 'La ANAF, pe baza împuternicirii avocațiale semnate în formular.'],
-  ['Primești certificatul', 'Scanat pe email, în ziua în care îl ridicăm. Originalul prin curier, dacă l-ai ales.'],
+  ['Cererea se depune la ANAF', 'Pe baza împuternicirii semnate în formular.'],
+  ['Primești certificatul', 'Scanat pe email, în ziua în care e ridicat. Originalul prin curier, dacă l-ai ales.'],
 ];
 
 export default async function CazierFiscalHome() {
@@ -108,9 +108,9 @@ export default async function CazierFiscalHome() {
 
   const graph = cazierFiscalServiceGraph({
     path: PATH,
-    name: 'Cazier fiscal online pentru persoane fizice, obținut prin avocat',
+    name: 'Cazier fiscal online pentru persoane fizice',
     description: DESCRIPTION,
-    serviceType: 'Obținere certificat de cazier fiscal prin avocat',
+    serviceType: 'Obținere certificat de cazier fiscal',
     offers: [{ name: 'Cazier fiscal', price: p.basePrice }],
     datePublished: PUBLISHED,
     dateModified: UPDATED,
@@ -144,7 +144,7 @@ export default async function CazierFiscalHome() {
                 </div>
                 <span className="rounded-full bg-d-soft px-3 py-1 text-[12px] font-bold text-d-ink">1–3 zile</span>
               </div>
-              <span className="text-[14px] text-d-muted">Onorariu avocat și TVA incluse. Vezi totalul înainte de plată.</span>
+              <span className="text-[14px] text-d-muted">TVA inclus. Vezi totalul înainte de plată.</span>
               <div className="h-px bg-d-line" />
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Opțional</span>
               {[
@@ -166,7 +166,7 @@ export default async function CazierFiscalHome() {
 
             <div className="flex flex-col gap-6 lg:col-span-7 lg:row-start-2">
               <p className="m-0 max-w-[600px] text-[18px] leading-[1.55] text-white/75 sm:text-[20px]">
-                Fără cont SPV și fără drum la ghișeu. Completezi formularul pe telefon, avocatul depune cererea la ANAF,
+                Fără cont SPV și fără drum la ghișeu. Completezi formularul pe telefon, semnezi împuternicirea,
                 iar certificatul de cazier fiscal îl primești pe email.
               </p>
               <div className="flex flex-wrap items-center gap-3">
@@ -181,7 +181,7 @@ export default async function CazierFiscalHome() {
                 </span>
               </div>
               <ul className="m-0 grid list-none gap-3 p-0 text-[15px] text-white/80 sm:grid-cols-3">
-                {['Depunere prin avocat', 'Certificatul pe email', 'Originalul prin curier'].map((t) => (
+                {['Semnezi pe telefon', 'Certificatul pe email', 'Originalul prin curier'].map((t) => (
                   <li key={t} className="flex items-center gap-2"><Check className="shrink-0 text-d-acc" />{t}</li>
                 ))}
               </ul>
@@ -195,7 +195,7 @@ export default async function CazierFiscalHome() {
             <p className="m-0 text-[17px] leading-[1.65] text-d-body sm:text-[19px]">
               Certificatul de cazier fiscal îl eliberează ANAF, gratuit, la ghișeu sau din SPV. Arată faptele fiscale
               sancționate, nu datoriile, și e valabil 30 de zile, doar pentru scopul din cerere. Dacă nu ai cont SPV și
-              nu ajungi la ghișeu, îl obținem noi online: un avocat cu împuternicire depune cererea pentru tine. Costă{' '}
+              nu ajungi la ghișeu, îl poți comanda online: semnezi împuternicirea, iar cererea se depune pe baza ei. Costă{' '}
               {lei(p.basePrice)} lei și durează {term}.
             </p>
             <UpdatedLine date={UPDATED} />
@@ -223,8 +223,8 @@ export default async function CazierFiscalHome() {
             <Eyebrow>Preț</Eyebrow>
             <H2>Cât costă cazierul fiscal online</H2>
             <p className="m-0 text-[17px] leading-[1.7] text-d-body">
-              Certificatul în sine e gratuit la ANAF. La noi plătești {lei(p.basePrice)} lei pentru drumul și dosarul:
-              onorariul avocatului, depunerea cererii și trimiterea certificatului. Termenul e de {term}.
+              Certificatul în sine e gratuit la ANAF. La noi plătești {lei(p.basePrice)} lei pentru cererea completată
+              online, urmărirea ei și trimiterea certificatului. Termenul e de {term}.
             </p>
             <p className="m-0 text-[17px] leading-[1.7] text-d-body">
               Dacă îți trebuie pentru un dosar în străinătate, adaugi în formular traducerea autorizată sau apostila de
@@ -235,8 +235,7 @@ export default async function CazierFiscalHome() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce intră în preț</span>
             <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea avocațială',
-                'Depunerea cererii la ANAF și ridicarea certificatului',
+                'Cererea completată online și împuternicirea, semnată pe telefon',
                 'Certificatul scanat pe email; originalul prin curier, la cerere',
                 'Banii înapoi dacă cererea nu se poate rezolva din vina noastră',
               ].map((t) => (
@@ -252,7 +251,7 @@ export default async function CazierFiscalHome() {
         <Section id="variante" className="mt-24 flex scroll-mt-24 flex-col gap-7 lg:mt-32">
           <div className="flex flex-col gap-3">
             <Eyebrow>Ai trei variante</Eyebrow>
-            <H2>De unde se scoate cazierul fiscal: SPV, ghișeu sau prin avocat</H2>
+            <H2>De unde se scoate cazierul fiscal: SPV, ghișeu sau online</H2>
             <p className="m-0 max-w-[760px] text-[17px] leading-[1.65] text-d-muted">Două sunt gratuite. Ți le spunem pe toate, alegi ce ți se potrivește.</p>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -278,8 +277,8 @@ export default async function CazierFiscalHome() {
               <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-d-acc">{lei(p.basePrice)} lei</span>
               <h3 className="m-0 text-[20px] font-bold">Online, prin noi</h3>
               <p className="m-0 text-[15px] leading-[1.6] text-white/75">
-                Când nu ai cont SPV, nu ai timp de ghișeu sau ești în altă țară. Semnezi pe telefon, avocatul depune
-                cererea, tu primești certificatul pe email.
+                Când nu ai cont SPV, nu ai timp de ghișeu sau ești în altă țară. Semnezi pe telefon împuternicirea, cererea
+                se depune pe baza ei, tu primești certificatul pe email.
               </p>
               <Link href={ORDER} className="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-bold text-d-acc hover:underline">
                 Comandă online <Arrow />
@@ -298,7 +297,7 @@ export default async function CazierFiscalHome() {
               (OG 39/2015, art. 9 alin. 1).
             </p>
             <p className="m-0 text-[17px] leading-[1.7] text-d-body">
-              La noi, împuternicitul e avocatul. Nu ai nevoie de certificat digital, de programare sau de cerere
+              La noi nu ai nevoie de certificat digital, de programare sau de cerere
               tipărită: semnezi împuternicirea pe telefon și primești certificatul pe email.
             </p>
           </div>
@@ -414,7 +413,7 @@ export default async function CazierFiscalHome() {
               {[
                 'Actul de identitate, fotografiat cu telefonul',
                 'Scopul pentru care îți trebuie certificatul',
-                'Semnătura pe împuternicirea avocațială, direct în formular',
+                'Semnătura pe împuternicire, direct în formular',
                 'Adresa de livrare, dacă vrei și originalul',
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>

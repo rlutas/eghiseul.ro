@@ -2,7 +2,7 @@
  * Real Google reviews shown on documentero.ro.
  *
  * Source: the Google Business Profile of eGhișeul.ro (eDigitalizare SRL —
- * same company, same lawyer, same team that handles documentero orders),
+ * same company, same team that handles documentero orders),
  * read from Google Maps on 19.09.2026 (4,9 ★ / 470 reviews). Only 5★
  * reviews about CIVIL-STATUS documents (birth/marriage certificate, proof of
  * celibacy, multilingual extract), text verbatim except for the trims marked

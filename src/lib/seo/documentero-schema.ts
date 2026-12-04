@@ -184,7 +184,7 @@ export function documenteroHomeGraph(faq: Array<{ q: string; a: string }>) {
         '@type': 'WebPage',
         '@id': `${BASE}/#webpage`,
         url: `${BASE}/`,
-        name: 'documentero.ro — acte de stare civilă prin avocat, livrate acasă',
+        name: 'documentero.ro — acte de stare civilă comandate online, livrate acasă',
         inLanguage: 'ro-RO',
         isPartOf: { '@id': `${BASE}/#website` },
       },

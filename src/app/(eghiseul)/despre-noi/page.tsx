@@ -13,7 +13,7 @@ const PAGE_PATH = '/despre-noi/';
 export const metadata = buildPageMetadata({
   title: 'Despre noi — cine suntem și cum funcționează eGhișeul.ro',
   description:
-    'eGhișeul.ro este un serviciu privat care te ajută să obții documente oficiale fără drum la ghișeu. Cine suntem, cum lucrăm cu avocatul și topograful partener, ce facem și ce nu facem.',
+    'eGhișeul.ro este un serviciu privat care te ajută să obții documente oficiale fără drum la ghișeu. Cine suntem, cum funcționează o comandă, ce facem și ce nu facem.',
   path: PAGE_PATH,
 });
 
@@ -35,14 +35,13 @@ const FLOW = [
   { title: 'Completezi cererea', body: 'Online, în câteva minute. Încarci actul de identitate și datele cerute de instituție.' },
   { title: 'Semnezi împuternicirea', body: 'Electronic, direct în formular. Fără ea nimeni nu poate ridica un document în numele tău.' },
   { title: 'Plătești o singură dată', body: 'Prețul e afișat înainte, cu tot cu taxa instituției. Fără costuri care apar pe parcurs.' },
-  { title: 'Depunem și ridicăm', body: 'Avocatul sau topograful partener depune cererea la instituție și ridică documentul.' },
+  { title: 'Cererea ajunge la instituție', body: 'Cererea se depune la instituția competentă, pe baza împuternicirii semnate de tine.' },
   { title: 'Primești documentul', body: 'Pe email sau prin curier, oriunde în lume, cum ai ales la comandă.' },
 ];
 
 const DO = [
-  'Depunem cererea la instituția competentă, în baza împuternicirii semnate de tine',
   'Verificăm datele înainte de depunere, ca dosarul să nu fie respins pentru o greșeală de formular',
-  'Ridicăm documentul și ți-l livrăm pe email sau prin curier, inclusiv în afara țării',
+  'Îți livrăm documentul pe email sau prin curier, inclusiv în afara țării',
   'Îți spunem când o instituție întârzie sau cere ceva în plus',
 ];
 
@@ -147,23 +146,21 @@ export default function DespreNoiPage() {
 
         <section className="py-12 lg:py-16 bg-neutral-50 border-y border-neutral-200">
           <div className="container mx-auto px-4 max-w-[900px]">
-            <h2 className="text-2xl lg:text-3xl font-extrabold text-secondary-900 mb-3">Cu cine lucrăm</h2>
+            <h2 className="text-2xl lg:text-3xl font-extrabold text-secondary-900 mb-3">Cum se depun cererile</h2>
             <p className="text-neutral-600 mb-8 max-w-2xl">
-              Documentele nu se ridică de oricine. Pentru fiecare tip de dosar există un profesionist
-              care are dreptul legal să-l depună și să-l ridice.
+              Documentele nu se ridică de oricine. Depinde de tipul dosarului: fie pe baza
+              împuternicirii tale, fie prin topograful autorizat, la cadastru.
             </p>
             <div className="grid md:grid-cols-2 gap-5">
               <div className="rounded-2xl border border-neutral-200 bg-white p-6">
                 <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-4">
                   <Scale className="w-6 h-6 text-primary-600" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-secondary-900 mb-2">Cabinetul de avocatură partener</h3>
+                <h3 className="text-lg font-bold text-secondary-900 mb-2">Caziere și acte de stare civilă</h3>
                 <p className="text-sm text-neutral-700 leading-relaxed">
-                  Pentru caziere, certificat de integritate și actele de stare civilă. Fiecare dosar
-                  are un <strong>contract de asistență juridică</strong> și o{' '}
-                  <strong>împuternicire avocațială</strong>, amândouă cu numere alocate din registrul
-                  Baroului Satu Mare. Le primești semnate odată cu comanda și poți verifica oricând
-                  numărul delegației.
+                  Pentru caziere, certificat de integritate și actele de stare civilă, cererea se
+                  depune pe baza <strong>împuternicirii</strong> pe care o semnezi online, în formular.
+                  Documentele semnate le primești pe email odată cu comanda.
                 </p>
               </div>
               <div className="rounded-2xl border border-neutral-200 bg-white p-6">

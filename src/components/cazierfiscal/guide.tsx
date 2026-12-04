@@ -135,7 +135,7 @@ export function CazierFiscalGuide({
           <p className="m-0 text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Citește și</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <Link href="/" className="flex flex-col gap-1 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
-              <span className="text-[16px] font-bold text-d-ink">Cazier fiscal online, prin avocat</span>
+              <span className="text-[16px] font-bold text-d-ink">Cazier fiscal online, fără SPV</span>
               <span className="text-[14px] leading-[1.5] text-d-muted">Ce primești, cât costă și cum comanzi, fără cont SPV.</span>
             </Link>
             {CAZIERFISCAL_GUIDES.filter((g) => g.href !== path).map((g) => (

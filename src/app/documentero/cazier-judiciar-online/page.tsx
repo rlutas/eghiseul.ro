@@ -5,7 +5,6 @@ import { Card, Check, Eyebrow, FaqList, H2, QuickAnswer, Section } from '@/compo
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroServiceGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
-import { LEGAL_BASIS } from '@/lib/documentero/content';
 
 // Paid-search landing (05.10.2026). Always noindex and kept out of the
 // documentero sitemap: organically, cazier judiciar belongs to eghiseul.ro and
@@ -14,9 +13,9 @@ import { LEGAL_BASIS } from '@/lib/documentero/content';
 export const revalidate = 3600;
 
 const PATH = '/cazier-judiciar-online/';
-const TITLE = 'Cazier judiciar online, obținut prin avocat';
+const TITLE = 'Cazier judiciar online, fără drum la poliție';
 const DESCRIPTION =
-  'Cazier judiciar pentru persoane fizice, obținut de avocat cu împuternicire, fără drum la poliție. PDF pe email și original prin curier. Serviciu privat, nu Poliția.';
+  'Cazier judiciar pentru persoane fizice, obținut cu împuternicire semnată pe telefon, fără drum la poliție. PDF pe email și original prin curier. Serviciu privat, nu Poliția.';
 const PUBLISHED = '2026-10-05';
 const UPDATED = '2026-11-02';
 
@@ -36,8 +35,8 @@ const CHOICES = [
 ] as const;
 
 const FAQ = [
-  { q: 'Sunteți Poliția sau un site al statului?', a: 'Nu. Documentero este un serviciu privat. Cazierul îl eliberează Poliția Română; noi depunem cererea în numele tău, prin avocat, și ți-l trimitem.' },
-  { q: 'Pot să-l obțin gratuit?', a: 'Da. La ghișeul poliției sau, în format electronic, pe hub.mai.gov.ro ori ghiseul.ro, dacă ești cetățean român și îți faci cont. La noi plătești avocatul, drumul și livrarea, nu documentul.' },
+  { q: 'Sunteți Poliția sau un site al statului?', a: 'Nu. Documentero este un serviciu privat. Cazierul îl eliberează Poliția Română; cererea se depune pe bază de împuternicire, iar cazierul ți-l trimitem.' },
+  { q: 'Pot să-l obțin gratuit?', a: 'Da. La ghișeul poliției sau, în format electronic, pe hub.mai.gov.ro ori ghiseul.ro, dacă ești cetățean român și îți faci cont. La noi plătești cererea completată online, procesarea și livrarea, nu documentul.' },
   { q: 'Cât e valabil cazierul judiciar?', a: '6 luni de la eliberare. Unele instituții sau state străine cer unul mai nou; verifică înainte să comanzi.' },
   { q: 'Ce trebuie să trimit?', a: 'Actul de identitate (poză față-verso), un selfie cu el și semnătura în formular. Durează câteva minute de pe telefon.' },
   { q: 'Sunt plecat din țară. Merge?', a: 'Da. Semnezi împuternicirea online, iar originalul ți-l trimitem prin curier internațional. Dacă documentul e pentru alt stat, poți adăuga traducere și apostilă.' },
@@ -53,9 +52,9 @@ export default async function CazierJudiciarAdsPage() {
 
   const graph = documenteroServiceGraph({
     path: PATH,
-    name: 'Cazier judiciar persoană fizică, obținut prin avocat',
+    name: 'Cazier judiciar persoană fizică',
     description: DESCRIPTION,
-    serviceType: 'Obținere cazier judiciar prin avocat',
+    serviceType: 'Obținere cazier judiciar',
     offers: [
       { name: 'Cazier judiciar', price: p.basePrice },
       { name: 'Cazier judiciar, procesare urgentă', price: p.basePrice + urgenta },
@@ -74,13 +73,13 @@ export default async function CazierJudiciarAdsPage() {
         <ServiceHero
           crumb="Cazier judiciar"
           eyebrow="Persoane fizice · serviciu privat, nu Poliția"
-          title="Cazier judiciar fără drum la poliție. Îl obține avocatul, tu îl primești."
-          intro="Semnezi împuternicirea pe telefon, avocatul depune cererea, iar Poliția eliberează cazierul. Ți-l trimitem în PDF pe email și originalul prin curier, în țară sau în străinătate."
+          title="Cazier judiciar fără drum la poliție. Semnezi pe telefon și îl primești acasă."
+          intro="Semnezi împuternicirea pe telefon, cererea se depune pe baza ei, iar Poliția eliberează cazierul. Ți-l trimitem în PDF pe email și originalul prin curier, în țară sau în străinătate."
           orderSlug="cazier-judiciar-persoana-fizica"
           cta="Comandă cazierul"
           secondary={{ label: 'Variantele gratuite', href: '#variante' }}
           facts={[[`${p.estimatedDays ?? 5} zile`, 'lucrătoare, standard'], ['6 luni', 'valabilitate'], ['PDF + original', 'email și curier']]}
-          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Avocata depune o cerere la ghișeu" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
+          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="O cerere depusă la ghișeu" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
           priceLabel="Cazier judiciar, persoană fizică"
           price={p.basePrice}
           optionsTitle="Opțional"
@@ -90,11 +89,11 @@ export default async function CazierJudiciarAdsPage() {
             { name: 'Traducere autorizată', desc: 'pentru străinătate', price: traducere },
             { name: 'Apostilă de la Haga', desc: 'pentru state din afara UE', price: apostila },
           ]}
-          note="Prețul include onorariul avocatului și procesarea. Opțiunile și curierul se aleg în formular; totalul îl vezi înainte de plată."
+          note="Prețul include procesarea comenzii. Opțiunile și curierul se aleg în formular; totalul îl vezi înainte de plată."
         />
 
         <QuickAnswer updated={UPDATED}>
-          Cazierul judiciar îl eliberează Poliția Română și e valabil 6 luni. Îl poți cere gratuit la ghișeu sau, în format electronic, pe hub.mai.gov.ro și ghiseul.ro. Documentero este un serviciu privat: un avocat cu împuternicire ({LEGAL_BASIS.short}) depune cererea pentru tine, iar tu primești cazierul pe hârtie și în PDF, fără să mergi nicăieri. Costă {lei(p.basePrice)} lei, cu urgență {lei(p.basePrice + urgenta)} lei.
+          Cazierul judiciar îl eliberează Poliția Română și e valabil 6 luni. Îl poți cere gratuit la ghișeu sau, în format electronic, pe hub.mai.gov.ro și ghiseul.ro. Documentero este un serviciu privat: semnezi împuternicirea pe telefon, cererea se depune pe baza ei, iar tu primești cazierul pe hârtie și în PDF, fără să mergi nicăieri. Costă {lei(p.basePrice)} lei, cu urgență {lei(p.basePrice + urgenta)} lei.
         </QuickAnswer>
 
         <Section id="variante" className="mt-24 flex scroll-mt-24 flex-col gap-7 lg:mt-32">
@@ -119,7 +118,7 @@ export default async function CazierJudiciarAdsPage() {
               {[
                 ['Completezi formularul', 'Datele tale, poza actului de identitate, un selfie și semnătura.'],
                 ['Plătești online', 'Cu cardul, prin Stripe. Primești factură pe email.'],
-                ['Avocatul depune cererea', 'Cu împuternicire avocațială, la poliție.'],
+                ['Cererea se depune', 'Pe baza împuternicirii semnate, la poliție.'],
                 ['Primești cazierul', 'PDF pe email, originalul prin curier.'],
               ].map(([t, d], i) => (
                 <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">
@@ -134,15 +133,14 @@ export default async function CazierJudiciarAdsPage() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea, cu număr din registrul Baroului',
-                'Depunerea cererii și ridicarea cazierului',
+                'Cererea completată online și împuternicirea semnată pe telefon',
                 'PDF pe email și originalul prin curier',
                 'Banii înapoi dacă cererea nu se poate rezolva',
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
               ))}
             </ul>
-            <span className="text-[13px] text-d-muted">Cazierul în sine e gratuit. Noi vindem drumul și dosarul.</span>
+            <span className="text-[13px] text-d-muted">Cazierul în sine e gratuit. La noi plătești cererea, procesarea și livrarea.</span>
           </Card>
         </Section>
 

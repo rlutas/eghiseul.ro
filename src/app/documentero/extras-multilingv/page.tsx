@@ -13,9 +13,9 @@ import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 export const revalidate = 3600;
 
 const PATH = '/extras-multilingv/';
-const TITLE = 'Extras Multilingv Certificat de Naștere: în 23 de State, prin Avocat';
+const TITLE = 'Extras Multilingv Certificat de Naștere: Acceptat în 23 de State';
 const DESCRIPTION =
-  'Extras multilingv de naștere (Convenția CIEC nr. 16), obținut prin avocat: fără traducere și apostilă în Italia, Spania, Germania, Franța și alte 19 state.';
+  'Extras multilingv de naștere (Convenția CIEC nr. 16), obținut online: fără traducere și apostilă în Italia, Spania, Germania, Franța și alte 19 state.';
 const DATE_PUBLISHED = '2026-09-19';
 const DATE_MODIFIED = '2026-11-02';
 
@@ -38,7 +38,7 @@ const FAQ = [
   { q: 'Pot cere extrasul pentru copilul meu?', a: 'Da, ca părinte. Pentru un alt adult, doar el semnează împuternicirea.' },
   { q: 'Ce diferență e față de un certificat tradus?', a: 'Extrasul multilingv e acceptat fără traducere în toate statele care aplică Convenția CIEC nr. 16. Un certificat tradus e primit după regulile fiecărei instituții, iar traducerea autorizată o plătești separat.' },
   { q: 'E același lucru cu „certificatul de naștere internațional”?', a: 'Așa îi spun mulți. Temeiul lui e Convenția CIEC nr. 16 (Viena, 1976), la care România a aderat prin Legea nr. 65/2012. Nu-l confunda cu formularul standard multilingv din Regulamentul (UE) 2016/1191: acela e o anexă de traducere care însoțește certificatul și se folosește doar între statele UE.' },
-  { q: 'Trebuie să merg la notar pentru împuternicire?', a: `Nu. Împuternicirea avocațială se semnează electronic în formular și e recunoscută de starea civilă în temeiul ${LEGAL_BASIS.shortGen}.` },
+  { q: 'Trebuie să merg la notar pentru împuternicire?', a: 'Nu. Împuternicirea se semnează electronic, direct în formular, fără drum la notar.' },
 ];
 
 /*
@@ -70,7 +70,7 @@ export default async function ExtrasMultilingvPage() {
     path: PATH,
     name: 'Extras multilingv de naștere',
     description: DESCRIPTION,
-    serviceType: 'Obținere acte de stare civilă prin avocat',
+    serviceType: 'Obținere acte de stare civilă',
     offers: [
       { name: 'Extras multilingv de naștere', price: pN.basePrice },
       { name: 'Extras multilingv de căsătorie', price: pC.basePrice },
@@ -91,7 +91,7 @@ export default async function ExtrasMultilingvPage() {
           crumb="Extras multilingv de naștere"
           eyebrow="Convenția CIEC nr. 16 · Legea nr. 65/2012"
           title="Extrasul multilingv de naștere: fără traducere și fără apostilă în 23 de state."
-          intro="Un extras al actului tău de naștere, eliberat de starea civilă din România, cu rubricile în română și franceză și traducerea lor pe verso. Îl depui direct la primăria, notarul sau autoritatea din statul unde locuiești, dacă statul aplică Convenția CIEC nr. 16. Avocatul nostru îl obține și ți-l trimite prin curier."
+          intro="Un extras al actului tău de naștere, eliberat de starea civilă din România, cu rubricile în română și franceză și traducerea lor pe verso. Îl depui direct la primăria, notarul sau autoritatea din statul unde locuiești, dacă statul aplică Convenția CIEC nr. 16. Semnezi împuternicirea pe telefon, iar extrasul ți-l trimitem prin curier."
           orderSlug="extras-multilingv-certificat-nastere"
           cta="Comandă extrasul"
           secondary={{ label: 'Când nu e suficient', href: '#limite' }}
@@ -136,7 +136,7 @@ export default async function ExtrasMultilingvPage() {
             <div className="flex flex-col gap-3 lg:col-span-8">
               <Eyebrow>Extras multilingv de căsătorie</Eyebrow>
               <H2 className="sm:text-[32px]">Aceeași procedură, pentru actul de căsătorie.</H2>
-              <Prose paras={['Pentru rezidența partenerului, schimbarea numelui în actele străine sau pensia de urmaș, instituțiile din statele convenției acceptă extrasul multilingv de căsătorie în locul certificatului tradus. Îl cere oricare dintre soți; avocatul depune la primăria care păstrează actul de căsătorie. Dacă ai divorțat, mențiunea apare și pe extras, cu condiția să fie înscrisă pe actul de căsătorie din România.']} />
+              <Prose paras={['Pentru rezidența partenerului, schimbarea numelui în actele străine sau pensia de urmaș, instituțiile din statele convenției acceptă extrasul multilingv de căsătorie în locul certificatului tradus. Îl cere oricare dintre soți, iar cererea se depune la primăria care păstrează actul de căsătorie. Dacă ai divorțat, mențiunea apare și pe extras, cu condiția să fie înscrisă pe actul de căsătorie din România.']} />
               <p className="m-0 text-[14px] text-d-muted">
                 Ai nevoie și de certificatul de căsătorie pe hârtie? Vezi <Link href="/certificat-de-casatorie/" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">duplicatul certificatului de căsătorie</Link>, cu extrasul ca opțiune în aceeași comandă.
               </p>
@@ -195,12 +195,12 @@ export default async function ExtrasMultilingvPage() {
           ]}
           acte={['Act de identitate valabil (buletin sau pașaport), poză față-verso', 'Datele nașterii: data, localitatea, numele părinților', 'Țara în care folosești extrasul', 'Semnătura ta, în formular']}
           rows={[
-            ['Unde depui', 'la orice primărie, cu programare', 'nicăieri; depune avocatul'],
+            ['Unde depui', 'la orice primărie, cu programare', 'nicăieri; semnezi online împuternicirea'],
             ['Traducere', 'nu e nevoie în statele convenției', 'nu e nevoie în statele convenției'],
             ['Apostilă', 'nu e nevoie în statele convenției', 'nu e nevoie în statele convenției; în rest îți spunem ce trebuie'],
             ['Taxă', '0 lei sau taxă locală', `${lei(pN.basePrice)} lei, tot inclus`],
             ['Termen', 'legal, până la 30 de zile', 'același termen; status la fiecare pas'],
-            ['Din străinătate', 'la consulatul de carieră, cu programare', 'avocatul depune în România, curier internațional'],
+            ['Din străinătate', 'la consulatul de carieră, cu programare', 'cererea se depune în România, curier internațional'],
           ]}
           diasporaTitle="Pentru cine e gândit extrasul: cei care locuiesc în statele convenției"
           diaspora={[
@@ -229,8 +229,7 @@ export default async function ExtrasMultilingvPage() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea avocațială, cu număr din registrul Baroului',
-                'Depunerea cererii și ridicarea extrasului de la primărie',
+                'Cererea completată online și împuternicirea semnată pe telefon',
                 'Verificarea țării: îți spunem dacă extrasul e acceptat acolo',
                 'Scanul pe email în ziua ridicării, originalul prin curier, oriunde în UE',
                 'Banii înapoi dacă primăria refuză și nu se poate rezolva',
@@ -238,7 +237,7 @@ export default async function ExtrasMultilingvPage() {
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
               ))}
             </ul>
-            <span className="text-[13px] text-d-muted">Extrasul în sine e gratuit la ghișeu. Noi vindem drumul și dosarul.</span>
+            <span className="text-[13px] text-d-muted">Extrasul în sine e gratuit la ghișeu. La noi plătești cererea, urmărirea și livrarea.</span>
           </Card>
         </Section>
 

@@ -192,8 +192,8 @@ export default async function CertificatIntegritatePage() {
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20 mb-6">
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
                     <strong className="text-primary-500">Certificatul de Integritate Comportamentală</strong> se
-                    obține de la IGPR. Îl primești rapid prin noi, fără deplasare. Avocatul nostru colaborator,
-                    înscris în Barou, se ocupă de procedura legală la IGPR în numele tău:
+                    obține de la IGPR. Prin eGhișeul.ro îl comanzi online, fără deplasare; cererea se depune
+                    pe bază de împuternicire, pe care o semnezi online:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     {[
@@ -323,8 +323,8 @@ export default async function CertificatIntegritatePage() {
               <p>
                 Prin eGhișeul obții <strong>certificatul de integritate comportamentala online</strong>, fără drum
                 la ghișeul Poliției. Procesul de <strong>eliberare certificat de integritate comportamentala
-                online</strong> este complet digital: completezi datele, faci verificarea de identitate, plătești,
-                iar noi depunem cererea și îți trimitem documentul pe email.
+                online</strong> este complet digital: completezi datele, faci verificarea de identitate, plătești
+                și semnezi împuternicirea pe baza căreia se depune cererea, iar documentul îl primești pe email.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-white p-5">
                 <h3 className="font-bold text-secondary-900 mb-2">
@@ -418,7 +418,7 @@ export default async function CertificatIntegritatePage() {
             <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
               <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary-500/0 via-primary-500/50 to-primary-500/0" aria-hidden="true" />
               {[
-                { step: 1, title: 'Completezi Formularul', desc: 'Introduci datele personale, iar avocatul colaborator depune cererea la IGPR în numele tău.', icon: FileText },
+                { step: 1, title: 'Completezi Formularul', desc: 'Introduci datele personale și semnezi online împuternicirea pe baza căreia se depune cererea la IGPR.', icon: FileText },
                 { step: 2, title: 'Verificare Identitate', desc: 'Încarci actul de identitate și faci un selfie pentru verificarea KYC.', icon: ScanFace },
                 { step: 3, title: 'Plătești Securizat', desc: 'Card, Apple Pay, Google Pay. Prețul afișat e final.', icon: CreditCard },
                 { step: 4, title: 'Primești Certificatul', desc: `În ${formatEstimatedDays(service)} primești documentul scanat pe email; originalul prin curier, dacă îl ceri.`, icon: CheckCircle },
@@ -447,8 +447,8 @@ export default async function CertificatIntegritatePage() {
                 Cum Arată Certificatul de Integritate Comportamentală — Specimen
               </h2>
               <p className="text-neutral-600 max-w-2xl mx-auto">
-                Certificatul îl eliberează Poliția Română, conform Legii 118/2019, pe hârtie, iar avocatul îl ridică de la ghișeu.
-                Ți-l trimitem scanat pe email; originalul ajunge la tine prin curier doar dacă îl ceri.
+                Certificatul îl eliberează Poliția Română, conform Legii 118/2019, pe hârtie, la ghișeu, de unde se ridică.
+                Îl primești scanat pe email; originalul ajunge la tine prin curier doar dacă îl ceri.
               </p>
             </div>
 
@@ -593,13 +593,13 @@ export default async function CertificatIntegritatePage() {
             { q: 'Când este obligatoriu?', a: 'Conform Legii 118/2019, este cerut la angajarea în roluri care presupun contact direct cu minori sau cu persoane vulnerabile: școli, creșe, after-school, cluburi sportive de copii, voluntariat și medii sensibile precum cel medical sau social.' },
             { q: 'În cât timp primesc certificatul de integritate?', a: `${formatEstimatedDays(service)} în mod standard. Există și opțiunea Urgent, în ${formatUrgentDays(service)}.` },
             { q: 'Cât este valabil certificatul?', a: 'De regulă aproximativ 6 luni de la eliberare, însă valabilitatea efectivă depinde de cerințele instituției sau angajatorului care îl solicită. Verifică termenul cerut înainte de depunere.' },
-            { q: 'De ce aveți nevoie de datele mele personale?', a: 'Datele personale și actul de identitate sunt necesare pentru a depune cererea la IGPR în numele tău și pentru verificarea de identitate (KYC), cerută de procedura oficială. Datele sunt prelucrate securizat.' },
-            { q: 'Pot obține certificatul de integritate comportamentală online, fără să merg la Poliție?', a: 'Da. Întregul proces este online: completezi formularul, faci verificarea de identitate și plătești, iar noi depunem cererea la IGPR. Primești certificatul scanat pe email, fără deplasare și fără cont pe platforma oficială.' },
+            { q: 'De ce aveți nevoie de datele mele personale?', a: 'Datele personale și actul de identitate sunt necesare pentru cererea care se depune la IGPR pe baza împuternicirii tale și pentru verificarea de identitate (KYC), cerută de procedura oficială. Datele sunt prelucrate securizat.' },
+            { q: 'Pot obține certificatul de integritate comportamentală online, fără să merg la Poliție?', a: 'Da. Întregul proces este online: completezi formularul, faci verificarea de identitate și plătești, iar cererea se depune la IGPR pe baza împuternicirii pe care o semnezi online. Primești certificatul scanat pe email, fără deplasare și fără cont pe platforma oficială.' },
             // Taxă (verificat 02.11.2026): pagina IGPR pentru certificatul de integritate nu prevede nicio taxă https://politiaromana.ro/ro/utile/documente-eliberari-acte/obtinerea-certificatului-de-cazier-judiciar-de-integritate-comportamentala/obtinerea-certificatului-de-integritate-comportamentala1 ; Legea nr. 1/2017 art. VI a abrogat taxele extrajudiciare de timbru (Legea 117/1999) https://legislatie.just.ro/Public/DetaliiDocument/185507 . Nu plătim IGPR nimic pe aceste comenzi (fără taxa_institutie în supplier_tariffs).
-            { q: 'Certificatul de integritate comportamentală este gratuit?', a: 'La ghișeul Poliției nu se plătește taxă: pagina IGPR nu prevede niciuna, iar taxele extrajudiciare de timbru au fost abrogate din februarie 2017. Prin eGhișeul plătești serviciul nostru (avocat, depunere, ridicare, livrare), la prețul afișat, care e final.' },
+            { q: 'Certificatul de integritate comportamentală este gratuit?', a: 'La ghișeul Poliției nu se plătește taxă: pagina IGPR nu prevede niciuna, iar taxele extrajudiciare de timbru au fost abrogate din februarie 2017. Prin eGhișeul plătești serviciul nostru (toată procedura: depunere pe bază de împuternicire, ridicare, scanare, livrare), la prețul afișat, care e final.' },
             { q: 'Pot obține certificatul în Cluj, București sau alt oraș?', a: 'Da. Pentru că serviciul este 100% online, îl poți obține din orice județ — București, Cluj, Iași, Timișoara, Constanța sau oriunde te afli — fără să te deplasezi la un sediu IGPR local.' },
             { q: '„Adeverința de integritate comportamentală” este același lucru cu certificatul?', a: 'Da. Unele instituții folosesc denumirea de adeverință, dar se referă la același document emis de IGPR conform Legii 118/2019.' },
-            { q: 'Certificatul vine pe email sau pe hârtie?', a: 'Îl primești scanat pe email. Poliția Română îl eliberează pe hârtie, la ghișeu; avocatul îl ridică și ți-l scanăm. Originalul ți-l trimitem prin curier doar dacă îl ceri.' },
+            { q: 'Certificatul vine pe email sau pe hârtie?', a: 'Îl primești scanat pe email. Poliția Română îl eliberează pe hârtie, la ghișeu; de acolo se ridică și se scanează. Originalul ți-l trimitem prin curier doar dacă îl ceri.' },
           ]}
         />
 

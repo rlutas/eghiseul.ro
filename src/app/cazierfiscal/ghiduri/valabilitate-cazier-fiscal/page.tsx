@@ -62,7 +62,7 @@ export default async function Page() {
         ['daca-e-o-greseala', 'Dacă în cazier e o greșeală'],
       ]}
       readMinutes={5}
-      orderLead="Dacă îți trebuie un certificat nou pentru un dosar, cererea o poate depune avocatul nostru, pe baza împuternicirii semnate pe telefon. Certificatul vine pe email. Gratuit îl iei tot de la ANAF, din SPV sau de la ghișeu."
+      orderLead="Dacă îți trebuie un certificat nou pentru un dosar, îl poți comanda online: semnezi împuternicirea pe telefon, iar cererea se depune pe baza ei. Certificatul vine pe email. Gratuit îl iei tot de la ANAF, din SPV sau de la ghișeu."
     >
       <h2 id="cat-e-valabil">Cât e valabil certificatul</h2>
       <p>
@@ -167,7 +167,7 @@ export default async function Page() {
       </p>
       <p>
         Vrei doar certificatul, fără bătăi de cap? Îl poți cere singur, <Link href="/ghiduri/cazier-fiscal-din-spv/">din SPV</Link>,
-        sau ni-l lași nouă: <Link href="/">cazier fiscal online prin avocat</Link>, {lei(p.basePrice)} lei.
+        sau îl comanzi online: <Link href="/">cazier fiscal online, fără SPV</Link>, {lei(p.basePrice)} lei.
       </p>
     </CazierFiscalGuide>
   );

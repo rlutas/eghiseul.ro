@@ -173,13 +173,13 @@ export default async function CazierFiscalOnlinePage() {
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20 mb-6">
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
                     <strong className="text-primary-500">Cazierul Fiscal</strong> arată dacă ai fapte
-                    sancționate de legile fiscale înscrise la ANAF. Îl obții rapid de la noi, iar avocatul nostru colaborator,
-                    înscris în Barou, se ocupă de procedura legală la ANAF în numele tău:
+                    sancționate de legile fiscale înscrise la ANAF. Îl eliberează ANAF, iar prin eGhișeul.ro îl comanzi online;
+                    cererea se depune pe bază de împuternicire, pe care o semnezi online:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     {[
                       'Completezi formularul cu datele tale (CNP)',
-                      'Verificăm și depunem cererea la ANAF',
+                      'Semnezi online împuternicirea pentru depunerea cererii',
                       'Plătești securizat, fără cont SPV',
                       `Primești cazierul fiscal scanat pe email în ${formatEstimatedDays(service)}`,
                     ].map((step) => (
@@ -268,7 +268,7 @@ export default async function CazierFiscalOnlinePage() {
           ]}
         >
           Cazierul fiscal îl eliberează ANAF, gratuit la ghișeu sau din SPV dacă ai cont. Arată faptele sancționate de
-          legislația fiscală, nu datoriile. Fără cont SPV, îl obținem noi prin avocat, doar pentru persoane fizice; pentru
+          legislația fiscală, nu datoriile. Fără cont SPV, îl poți comanda online prin eGhișeul.ro, doar pentru persoane fizice; pentru
           o firmă se cere pe numele asociatului sau al administratorului.
         </ServiceAnswerBlock>
 
@@ -322,8 +322,8 @@ export default async function CazierFiscalOnlinePage() {
               </p>
               <p>
                 Prin eGhișeul obții <strong>cazierul fiscal online</strong>, fără drum la ghișeul ANAF. Ai nevoie
-                doar de CNP și un act de identitate. Noi depunem cererea și îți trimitem
-                <strong> certificatul de cazier fiscal</strong> scanat pe email, iar originalul prin curier, dacă îl alegi: o alternativă la
+                doar de CNP și un act de identitate. Cererea se depune pe bază de împuternicire, iar
+                <strong> certificatul de cazier fiscal</strong> îl primești scanat pe email, iar originalul prin curier, dacă îl alegi: o alternativă la
                 procedura clasică de tip <strong>anaf cazier fiscal online</strong>.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-white p-5">
@@ -353,7 +353,7 @@ export default async function CazierFiscalOnlinePage() {
                 <p>
                   Poți face verificarea prin <strong>Spațiul Privat Virtual (SPV)</strong> al ANAF (cu cont SPV)
                   sau prin eGhișeul, complet online și fără cont SPV: completezi formularul cu
-                  CNP-ul tău, noi depunem cererea la ANAF, iar tu primești cazierul fiscal scanat pe email și, la cerere, originalul prin curier.
+                  CNP-ul tău, semnezi împuternicirea pe baza căreia se depune cererea la ANAF, iar tu primești cazierul fiscal scanat pe email și, la cerere, originalul prin curier.
                   Astfel verifici exact ce conține cazierul tău fiscal, fără drum la ghișeu.
                 </p>
               </div>
@@ -428,7 +428,7 @@ export default async function CazierFiscalOnlinePage() {
             <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
               <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary-500/0 via-primary-500/50 to-primary-500/0" aria-hidden="true" />
               {[
-                { step: 1, title: 'Completezi Formularul', desc: 'Introduci datele tale personale, inclusiv CNP-ul, iar avocatul colaborator depune cererea la ANAF în numele tău.', icon: FileText },
+                { step: 1, title: 'Completezi Formularul', desc: 'Introduci datele tale personale, inclusiv CNP-ul, și semnezi online împuternicirea pe baza căreia se depune cererea la ANAF.', icon: FileText },
                 { step: 2, title: 'Verificare Identitate', desc: 'Încarci actul de identitate și un selfie pentru validarea KYC, conform cerințelor.', icon: ScanFace },
                 { step: 3, title: 'Plătești Securizat', desc: 'Card, Apple Pay, Google Pay. ANAF nu percepe taxă pentru certificat; plătești doar serviciul nostru.', icon: CreditCard },
                 { step: 4, title: 'Primești Documentul', desc: `În ${formatEstimatedDays(service)} primești cazierul fiscal scanat pe email; originalul vine prin curier, dacă alegi livrarea.`, icon: CheckCircle },
@@ -457,8 +457,8 @@ export default async function CazierFiscalOnlinePage() {
                 Cum Arată Cazierul Fiscal — Specimen
               </h2>
               <p className="text-neutral-600 max-w-2xl mx-auto">
-                E același certificat pe care îl dă ghișeul ANAF: pe hârtie, cu antetul ANAF. Îl ridică
-                avocatul, ți-l trimitem scanat pe email și, dacă alegi livrarea, originalul prin curier.
+                E același certificat pe care îl dă ghișeul ANAF: pe hârtie, cu antetul ANAF. Certificatul se ridică
+                de la ghișeu, îl primești scanat pe email și, dacă alegi livrarea, originalul prin curier.
               </p>
             </div>
 
@@ -489,7 +489,7 @@ export default async function CazierFiscalOnlinePage() {
                 </h3>
                 <p className="text-neutral-600 leading-relaxed mb-6">
                   Cazierul fiscal pe care îl primești este <strong>identic cu cel eliberat la ghișeul ANAF</strong> —
-                  doar că îl ridică avocatul: primești scanul pe email și originalul prin curier, fără drum și fără cont SPV.
+                  doar că nu mergi tu la ghișeu: primești scanul pe email și originalul prin curier, fără drum și fără cont SPV.
                 </p>
                 <ul className="space-y-4">
                   {[
@@ -569,10 +569,10 @@ export default async function CazierFiscalOnlinePage() {
             { q: 'Care este diferența dintre cazier fiscal și cazier judiciar?', a: 'Cazierul fiscal este emis de ANAF și se referă la faptele sancționate de legile fiscale, contabile și vamale. Cazierul judiciar este emis de Poliție/IGPR și conține eventualele condamnări penale. Sunt două documente diferite, cu instituții și scopuri diferite.' },
             { q: 'Cât este valabil cazierul fiscal?', a: 'Cazierul fiscal este valabil 30 de zile de la data emiterii și numai în scopul pentru care a fost eliberat (OG 39/2015 art. 9 alin. (7)). Pentru două dosare diferite se cer două certificate.' },
             { q: 'În cât timp primesc cazierul fiscal?', a: `${formatEstimatedDays(service)} în mod standard. Există și opțiunea Urgent pentru livrare mai rapidă.` },
-            { q: 'De ce aveți nevoie de datele mele personale?', a: 'CNP-ul și actul de identitate sunt necesare pentru a depune cererea de cazier fiscal în numele tău la ANAF și pentru validarea identității (KYC). Datele sunt prelucrate securizat și folosite exclusiv pentru emiterea documentului.' },
+            { q: 'De ce aveți nevoie de datele mele personale?', a: 'CNP-ul și actul de identitate sunt necesare pentru cererea de cazier fiscal care se depune la ANAF pe baza împuternicirii tale și pentru validarea identității (KYC). Datele sunt prelucrate securizat și folosite exclusiv pentru emiterea documentului.' },
             { q: 'Pot cere cazier fiscal pentru o firmă?', a: 'Această pagină acoperă cazierul fiscal pentru persoană fizică. Pentru persoane juridice (firme) procedura și actele diferă — contactează-ne și te ajutăm cu varianta potrivită.' },
             { q: 'Cazierul fiscal este gratuit?', a: 'Îl poți obține gratuit prin Spațiul Privat Virtual (SPV) al ANAF dacă ai cont SPV. Prin noi plătești un tarif pentru serviciul complet 100% online, fără cont SPV și fără deplasare la ghișeu.' },
-            { q: 'Cazierul fiscal vine ca PDF semnat de ANAF?', a: 'Nu. ANAF eliberează certificatul pe hârtie, la ghișeu; avocatul îl ridică, iar noi ți-l trimitem scanat pe email și, dacă alegi livrarea, originalul prin curier, în țară sau în străinătate. Varianta electronică, semnată de ANAF, există doar dacă îl ceri singur din SPV.' },
+            { q: 'Cazierul fiscal vine ca PDF semnat de ANAF?', a: 'Nu. ANAF eliberează certificatul pe hârtie, la ghișeu; de acolo se ridică, iar tu îl primești scanat pe email și, dacă alegi livrarea, originalul prin curier, în țară sau în străinătate. Varianta electronică, semnată de ANAF, există doar dacă îl ceri singur din SPV.' },
             { q: 'Cum verific cazierul fiscal?', a: 'Nu există o verificare separată de eliberare: singurul mod oficial de a verifica situația ta în cazierul fiscal este să soliciți certificatul de cazier fiscal de la ANAF. Îl poți obține prin SPV (cu cont și semnătură electronică) sau prin eGhișeul, complet online și fără cont SPV.' },
             { q: 'Care e diferența dintre cazierul fiscal și certificatul de atestare fiscală?', a: 'Cazierul fiscal arată dacă figurezi cu fapte sancționate de legile fiscale; datoriile nu apar în el. Certificatul de atestare fiscală arată situația obligațiilor tale de plată la un moment dat. Sunt documente ANAF diferite. Această pagină se referă la cazierul fiscal.' },
             { q: 'Pot obține cazierul fiscal fără cont SPV?', a: 'Da. Prin eGhișeul depui cererea fără cont în Spațiul Privat Virtual și fără semnătură electronică proprie — ai nevoie doar de CNP și un act de identitate, iar noi ne ocupăm de relația cu ANAF.' },

@@ -37,7 +37,7 @@ export default function Page() {
         {
           slug: 'certificat-integritate',
           label: 'Certificat de Integritate Comportamentală',
-          desc: 'Îl obținem noi de la Poliție, cu împuternicire avocațială.',
+          desc: 'Îl comanzi online, cu împuternicire semnată la distanță.',
         },
         {
           slug: 'cazier-judiciar',
@@ -199,9 +199,10 @@ export default function Page() {
       </p>
       <p>
         A treia variantă e mandatul. Certificatul se poate obține prin avocat, în baza împuternicirii
-        avocațiale, sau prin altă persoană, cu procură notarială autentică. Asta facem noi, prin{' '}
-        <Link href={serviceUrl('certificat-integritate')}>serviciul de certificat de integritate</Link>:
-        depunem și ridicăm în locul tău, iar ce plătești e munca și livrarea, nu documentul. Are sens
+        avocațiale, sau prin altă persoană, cu procură notarială autentică. Prin{' '}
+        <Link href={serviceUrl('certificat-integritate')}>serviciul de certificat de integritate</Link>{' '}
+        te ajutăm cu partea online: semnezi împuternicirea, cererea se depune pe baza ei, iar certificatul
+        se ridică de la ghișeu; ce plătești e munca și livrarea, nu documentul. Are sens
         dacă ești în străinătate, dacă nu ai semnătură electronică calificată sau dacă îți trebuie în
         aceeași comandă cu{' '}
         <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar</Link>, o traducere sau apostila

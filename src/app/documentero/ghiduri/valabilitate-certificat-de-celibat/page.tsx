@@ -5,7 +5,7 @@ import { Card, Eyebrow, FaqList, H2, InfoTable, RelatedServices, Section, Update
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, LAWYER, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo, PROCESSING_STATS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -115,7 +115,7 @@ export default async function GhidValabilitateCelibatPage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)} · procedura verificată cu <Link href="/despre/" className="underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link></span>
+                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -198,7 +198,7 @@ export default async function GhidValabilitateCelibatPage() {
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum în țară</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Certificatul de celibat, obținut de avocat, cu apostilă și traducere la alegere</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Certificatul de celibat, comandat online, cu apostilă și traducere la alegere</span>
               <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
               <span className="text-[13px] text-d-dark-muted">La ghișeu: gratuit sau taxă locală, dacă mergi tu.</span>
               <Link href="/comanda/certificat-celibat/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
@@ -210,7 +210,7 @@ export default async function GhidValabilitateCelibatPage() {
         <Section className="mt-16">
           <Card className="flex flex-col gap-2 p-6">
             <H2 className="sm:text-[24px]">Cine scrie aici</H2>
-            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un serviciu privat, nu o instituție publică și nu are legătură cu primăriile. Adeverința o eliberează serviciul de stare civilă; noi o obținem în numele tău, prin avocat. Poți să o ceri și singur, la ghișeu, gratuit sau cu taxă locală.</p>
+            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un serviciu privat, nu o instituție publică și nu are legătură cu primăriile. Adeverința o eliberează serviciul de stare civilă; prin noi o comanzi online, pe bază de împuternicire. Poți să o ceri și singur, la ghișeu, gratuit sau cu taxă locală.</p>
           </Card>
         </Section>
 

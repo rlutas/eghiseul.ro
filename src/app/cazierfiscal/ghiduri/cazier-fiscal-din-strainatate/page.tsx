@@ -61,7 +61,7 @@ export default async function Page() {
         ['esti-cetatean-strain', 'Ești cetățean străin?'],
       ]}
       readMinutes={3}
-      orderLead="Semnezi împuternicirea pe telefon, de oriunde ai fi. Avocatul depune cererea la ANAF, tu primești certificatul scanat pe email, iar originalul ți-l trimitem prin curier, și în străinătate."
+      orderLead="Semnezi împuternicirea pe telefon, de oriunde ai fi. Cererea se depune la ANAF pe baza ei, tu primești certificatul scanat pe email, iar originalul ți-l trimitem prin curier, și în străinătate."
     >
       <h2 id="din-spv">Varianta 1: din SPV, dacă ai cont</h2>
       <p>
@@ -82,7 +82,7 @@ export default async function Page() {
         alin. 8).
       </p>
       <p>
-        La noi, împuternicitul e avocatul: semnezi pe telefon împuternicirea avocațială, el depune cererea, iar
+        La noi, semnezi pe telefon împuternicirea, cererea se depune pe baza ei, iar
         certificatul ți-l trimitem scanat pe email și, dacă vrei, originalul prin curier. Costă {lei(p.basePrice)} lei
         și durează 1–3 zile lucrătoare. Detalii pe <Link href="/">pagina de comandă a cazierului fiscal online</Link>.
       </p>

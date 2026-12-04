@@ -236,8 +236,8 @@ export default async function CazierJudiciarPJPage() {
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20 mb-6">
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
                     <strong className="text-blue-400">Cazierul Judiciar pentru Firmă</strong> atestă că
-                    persoana juridică nu are antecedente penale. Avocatul nostru colaborator, înscris în Barou,
-                    depune cererea la IGPR și coordonează procedura legală în numele firmei tale. Procesul este simplu:
+                    persoana juridică nu are antecedente penale. Prin eGhișeul.ro îl comanzi online, iar cererea
+                    se depune pe bază de împuternicire, pe care o semnezi online. Procesul este simplu:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     <li className="flex items-center gap-2">
@@ -598,7 +598,7 @@ export default async function CazierJudiciarPJPage() {
                 eGhișeul vs alți operatori și ghișeul Poliției
               </h2>
               <p className="text-neutral-600 max-w-2xl mx-auto">
-                Același cazier judiciar oficial emis de IGPR pentru firmă — diferă timpul, comoditatea și asistența juridică.
+                Același cazier judiciar oficial emis de IGPR pentru firmă — diferă timpul și comoditatea.
               </p>
             </div>
 
@@ -615,7 +615,6 @@ export default async function CazierJudiciarPJPage() {
                   ['Procesare 100% online', true, true, false],
                   ['Deplasare la ghișeu', false, false, true],
                   ['Auto-completare date firmă (CUI)', true, 'Variabil', false],
-                  ['Asistență avocat inclus', true, false, false],
                   ['Originalul prin curier, și în străinătate', true, 'Variabil', false],
                   ['Livrare pe email', 'Automat', true, 'Ridici fizic'],
                 ].map((row, i) => (

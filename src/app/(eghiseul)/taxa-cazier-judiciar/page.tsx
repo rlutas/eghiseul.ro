@@ -47,11 +47,11 @@ export default function Page() {
         },
         {
           q: 'Atunci ce plătesc dacă îl cer online?',
-          a: 'Serviciul, nu taxa: un avocat împuternicit de tine depune cererea, ridică certificatul, ți-l trimite scanat pe email și, dacă alegi livrarea, originalul prin curier. La noi costă 198 de lei pentru persoane fizice, cu factură.',
+          a: 'Serviciul, nu taxa: toată procedura, adică depunerea cererii pe baza împuternicirii semnate de tine, ridicarea certificatului, scanul pe email și, dacă alegi livrarea, originalul prin curier. La noi costă 198 de lei pentru persoane fizice, cu factură.',
         },
         {
           q: 'Pot obține cazier judiciar pentru altcineva?',
-          a: 'Da, dar numai cu procură notarială sau prin avocat, în baza împuternicirii avocațiale. Fluxul online funcționează exact pe acest mecanism: semnezi împuternicirea electronic, iar avocatul depune în numele tău.',
+          a: 'Da, dar numai cu procură notarială sau prin avocat, în baza împuternicirii avocațiale. Comanda online funcționează tot pe bază de împuternicire: o semnezi electronic, în formular, iar cererea se depune pe baza ei.',
         },
         {
           q: 'Pot plăti cu cardul?',
@@ -91,12 +91,12 @@ export default function Page() {
       <p>
         Statul nu eliberează cazierul printr-un click pentru oricine: îl primești la ghișeu, personal, sau prin
         împuternicit. Serviciile online, al nostru inclusiv, funcționează pe a doua cale: semnezi electronic o
-        împuternicire avocațială, avocatul depune cererea, ridică certificatul și ți-l trimite pe email, semnat
-        electronic.
+        împuternicire, pe baza căreia se depune cererea; certificatul se ridică de la ghișeu și îl primești scanat
+        pe email.
       </p>
       <p>
         La noi, <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar online</Link> costă 198 de lei pentru
-        persoane fizice. În preț intră împuternicirea, depunerea și ridicarea de către avocat, verificarea datelor
+        persoane fizice. În preț intră toată procedura: împuternicirea, depunerea cererii și ridicarea certificatului, verificarea datelor
         din actul tău de identitate și livrarea pe email; primești factură fiscală. Există și opțiuni contra cost:
         procesare urgentă, traducere autorizată, apostilă, livrare prin curier.
       </p>
@@ -146,7 +146,7 @@ export default function Page() {
       <h2>Pe scurt</h2>
       <p>
         Taxa de cazier judiciar nu mai există din 2017; la ghișeu, documentul e gratuit. Online plătești serviciul
-        de obținere prin avocat, util când nu poți ajunge personal. Dacă asta e situația ta, poți{' '}
+        de obținere pe bază de împuternicire, util când nu poți ajunge personal. Dacă asta e situația ta, poți{' '}
         <Link href="/servicii/cazier-judiciar-online/">comanda cazierul judiciar aici</Link>; dacă nu, ghișeul
         poliției rămâne varianta corectă și fără niciun cost.
       </p>

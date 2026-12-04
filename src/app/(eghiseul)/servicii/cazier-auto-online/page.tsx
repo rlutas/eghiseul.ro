@@ -83,7 +83,7 @@ const jsonLdGraph = buildServicePageGraph({
   description:
     'Serviciu de obținere a cazierului auto (fișa de evidență a conducătorului auto), eliberat de ' +
     'Poliția Rutieră: istoricul sancțiunilor rutiere, punctele de penalizare active și suspendările ' +
-    'permisului de conducere. Procesare 100% online prin avocat, livrare PDF pe email.',
+    'permisului de conducere. Comandă 100% online, livrare PDF pe email.',
   serviceType: 'Document Processing — Auto',
   datePublished: DATE_PUBLISHED,
   dateModified: DATE_MODIFIED,
@@ -183,8 +183,8 @@ export default async function CazierAutoOnlinePage() {
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
                     <strong className="text-primary-500">Cazierul auto</strong> — fișa de evidență a
                     conducătorului auto — arată istoricul tău la volan: amenzi, puncte de penalizare,
-                    suspendări ale permisului. Îl obținem de la Poliția Rutieră prin avocatul nostru
-                    colaborator înscris în Barou, care depune cererea în numele tău:
+                    suspendări ale permisului. Îl eliberează Poliția Rutieră, iar prin eGhișeul.ro îl comanzi
+                    online; cererea se depune pe bază de împuternicire, pe care o semnezi online:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     {[
@@ -222,7 +222,7 @@ export default async function CazierAutoOnlinePage() {
                       </div>
                       <div>
                         <p className="font-semibold text-secondary-900 text-sm">Livrare în {formatEstimatedDays(service)}</p>
-                        <p className="text-xs text-neutral-500">Procesare prin avocat</p>
+                        <p className="text-xs text-neutral-500">Comandă 100% online</p>
                       </div>
                     </div>
 
@@ -313,8 +313,8 @@ export default async function CazierAutoOnlinePage() {
               <p>
                 Prin eGhișeul obții <strong>cazierul auto online</strong>, fără drum la poliție și fără cont.
                 Ai nevoie doar de <strong>permisul de conducere</strong> (numărul permisului), actul de
-                identitate și un selfie cu actul. Avocatul nostru colaborator depune cererea la Poliția
-                Rutieră în numele tău, iar tu primești documentul PDF pe email — cu livrare opțională
+                identitate și un selfie cu actul. Cererea se depune la Poliția Rutieră pe bază de
+                împuternicire, pe care o semnezi online, iar tu primești documentul PDF pe email — cu livrare opțională
                 și prin curier.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-white p-5">
@@ -492,8 +492,8 @@ export default async function CazierAutoOnlinePage() {
                   Documentul de la Poliția Rutieră, la tine pe email
                 </h3>
                 <p className="text-neutral-600 leading-relaxed mb-6">
-                  Primești <strong>documentul PDF pe email</strong>, fără drumuri și fără cont — obținut de la
-                  Poliția Rutieră prin avocatul nostru colaborator, pe baza permisului tău de conducere.
+                  Primești <strong>documentul PDF pe email</strong>, fără drumuri și fără cont — eliberat de
+                  Poliția Rutieră pe baza permisului tău de conducere.
                 </p>
                 <ul className="space-y-4">
                   {[
@@ -611,15 +611,15 @@ export default async function CazierAutoOnlinePage() {
               <div className="space-y-4 text-neutral-700 leading-relaxed">
                 <p>
                   Prin eGhișeul, cazierul auto costă <strong>198 RON cu TVA inclus</strong>, o singură taxă,
-                  fără costuri ascunse. Prețul acoperă întreaga procedură: avocatul colaborator pregătește și
-                  depune cererea la Poliția Rutieră în numele tău, iar tu primești documentul PDF pe email
+                  fără costuri ascunse. Prețul acoperă întreaga procedură: pregătirea cererii, depunerea ei la
+                  Poliția Rutieră pe bază de împuternicire și livrarea, iar tu primești documentul PDF pe email
                   în {formatEstimatedDays(service)} — sau în regim urgent, dacă te grăbește un termen.
                   Plătești securizat cu cardul, Apple Pay sau Google Pay.
                 </p>
                 <p>
                   Alternativa clasică este drumul la <strong>serviciul rutier</strong>: cerere depusă personal,
                   în timpul programului de lucru, cu așteptare la ghișeu. Dacă ești plecat din țară, lucrezi în
-                  alt oraș sau pur și simplu nu ai timp de drumuri, varianta online prin avocat rezolvă totul
+                  alt oraș sau pur și simplu nu ai timp de drumuri, varianta online rezolvă totul
                   de la distanță — inclusiv pentru <strong>permise emise în străinătate</strong>, caz în care
                   documentul atestă faptele comise pe teritoriul României. Pentru un permis emis în
                   străinătate tariful este <strong>350 RON</strong> și termenul{' '}
@@ -677,9 +677,9 @@ export default async function CazierAutoOnlinePage() {
             { q: 'Care e diferența dintre cazierul auto și istoricul vehiculului?', a: 'Cazierul auto este despre șofer: sancțiunile și punctele de pe permisul tău. Istoricul vehiculului este despre o mașină (accidente, daune, rulaj), verificat după numărul de înmatriculare sau seria de șasiu — un alt tip de raport, pe care nu îl oferim.' },
             { q: 'Cât este valabil cazierul auto?', a: 'Legea nu fixează un termen, dar în practică instituțiile cer un document emis în ultimele 30 de zile, pentru că punctele de penalizare și sancțiunile se schimbă în timp. Comandă-l cu puțin timp înainte de depunerea dosarului.' },
             { q: 'Îmi trebuie cazier auto pentru atestatul profesional?', a: 'Da. Pentru atestatul profesional de taxi sau de transport marfă și persoane, fișa de evidență a conducătorului auto este document obligatoriu la dosar. Și angajatorii din transport sau ride-sharing o cer frecvent la angajare.' },
-            { q: 'Cât costă cazierul auto?', a: 'Prin eGhișeul, cazierul auto costă 198 RON cu TVA inclus, o singură taxă, fără costuri ascunse. Prețul acoperă întreaga procedură prin avocatul colaborator și livrarea documentului PDF pe email. Pentru un permis de conducere emis în străinătate tariful este 350 RON, cu termen de 7-10 zile lucrătoare.' },
+            { q: 'Cât costă cazierul auto?', a: 'Prin eGhișeul, cazierul auto costă 198 RON cu TVA inclus, o singură taxă, fără costuri ascunse. Prețul acoperă întreaga procedură (depunerea pe bază de împuternicire, obținerea documentului) și livrarea lui în format PDF pe email. Pentru un permis de conducere emis în străinătate tariful este 350 RON, cu termen de 7-10 zile lucrătoare.' },
             { q: 'Cum primesc cazierul auto?', a: 'Îl primești pe email, în format PDF, fără să te deplasezi la vreun ghișeu. Dacă ai nevoie și de exemplarul fizic, îl putem trimite opțional prin curier, oriunde în țară sau în străinătate.' },
-            { q: 'Trebuie să merg personal la Poliția Rutieră?', a: 'Nu. Avocatul nostru colaborator, înscris în Barou, depune cererea în numele tău pe baza împuternicirii semnate online în formular. Tu doar completezi datele, încarci actele și primești documentul pe email.' },
+            { q: 'Trebuie să merg personal la Poliția Rutieră?', a: 'Nu. Cererea se depune pe baza împuternicirii pe care o semnezi online în formular. Tu doar completezi datele, încarci actele și primești documentul pe email.' },
             { q: 'Pot vedea punctele mele de penalizare în cazierul auto?', a: 'Da, acesta este unul dintre cele mai frecvente motive de comandă. Fișa arată punctele de penalizare active la data eliberării — punctele se anulează la 6 luni de la data constatării, deci cele expirate nu mai apar.' },
           ]}
         />

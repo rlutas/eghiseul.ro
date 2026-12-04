@@ -5,7 +5,7 @@ import { Card, Eyebrow, FaqList, H2, InfoTable, Section } from '@/components/doc
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, LAWYER, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref, PROCESSING_STATS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -152,11 +152,11 @@ export default async function GhidCatDureazaPage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Publicat și actualizat {fmtDateRo(DATE_MODIFIED)} · cererile le depune <Link href="/despre/" className="underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link></span>
+                <span className="text-[13px] text-d-muted">Publicat și actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
-              <Image src={IMAGE} alt="Avocată la ghișeul de stare civilă, depunând o cerere" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
+              <Image src={IMAGE} alt="O cerere depusă la ghișeul de stare civilă" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
             </div>
 
             <Card className="flex flex-col gap-2 border-l-4 border-l-d-acc p-5">
@@ -195,7 +195,7 @@ export default async function GhidCatDureazaPage() {
                 ['Prin documentero.ro', `jumătate în cel mult ${zile(stats.medianDays)}, 8 din 10 în cel mult ${zile(stats.p80Days)}`, 'de la plată până la livrare, cu curierul inclus'],
               ]}
             />
-            <P>Dacă poți merge tu, la o primărie fără coadă, cu un act deja validat, ghișeul e mai rapid decât orice serviciu. Spunem asta deschis. Avocatul are rost când nu poți ajunge la ghișeu: ești în străinătate, ești internat, ai grijă de un copil mic, sau pur și simplu nu ai o zi liberă de pierdut. Pașii, dacă alegi procura în loc de avocat, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
+            <P>Dacă poți merge tu, la o primărie fără coadă, cu un act deja validat, ghișeul e mai rapid decât orice serviciu. Spunem asta deschis. Un serviciu ca al nostru are rost când nu poți ajunge la ghișeu: ești în străinătate, ești internat, ai grijă de un copil mic, sau pur și simplu nu ai o zi liberă de pierdut. Pașii, dacă alegi procura, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
 
             <H id="s4">Regimul de urgență</H>
             <P>Urgența nu e prevăzută în legea stării civile. O introduce, sau nu, fiecare consiliu local, ca taxă locală. Certificatul în sine nu are taxă de stat; plătești doar viteza. Două exemple verificate în documentele publicate de primării:</P>
@@ -207,18 +207,18 @@ export default async function GhidCatDureazaPage() {
             <P>
               {urgent
                 ? <>Prin noi, regimul de urgență costă {lei(urgent.price)} lei peste prețul duplicatului și îl alegi în formular.</>
-                : <>Noi nu vindem regim de urgență la duplicatul certificatului de naștere. Cererea o depunem în regim obișnuit și nu promitem un termen pe care nu îl controlăm.</>}
+                : <>Noi nu vindem regim de urgență la duplicatul certificatului de naștere. Cererea se depune în regim obișnuit și nu promitem un termen pe care nu îl controlăm.</>}
             </P>
 
             <H id="s5">Prin noi: unde se duc zilele</H>
             <P>Am luat cele {stats.done} comenzi de duplicat de naștere plătite de la {PROCESSING_STATS.since} și finalizate până la {fmtDateRo(PROCESSING_STATS.asOf)}, pe eghiseul.ro și documentero.ro, și le-am împărțit pe etape, după istoricul fiecărei comenzi:</P>
             <UL items={[
               <>Depunerea cererii la primărie: sub {ph.fileMaxDays} zi de la plată, la toate.</>,
-              <>De la depunere până când duplicatul pleacă spre tine (primăria îl eliberează, avocata îl ridică, noi îl scanăm și îl dăm curierului): între {ph.institutionMinDays} și {zile(ph.institutionMaxDays)}, cu mediana la {num(ph.institutionMedianDays)} zile.</>,
+              <>De la depunere până când duplicatul pleacă spre tine (primăria îl eliberează, duplicatul e ridicat, scanat și predat curierului): între {ph.institutionMinDays} și {zile(ph.institutionMaxDays)}, cu mediana la {num(ph.institutionMedianDays)} zile.</>,
               <>Restul e drumul la tine, în țară sau în străinătate, până la închiderea comenzii.</>,
             ]} />
             <P>Total: jumătate dintre comenzi au ajuns la client în cel mult {zile(stats.medianDays)} de la plată, 8 din 10 în cel mult {zile(stats.p80Days)}. Etapa care variază e cea de la primărie, exact unde intră actele vechi și verificările de mai sus. Sunt puține comenzi, deci luați cifrele ca ordin de mărime. Le recalculăm pe măsură ce cresc.</P>
-            <P>Ce primești pe parcurs: un mesaj la fiecare schimbare de stare și scanul pe email în ziua în care avocata ridică duplicatul, înainte să plece originalul. Prețul e {lei(p.basePrice)} lei, preț final, cu onorariul avocatului și TVA. Ce intră în el și ce opțiuni ai pentru străinătate e pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>. Dacă certificatul îți trebuie pentru o instituție dintr-un stat al Convenției CIEC nr. 16, verifică întâi dacă nu e suficient <A href="/extras-multilingv/">extrasul multilingv</A>; are același termen.</P>
+            <P>Ce primești pe parcurs: un mesaj la fiecare schimbare de stare și scanul pe email în ziua în care e ridicat duplicatul, înainte să plece originalul. Prețul e {lei(p.basePrice)} lei, preț final, cu TVA. Ce intră în el și ce opțiuni ai pentru străinătate e pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>. Dacă certificatul îți trebuie pentru o instituție dintr-un stat al Convenției CIEC nr. 16, verifică întâi dacă nu e suficient <A href="/extras-multilingv/">extrasul multilingv</A>; are același termen.</P>
 
             <H id="s6">Dacă au trecut 30 de zile</H>
             <P>Cererea ta are un număr. Normele cer ca fiecare cerere de certificat să fie înregistrată în registrul local de intrare-ieșire (art. 158 alin. 4). Cu numărul și data depunerii:</P>
@@ -253,7 +253,7 @@ export default async function GhidCatDureazaPage() {
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Nu poți ajunge la ghișeu?</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, obținut de avocat și trimis prin curier</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și trimis prin curier</span>
               <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
               <span className="text-[13px] text-d-dark-muted">Jumătate din comenzi livrate în cel mult {zile(stats.medianDays)} de la plată.</span>
               <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>

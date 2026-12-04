@@ -126,7 +126,7 @@ export default async function GhidApostilaPage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Publicat 20 septembrie 2026 · actualizat 6 octombrie 2026 · procedura verificată cu avocatul nostru, Baroul Satu Mare</span>
+                <span className="text-[13px] text-d-muted">Publicat 20 septembrie 2026 · actualizat 6 octombrie 2026</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -160,7 +160,7 @@ export default async function GhidApostilaPage() {
 
             <H id="s4">În afara UE: apostila pe original</H>
             <P>Pentru Regatul Unit, Elveția, Norvegia, Statele Unite, Canada sau Australia, toate semnatare ale Convenției de la Haga, apostila rămâne necesară. Se pune pe originalul certificatului. Pentru Elveția, Turcia sau Republica Moldova verifică întâi dacă nu îți ajunge <A href="/extras-multilingv/">extrasul multilingv</A>: aceste state aplică și ele Convenția CIEC nr. 16 de la Viena din 1976. Cu unele state, România are tratate de asistență juridică prin care actele circulă fără nicio formalitate.</P>
-            <P>Cererea o poate depune titularul, soțul sau soția, o rudă până la gradul al doilea, o persoană cu procură notarială sau un avocat cu împuternicire avocațială. Avocatul nostru o depune în baza împuternicirii pe care o semnezi pe telefon, în aceeași comandă cu certificatul.</P>
+            <P>Cererea o poate depune titularul, soțul sau soția, o rudă până la gradul al doilea, o persoană cu procură notarială sau un avocat cu împuternicire avocațială. Prin noi, o adaugi în aceeași comandă cu certificatul, iar cererea se depune pe baza împuternicirii pe care o semnezi pe telefon.</P>
             <P>Prefecturile pot refuza apostila pe certificatele vechi, tipizate, completate de mână sau deteriorate. În practică se cere întâi un duplicat, apoi apostila pe duplicat. De asta le comandăm împreună. Despre cum recunoști un certificat vechi și dacă mai e valabil, vezi <A href="/ghiduri/certificat-de-nastere-vechi-tipizat/">ghidul despre certificatele tipizate</A>.</P>
 
             <H id="s5">Ordinea: apostilă, traducere, legalizare</H>
@@ -178,7 +178,7 @@ export default async function GhidApostilaPage() {
             <ul className="m-0 flex list-disc flex-col gap-2 pl-6 text-[17px] leading-[1.6] text-d-body sm:text-[18px]">
               <li>o rudă până la gradul al doilea ridică certificatul și îl duce la Prefectură;</li>
               <li>o altă persoană, cu procură notarială; o procură făcută la un notar străin trebuie tradusă și legalizată, iar cea de la consulat se folosește direct (vezi <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>);</li>
-              <li>un avocat, cu împuternicire avocațială semnată online, fără procură și fără drum la consulat. Asta facem noi.</li>
+              <li>un avocat, cu împuternicire avocațială, fără procură și fără drum la consulat.</li>
             </ul>
             <P>Originalul apostilat îți vine apoi prin curier internațional, cu număr de urmărire pe email.</P>
 

@@ -36,7 +36,7 @@ export function ServiceLinksSection({ facts }: { facts: PublicServiceFacts }) {
           Ce documente obținem pentru tine
         </h2>
         <p className="text-base text-neutral-600 mb-6 max-w-[720px]">
-          Noi depunem cererea; documentul îl eliberează instituția. Prețul și termenul sunt cele de pe pagina
+          Documentul îl eliberează instituția. Prețul și termenul sunt cele de pe pagina
           fiecărui serviciu.
         </p>
         <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">

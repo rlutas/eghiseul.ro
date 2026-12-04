@@ -39,7 +39,7 @@ export default function Page() {
         {
           href: '/servicii/cazier-fiscal-online/',
           label: 'Cazier Fiscal Online',
-          desc: 'Îl obținem noi de la ANAF, cu împuternicire avocațială semnată la distanță, fără cont SPV. 198 RON, 1–3 zile lucrătoare.',
+          desc: 'Îl comanzi online, cu împuternicire semnată la distanță, fără cont SPV. 198 RON, 1–3 zile lucrătoare.',
         },
         {
           href: '/servicii/certificat-constatator-online/',
@@ -430,10 +430,10 @@ export default function Page() {
         și împuternicirea avocațială. E calea pentru cine e plecat și nu trece de video, pentru
         cine are actul expirat, pentru cine are nevoie de cazierul unei firme în care nu e
         reprezentant legal dar are mandat de la acesta, și pentru cine nu vrea să se ocupe de drum
-        și de coadă. Asta facem noi: prin serviciul de{' '}
-        <Link href="/servicii/cazier-fiscal-online/">cazier fiscal online</Link> depunem cererea
-        cu împuternicire avocațială semnată la distanță, avocatul ridică certificatul pe hârtie, iar tu
-        primești scanul pe email și, dacă îl ceri, originalul prin curier, în 1–3 zile lucrătoare, pentru 198 RON cu TVA. Plătești munca, nu documentul; certificatul în sine nu costă nimic la nicio cale.
+        și de coadă. Prin serviciul de{' '}
+        <Link href="/servicii/cazier-fiscal-online/">cazier fiscal online</Link> te ajutăm cu partea
+        online: semnezi împuternicirea la distanță, cererea se depune pe baza ei, certificatul pe hârtie
+        se ridică de la ghișeu, iar tu primești scanul pe email și, dacă îl ceri, originalul prin curier, în 1–3 zile lucrătoare, pentru 198 RON cu TVA. Plătești munca, nu documentul; certificatul în sine nu costă nimic la nicio cale.
         Dacă ești în țară, ai act valabil și un ghișeu în apropiere, varianta 2 e mai rapidă și
         gratuită.
       </p>

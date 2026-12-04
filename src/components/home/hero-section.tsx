@@ -27,23 +27,23 @@ export function HeroSection() {
                   Documente Online…") făcea homepage-ul să concureze cu pagina de
                   serviciu pe „cazier judiciar online" (audit SEO 02.11.2026, C1). */}
               eGhișeul.ro: servicii de obținere a documentelor –{' '}
-              <span className="text-primary-500">noi depunem cererea, tu primești actul</span>
+              <span className="text-primary-500">fără drum la ghișeu, tu primești actul</span>
             </h1>
 
             <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/85 leading-relaxed">
               Obțineți cazier judiciar, certificat de integritate, cazier fiscal, extras
               carte funciară și toate certificatele de stare civilă{' '}
               <strong className="text-white">fără cozi, fără deplasări</strong>.
-              Avocatul nostru colaborator, înscris în Barou, se ocupă de întreaga procedură
-              legală în numele dumneavoastră.
+              Completați formularul online, iar documentul eliberat de instituție ajunge
+              la dumneavoastră.
             </p>
 
             {/* USP Highlight Box */}
             <div className="mt-5 sm:mt-6 bg-primary-500/10 border-l-[3px] border-primary-500 rounded-r-xl px-4 py-3 sm:px-5 sm:py-4">
               <p className="text-white/95 text-xs sm:text-sm leading-relaxed">
                 <strong className="text-primary-500">Peste 200.000 de proceduri</strong>{' '}
-                gestionate cu succes. Tu completezi formularul online, avocatul colaborator
-                depune cererea la autorități, iar documentul ajunge la tine –
+                gestionate cu succes. Tu completezi formularul online, cererea se depune la
+                instituția competentă, iar documentul ajunge la tine –
                 prin curier sau pe email.
               </p>
             </div>
@@ -156,7 +156,7 @@ export function HeroSection() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary-500" />
-                <span className="text-[10px] sm:text-xs text-neutral-600 font-medium">Avocat în Barou</span>
+                <span className="text-[10px] sm:text-xs text-neutral-600 font-medium">Suport pe WhatsApp</span>
               </div>
             </div>
           </div>

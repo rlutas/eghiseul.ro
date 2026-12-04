@@ -32,7 +32,7 @@ export function FooterCazierFiscal() {
           <div className="flex flex-col gap-4 md:col-span-5">
             <CazierFiscalLogo size={19} />
             <p className="m-0 max-w-[360px] text-[14px] leading-relaxed text-d-muted">
-              Cazier fiscal pentru persoane fizice, obținut prin avocat, fără cont SPV și fără drum la ANAF.
+              Cazier fiscal pentru persoane fizice, comandat online, fără cont SPV și fără drum la ANAF.
             </p>
             <p className="m-0 text-[14px] text-d-muted">
               <a href="/contact/" className="hover:text-d-ink">
@@ -88,8 +88,8 @@ export function FooterCazierFiscal() {
           <p className="m-0 mt-5 text-[12px] leading-relaxed text-d-muted">
             cazierfiscal.com este un serviciu privat de asistență și intermediere. Nu suntem
             instituție de stat și nu suntem afiliați ANAF sau altei autorități. Certificatul de cazier fiscal îl eliberează
-            exclusiv ANAF și poate fi obținut și direct, gratuit, la ghișeu sau din SPV; tariful nostru acoperă asistența,
-            reprezentarea prin avocat înscris în Barou și livrarea.
+            exclusiv ANAF și poate fi obținut și direct, gratuit, la ghișeu sau din SPV; tariful nostru acoperă asistența
+            și livrarea.
           </p>
         </div>
       </div>

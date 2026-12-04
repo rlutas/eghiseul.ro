@@ -61,7 +61,7 @@ export default async function Page() {
         ['verificare-cazier-fiscal', 'Poți verifica cazierul fiscal al altcuiva?'],
       ]}
       readMinutes={5}
-      orderLead="Dacă ai nevoie de cazierul fiscal și nu ai SPV, cererea o depune avocatul nostru, pe baza împuternicirii semnate pe telefon, iar certificatul vine pe email. Atestarea fiscală și certificatul de la primărie nu le obținem noi."
+      orderLead="Dacă ai nevoie de cazierul fiscal și nu ai SPV, îl poți comanda online: semnezi împuternicirea pe telefon, iar certificatul vine pe email. Atestarea fiscală și certificatul de la primărie nu le obținem noi."
     >
       <h2 id="pe-scurt-diferenta">Diferența, într-un tabel</h2>
       <div className="overflow-x-auto">

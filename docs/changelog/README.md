@@ -4,6 +4,7 @@
  
  | Data | Ce s-a livrat | Detalii |
  |---|---|---|
+| 2026-12-04 | ✅ **Texte neutre pe paginile de cazier și stare civilă** — eghiseul, documentero, cazierfiscal: procedura descrisă ca „depunere pe bază de împuternicire”, fără insigne/fraze de tip „avocat colaborator”; T&C, confidențialitate, contracte neschimbate | [2026-12-04-texte-pagini-servicii.md](2026-12-04-texte-pagini-servicii.md) |
 | 2026-12-03 | ✅ **Decont avocată noiembrie + cost fix 500 lei/lună la topograf** — `AVOCAT_SETTLEMENTS` 2026-11 (transfer 678,53; retur + dispută TFVDH pe partea cabinetului); `FIXED_MONTHLY_COST` din 2026-11 în decontul topografului (noiembrie 655,37/parte) | [2026-12-03-decont-avocat-noiembrie.md](2026-12-03-decont-avocat-noiembrie.md) |
 | 2026-12-03 | ✅ **Disputele bancare explicate în Decontări** — `DISPUTE_NOTES` (pe charge sau txn), notă pe disputa E-260711-TFVDH (retur + chargeback) și pe taxa de contestare din 16.10 | [2026-12-03-dispute-note-contabil.md](2026-12-03-dispute-note-contabil.md) |
 | 2026-12-03 | ✅ **Decont topograf: octombrie plătit, noiembrie calculat** — `DISTRIBUTIONS` #3 (1.161/parte); noiembrie 877,82/parte, de plătit 831,77 (−46,05 corecție octombrie), comision 60 + transfer 771,77 | [2026-12-03-decont-topograf-noiembrie.md](2026-12-03-decont-topograf-noiembrie.md) |

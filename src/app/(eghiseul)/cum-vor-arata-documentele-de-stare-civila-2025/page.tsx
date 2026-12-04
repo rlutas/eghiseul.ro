@@ -31,7 +31,7 @@ export default function Page() {
       publishedLabel="ianuarie 2025"
       updatedLabel="9 septembrie 2026"
       relatedServices={[
-        { slug: 'certificat-nastere', label: 'Certificat de Naștere', desc: 'Duplicat obținut de la starea civilă, cu împuternicire avocațială.' },
+        { slug: 'certificat-nastere', label: 'Certificat de Naștere', desc: 'Duplicat de la starea civilă, livrat prin curier.' },
         { slug: 'certificat-casatorie', label: 'Certificat de Căsătorie', desc: 'Duplicat obținut de la starea civilă, livrat oriunde.' },
       ]}
       faqs={[
@@ -221,8 +221,7 @@ export default function Page() {
       <p>
         Legea 119/1996 permite eliberarea certificatului către trei categorii: titularul, persoana
         împuternicită prin <strong>procură specială autentificată</strong> și avocatul care are{' '}
-        <strong>împuternicire avocațială</strong>. Asta e baza pe care funcționează orice
-        intermediere, inclusiv a noastră. Diferențele practice dintre o procură la notarul străin, una
+        <strong>împuternicire avocațială</strong>. Diferențele practice dintre o procură la notarul străin, una
         la consulat și împuternicirea avocațială sunt în{' '}
         <a href="https://documentero.ro/ghiduri/procura-din-strainatate-notar-consulat-avocat/">
           ghidul despre procura din străinătate
@@ -234,7 +233,7 @@ export default function Page() {
         <Link href={serviceUrl('certificat-nastere')}>serviciul de certificat de naștere</Link> și
         prin cel de{' '}
         <Link href={serviceUrl('certificat-casatorie')}>certificat de căsătorie</Link>, cererea se
-        depune la starea civilă în baza împuternicirii avocațiale, iar documentul, emis de
+        depune la starea civilă în baza împuternicirii pe care o semnezi online, iar documentul, emis de
         instituție, ajunge la adresa ta, în țară sau afară. Noi nu emitem nimic și nu putem grăbi
         un act care nu se găsește; ce plătești e demersul și transportul.
       </p>

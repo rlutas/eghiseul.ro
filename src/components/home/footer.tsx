@@ -194,7 +194,7 @@ export function Footer() {
                 aceeași echipă) — dofollow, un singur link, din text, nu din listă
                 de servicii: content-and-seo.md §5/§6, docs/documentero/. */}
             <p className="mt-6 text-xs leading-relaxed text-white/50">
-              Acte de stare civilă prin avocat, pe site-ul nostru dedicat:{' '}
+              Acte de stare civilă, pe site-ul nostru dedicat:{' '}
               <a href="https://documentero.ro/" className="text-white/80 underline underline-offset-2 hover:text-primary-500">
                 documentero.ro
               </a>
@@ -295,9 +295,8 @@ export function Footer() {
               eGhișeul.ro este un serviciu privat de asistență la obținerea de documente. Nu suntem o instituție de
               stat și nu suntem afiliați cu vreun organ guvernamental. Documentele sunt emise exclusiv de
               autoritățile competente din România, iar serviciile noastre sunt opționale — documentele pot fi
-              solicitate și direct la instituțiile emitente. Tarifele noastre acoperă exclusiv asistența,
-              reprezentarea prin avocați colaboratori înscriși în Barou sau topografi autorizați ANCPI/OCPI și
-              livrarea.
+              solicitate și direct la instituțiile emitente. Tarifele noastre acoperă exclusiv asistența la
+              completarea cererii, depunerea pe bază de împuternicire și livrarea.
             </p>
           </div>
         </div>

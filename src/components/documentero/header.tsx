@@ -121,7 +121,7 @@ function MegaMenu({ label, href, current }: { label: string; href: string; curre
             </Link>
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-d-line px-3 pt-3 text-[13px] text-d-muted">
-            <span>Un avocat depune, tu semnezi pe telefon. Curier oriunde.</span>
+            <span>Semnezi împuternicirea pe telefon. Curier oriunde.</span>
             <Link href="/despre/" className="font-semibold text-d-ink hover:text-d-acc">Cine suntem</Link>
           </div>
         </div>

@@ -35,7 +35,6 @@ import {
   GraduationCap,
   Heart,
   Plane,
-  Gavel,
   MapPin,
   Bell,
   Languages,
@@ -49,7 +48,7 @@ const PAGE_PATH = '/servicii/cazier-judiciar-online/';
 // Root layout appends „ | eGhiseul.ro", so keep this under ~50 characters.
 const TITLE = 'Cazier Judiciar Online: 198 lei, 3-5 Zile';
 const DESCRIPTION =
-  'Poliția eliberează cazierul, noi îl obținem prin avocat. Persoane fizice, firme, străini. ' +
+  'Poliția eliberează cazierul, tu îl comanzi online. Persoane fizice, firme, străini. ' +
   'Scan pe email, originalul prin curier la cerere, și în diaspora.';
 
 const DATE_PUBLISHED = '2026-04-16';
@@ -69,7 +68,7 @@ const jsonLdGraph = buildServicePageGraph({
   description:
     'Serviciu privat de obținere a certificatului de cazier judiciar pentru persoane fizice, ' +
     'firme și cetățeni străini. Certificatul îl eliberează Poliția Română (Legea 290/2004); ' +
-    'cererea o depune un avocat, pe bază de împuternicire avocațială. Scan pe email, original prin curier.',
+    'cererea se depune pe bază de împuternicire, semnată online. Scan pe email, original prin curier.',
   serviceType: 'Document Processing — Legal',
   datePublished: DATE_PUBLISHED,
   dateModified: DATE_MODIFIED,
@@ -194,12 +193,12 @@ const FAQ_ITEMS: FAQ[] = [
   {
     category: 'procesare',
     q: 'În câte zile primesc cazierul judiciar comandat online?',
-    a: 'În 3-5 zile lucrătoare de la plată, sau 1-2 zile cu procesare urgentă (+80 lei). Pentru cetățenii străini termenul e de 7-15 zile lucrătoare, pentru că poliția face verificări suplimentare, și urgența nu se poate adăuga. Scanul îl trimitem pe email în ziua în care avocatul ridică certificatul; originalul pleacă prin curier, dacă l-ai ales.',
+    a: 'În 3-5 zile lucrătoare de la plată, sau 1-2 zile cu procesare urgentă (+80 lei). Pentru cetățenii străini termenul e de 7-15 zile lucrătoare, pentru că poliția face verificări suplimentare, și urgența nu se poate adăuga. Scanul îl primești pe email în ziua în care certificatul e ridicat de la ghișeu; originalul pleacă prin curier, dacă l-ai ales.',
   },
   {
     category: 'procesare',
-    q: 'Cine depune cererea la poliție, dacă eu nu merg?',
-    a: 'Un avocat din Baroul Satu Mare, cu care lucrăm. După plată se generează împuternicirea avocațială și contractul de asistență juridică, pe care le semnezi în formular. Avocatul depune cererea la ghișeul de cazier al poliției și ridică certificatul. Noi nu suntem instituție și nu emitem nimic: certificatul îl eliberează poliția, exact ca atunci când mergi personal.',
+    q: 'Cum se depune cererea la poliție, dacă eu nu merg?',
+    a: 'Cererea se depune la ghișeul de cazier al poliției, pe baza împuternicirii pe care o semnezi online, împreună cu documentele generate după plată. Certificatul îl eliberează Poliția Română. Noi nu suntem instituție și nu emitem nimic: certificatul e același ca atunci când mergi personal.',
   },
   {
     category: 'documente',
@@ -239,12 +238,12 @@ const FAQ_ITEMS: FAQ[] = [
   {
     category: 'pret',
     q: 'De ce plătesc 198 lei dacă la poliție e gratuit?',
-    a: 'Pentru că nu plătești certificatul, plătești drumul. Taxa de eliberare și timbrul fiscal au fost eliminate la 1 februarie 2017, iar la ghișeu primești certificatul gratuit, de regulă pe loc. Cei 198 de lei, cu TVA, acoperă avocatul care depune și ridică actul, verificarea dosarului, scanul pe email și factura. Dacă poți merge la ghișeu, mergi: e mai ieftin și mai rapid.',
+    a: 'Pentru că nu plătești certificatul, plătești drumul. Taxa de eliberare și timbrul fiscal au fost eliminate la 1 februarie 2017, iar la ghișeu primești certificatul gratuit, de regulă pe loc. Cei 198 de lei, cu TVA, acoperă toată procedura: verificarea dosarului, depunerea pe bază de împuternicire, ridicarea certificatului, scanul pe email și factura. Dacă poți merge la ghișeu, mergi: e mai ieftin și mai rapid.',
   },
   {
     category: 'pret',
     q: 'Pot renunța la comandă după ce am plătit?',
-    a: 'În primele 30 de minute anulezi singur, din pagina de status a comenzii, și primești înapoi 70% din sumă. După aceea, avocatul a primit deja împuternicirea și cererea e în lucru; scrie-ne și vedem caz cu caz ce se mai poate opri.',
+    a: 'În primele 30 de minute anulezi singur, din pagina de status a comenzii, și primești înapoi 70% din sumă. După aceea, împuternicirea a fost deja transmisă și cererea e în lucru; scrie-ne și vedem caz cu caz ce se mai poate opri.',
   },
   {
     category: 'altele',
@@ -254,7 +253,7 @@ const FAQ_ITEMS: FAQ[] = [
   {
     category: 'altele',
     q: 'Pot comanda cazierul pentru altcineva?',
-    a: 'Doar dacă persoana respectivă completează formularul: ea încarcă actul de identitate și selfie-ul și semnează împuternicirea pentru avocat. Plata și facturarea pot fi pe numele tău sau pe firma ta. Fără semnătura titularului, cererea nu poate fi depusă.',
+    a: 'Doar dacă persoana respectivă completează formularul: ea încarcă actul de identitate și selfie-ul și semnează împuternicirea. Plata și facturarea pot fi pe numele tău sau pe firma ta. Fără semnătura titularului, cererea nu poate fi depusă.',
   },
 ];
 
@@ -321,7 +320,7 @@ export default function CazierJudiciarHubPage() {
                     {/* NU „Serviciu Juridic Oficial" — „oficial" despre serviciu (nu despre
                         document) declanșează politica Google Ads „Documente guvernamentale
                         și servicii oficiale" (vezi memoria google-ads-documente-oficiale). */}
-                    Asistență prin avocat în barou
+                    Comandă 100% online
                   </Badge>
                   <Badge className="bg-green-600 text-white font-bold px-3 py-1">
                     <Clock className="h-3.5 w-3.5 mr-1" />
@@ -340,7 +339,7 @@ export default function CazierJudiciarHubPage() {
 
                 <p className="text-lg sm:text-xl text-white/85 leading-relaxed mb-6">
                   Certificatul de cazier judiciar îl eliberează <strong className="text-primary-500">Poliția Română</strong>.
-                  Noi îl obținem în locul tău: un avocat depune cererea pe bază de împuternicire și ridică actul,
+                  Prin eGhișeul.ro îl comanzi online: cererea se depune pe bază de împuternicire, semnată de tine pe ecran,
                   iar tu îl primești <strong>în 3-5 zile lucrătoare</strong>, fără să mergi la ghișeu.
                   Pentru <strong>persoane fizice, firme și cetățeni străini</strong>.
                 </p>
@@ -363,7 +362,7 @@ export default function CazierJudiciarHubPage() {
                     {[
                       'Alegi: persoană fizică sau firmă',
                       'Încarci actul de identitate și un selfie cu el',
-                      'Semnezi pe ecran împuternicirea pentru avocat',
+                      'Semnezi pe ecran împuternicirea',
                       'Plătești 198 lei, cu TVA (card, Apple Pay, Google Pay sau transfer)',
                     ].map((step) => (
                       <li key={step} className="flex items-center gap-2">
@@ -440,8 +439,8 @@ export default function CazierJudiciarHubPage() {
           ]}
         >
           Certificatul de cazier judiciar îl eliberează Poliția Română, gratuit la ghișeu sau online pe hub.mai.gov.ro.
-          Dacă nu poți merge, îl obținem noi: un avocat depune cererea pe bază de împuternicire avocațială, pentru
-          persoane fizice, firme și cetățeni străini, inclusiv când stai în străinătate. Certificatul e valabil 6 luni de
+          Dacă nu poți merge, îl comanzi online prin eGhișeul.ro: cererea se depune pe bază de împuternicire, pe care o
+          semnezi online, pentru persoane fizice, firme și cetățeni străini, inclusiv când stai în străinătate. Certificatul e valabil 6 luni de
           la eliberare.
         </ServiceAnswerBlock>
 
@@ -820,7 +819,7 @@ export default function CazierJudiciarHubPage() {
                 </li>
                 <li>
                   <strong className="text-secondary-900">Prin noi, 198 lei.</strong> Semnezi împuternicirea pe ecran,
-                  avocatul ridică certificatul din țară, iar originalul pleacă prin Poșta Română (100 lei) sau
+                  certificatul se ridică de la ghișeu în țară, iar originalul pleacă prin Poșta Română (100 lei) sau
                   DHL (250 lei, mai rapid).
                 </li>
               </ol>
@@ -858,7 +857,7 @@ export default function CazierJudiciarHubPage() {
               <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary-500/0 via-primary-500/50 to-primary-500/0" aria-hidden="true" />
               {[
                 { step: 1, icon: FileText, title: 'Verificăm dosarul', desc: 'Actul, selfie-ul și datele. Dacă ceva lipsește sau nu se vede, îți scriem și încarci din nou, fără să plătești iar.' },
-                { step: 2, icon: Gavel, title: 'Avocatul depune', desc: 'Împuternicirea avocațială și cererea ajung la ghișeul de cazier al poliției.' },
+                { step: 2, icon: FileText, title: 'Cererea se depune', desc: 'Pe baza împuternicirii semnate de tine, cererea ajunge la ghișeul de cazier al poliției.' },
                 { step: 3, icon: Mail, title: 'Primești scanul', desc: 'Pe email, în ziua în care certificatul e ridicat. Traducerea și apostila, dacă le-ai ales, urmează după.' },
                 { step: 4, icon: Truck, title: 'Originalul, prin curier', desc: 'Dacă ai ales livrare: în țară cu Fan Courier sau Sameday, în străinătate cu Poșta Română sau DHL.' },
               ].map((item) => {
@@ -1022,9 +1021,9 @@ export default function CazierJudiciarHubPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {[
                 {
-                  icon: Gavel,
-                  title: 'Avocat cu împuternicire',
-                  desc: 'Cererea o depune un avocat din Baroul Satu Mare, pe împuternicire avocațială cu număr din registrul baroului. Contractul de asistență îl primești pe email.',
+                  icon: Scale,
+                  title: 'Depunere pe bază de împuternicire',
+                  desc: 'Semnezi împuternicirea online, iar cererea se depune la ghișeul de cazier pe baza ei.',
                   iconBg: 'bg-gradient-to-br from-primary-100 to-primary-200',
                   iconColor: 'text-primary-600',
                   hoverBorder: 'hover:border-primary-300',

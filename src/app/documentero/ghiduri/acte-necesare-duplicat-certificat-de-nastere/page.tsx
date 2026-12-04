@@ -5,7 +5,7 @@ import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, LAWYER, LEGAL_BASIS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -15,7 +15,7 @@ const SLUG = 'acte-necesare-duplicat-certificat-de-nastere';
 const PATH = `/ghiduri/${SLUG}/`;
 const TITLE = 'Acte necesare pentru duplicatul certificatului de naștere (2026)';
 const DESCRIPTION =
-  'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin avocat, din străinătate. Ce nu îți cere nimeni, ce te întoarce de la ghișeu, și unde depui în București, pe sectoare.';
+  'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin împuternicit, din străinătate. Ce nu îți cere nimeni, ce te întoarce de la ghișeu, și unde depui în București, pe sectoare.';
 const DATE_PUBLISHED = '2026-09-21';
 const DATE_MODIFIED = '2026-11-02';
 
@@ -109,7 +109,7 @@ export default async function GhidActeNecesarePage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)} · lista verificată cu <Link href="/despre/" className="underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link></span>
+                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -141,15 +141,15 @@ export default async function GhidActeNecesarePage() {
             <P>Nu contează la ce părinte locuiește copilul și nici dacă părinții sunt căsătoriți. Certificatul se eliberează pe baza actului de naștere, în care ambii părinți au aceleași drepturi.</P>
 
             <H id="s3">Prin avocat sau cu procură</H>
-            <P>Dacă nu poți merge tu, cineva depune în locul tău. Legea ({LEGAL_BASIS.long}) acceptă două forme: procura notarială specială, făcută la notar sau la consulat, și împuternicirea avocațială, pe care o dă un avocat cu care ai un contract de asistență. La procură se adaugă drumul la notar, taxa notarială și, din străinătate, apostila pe procură plus traducerea ei. La împuternicirea avocațială nu se adaugă nimic: o semnezi electronic, în formularul nostru, și avocatul depune cu ea.</P>
+            <P>Dacă nu poți merge tu, cineva depune în locul tău. Legea ({LEGAL_BASIS.long}) acceptă două forme: procura notarială specială, făcută la notar sau la consulat, și împuternicirea avocațială, pe care o dă un avocat cu care ai un contract de asistență. La procură se adaugă drumul la notar, taxa notarială și, din străinătate, apostila pe procură plus traducerea ei. La împuternicirea avocațială nu se adaugă drum sau taxă notarială: o semnezi electronic.</P>
             <UL items={[
-              'Prin avocat (noi): actul tău de identitate, poză; datele nașterii; semnătura electronică pe împuternicire și pe contract.',
+              'Prin documentero.ro: actul tău de identitate, poză; datele nașterii; semnătura electronică pe împuternicire și pe contract.',
               'Prin procură: actul de identitate al persoanei împuternicite, procura în original, copia actului tău de identitate.',
             ]} />
             <P>Diferența dintre cele trei drumuri, cu costuri și timp, e în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
 
             <H id="s4">Din străinătate</H>
-            <P>Aceleași acte. Ce se schimbă e drumul: la consulatul de carieră al României te programezi, iar consulatul eliberează el însuși duplicatul, din registrul electronic, și ți-l poate trimite prin curier (art. 158 din Normele metodologice). Prin avocat, cererea intră direct la primărie, iar tu semnezi de pe telefon. Dacă certificatul îți trebuie pentru o instituție din UE, întreabă întâi dacă nu vrea de fapt <A href="/extras-multilingv/">extrasul multilingv</A>, care se acceptă fără traducere și fără apostilă. În afara UE, cere duplicatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere.</P>
+            <P>Aceleași acte. Ce se schimbă e drumul: la consulatul de carieră al României te programezi, iar consulatul eliberează el însuși duplicatul, din registrul electronic, și ți-l poate trimite prin curier (art. 158 din Normele metodologice). Prin documentero.ro, cererea intră direct la primărie, iar tu semnezi de pe telefon. Dacă certificatul îți trebuie pentru o instituție din UE, întreabă întâi dacă nu vrea de fapt <A href="/extras-multilingv/">extrasul multilingv</A>, care se acceptă fără traducere și fără apostilă. În afara UE, cere duplicatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere.</P>
 
             <H id="s5">Ce NU ți se cere</H>
             <UL items={[
@@ -186,7 +186,7 @@ export default async function GhidActeNecesarePage() {
             <P>Toate șase lucrează cu programare online și cu ghișee aglomerate dimineața. Sectoarele 2 și 5 au calendare separate pentru stare civilă. Direcția Generală de Evidență a Persoanelor a Municipiului București (dgepmb.ro) coordonează, dar nu eliberează certificate.</P>
 
             <H id="s8">Cât costă și cât durează</H>
-            <P>La ghișeu: 0 lei sau o taxă locală de câțiva lei, hotărâtă de consiliul local. Termenul legal e de cel mult 30 de zile; actele scanate ies în câteva zile, cele vechi se apropie de termen. Prin documentero.ro plătești {lei(p.basePrice)} lei cu TVA, pentru avocat, împuternicire, depunere, ridicare, scan pe email și pregătirea pentru curier. Cifrele noastre reale de termen sunt pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>, iar de ce variază termenul și unde există regim de urgență, în ghidul <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
+            <P>La ghișeu: 0 lei sau o taxă locală de câțiva lei, hotărâtă de consiliul local. Termenul legal e de cel mult 30 de zile; actele scanate ies în câteva zile, cele vechi se apropie de termen. Prin documentero.ro plătești {lei(p.basePrice)} lei cu TVA, pentru cererea completată online, împuternicire, urmărirea dosarului, scan pe email și pregătirea pentru curier. Cifrele noastre reale de termen sunt pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>, iar de ce variază termenul și unde există regim de urgență, în ghidul <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
           </article>
 
           <aside className="flex flex-col gap-5 self-start lg:sticky lg:top-24 lg:col-span-3 lg:col-start-10">
@@ -198,7 +198,7 @@ export default async function GhidActeNecesarePage() {
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, obținut de avocat și livrat acasă</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și livrat acasă</span>
               <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
               <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
               <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>

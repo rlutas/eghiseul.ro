@@ -192,8 +192,8 @@ export default async function CertificatCasatoriePage() {
                     ))}
                   </ul>
                   <p className="mt-3 text-white/75 text-xs sm:text-sm leading-relaxed">
-                    Avocatul nostru colaborator, înscris în Barou, depune cererea prin împuternicire la
-                    <strong className="text-white/90"> Starea Civilă</strong> și coordonează procedura în numele tău.
+                    Cererea se depune pe bază de împuternicire, pe care o semnezi online, la
+                    <strong className="text-white/90"> Starea Civilă</strong>, iar documentul îl primești prin curier.
                   </p>
                 </div>
               </div>
@@ -306,8 +306,8 @@ export default async function CertificatCasatoriePage() {
               </p>
               <p>
                 Prin eGhișeul obții <strong>certificat de căsătorie online</strong>, fără drum la primărie. Completezi
-                datele soților și locul căsătoriei, iar noi depunem cererea la Direcția de Evidență a Persoanelor (Starea
-                Civilă) și îți trimitem documentul. Soluția este utilă mai ales pentru proceduri de cetățenie,
+                datele soților și locul căsătoriei și semnezi împuternicirea pe baza căreia se depune cererea la Direcția de
+                Evidență a Persoanelor (Starea Civilă), iar documentul îl primești prin curier. Soluția este utilă mai ales pentru proceduri de cetățenie,
                 divorț, moștenire sau dosare administrative.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-white p-5">
@@ -324,8 +324,8 @@ export default async function CertificatCasatoriePage() {
                 <p className="text-sm text-neutral-700">
                   Eliberarea unui duplicat se poate face <strong>personal și fără taxă de timbru, la Starea Civilă</strong>
                   {' '}din orice localitate din țară, nu doar din cea unde v-ați căsătorit (HG 255/2024, art. 158). Problema apare când
-                  nu poți ajunge la niciun ghișeu: ești în <strong>diaspora</strong> sau nu ai timp de programare. Prin noi rezolvi totul online: depunem cererea în
-                  numele tău <strong>pe bază de împuternicire</strong>, plătești <strong>{service.base_price} RON, preț
+                  nu poți ajunge la niciun ghișeu: ești în <strong>diaspora</strong> sau nu ai timp de programare. Prin eGhișeul.ro rezolvi totul online: cererea se depune
+                  <strong>pe bază de împuternicire</strong>, pe care o semnezi online, plătești <strong>{service.base_price} RON, preț
                   final</strong> și primești certificatul fără deplasare.
                 </p>
               </div>
@@ -370,8 +370,8 @@ export default async function CertificatCasatoriePage() {
                   Situații frecvente — duplicat certificat de căsătorie
                 </h2>
                 <p className="text-neutral-600 max-w-2xl mx-auto">
-                  Indiferent de motiv, procedura este aceeași: completezi datele soților, noi depunem cererea la
-                  Starea Civilă și primești documentul acasă, prin curier.
+                  Indiferent de motiv, procedura este aceeași: completezi datele soților, semnezi împuternicirea,
+                  iar Starea Civilă eliberează documentul, pe care îl primești acasă, prin curier.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -379,12 +379,12 @@ export default async function CertificatCasatoriePage() {
                   {
                     icon: FileWarning,
                     title: 'Certificat de căsătorie pierdut sau deteriorat',
-                    desc: 'Dacă ai pierdut certificatul de căsătorie, ți-a fost furat sau s-a deteriorat, soliciți un duplicat — un certificat nou, oficial, emis de Serviciul de Stare Civilă. Depunem cererea de duplicat în numele tău, fără să stai la coadă.',
+                    desc: 'Dacă ai pierdut certificatul de căsătorie, ți-a fost furat sau s-a deteriorat, soliciți un duplicat — un certificat nou, oficial, emis de Serviciul de Stare Civilă. Cererea de duplicat se depune pe bază de împuternicire, fără să stai la coadă.',
                   },
                   {
                     icon: Landmark,
                     title: 'Din altă localitate, fără deplasare',
-                    desc: 'Din 2024, duplicatul se poate cere de la oricare serviciu de stare civilă sau primărie din țară, nu doar de la cea care are registrul (HG 255/2024 art. 158). Depunem cererea prin împuternicire și îți trimitem certificatul prin curier — fără programare.',
+                    desc: 'Din 2024, duplicatul se poate cere de la oricare serviciu de stare civilă sau primărie din țară, nu doar de la cea care are registrul (HG 255/2024 art. 158). Cererea se depune pe bază de împuternicire, iar certificatul îl primești prin curier — fără programare.',
                   },
                   {
                     icon: Users,
@@ -394,7 +394,7 @@ export default async function CertificatCasatoriePage() {
                   {
                     icon: Globe,
                     title: 'Din diaspora',
-                    desc: 'Românii plecați din țară pot obține duplicatul fără să revină acasă. Depunem cererea prin împuternicire la Starea Civilă și îți trimitem documentul prin curier — util pentru dosare de cetățenie sau acte la autoritățile străine.',
+                    desc: 'Românii plecați din țară pot obține duplicatul fără să revină acasă. Cererea se depune la Starea Civilă pe bază de împuternicire, iar documentul îl primești prin curier — util pentru dosare de cetățenie sau acte la autoritățile străine.',
                   },
                 ].map((c) => (
                   <div
@@ -423,7 +423,7 @@ export default async function CertificatCasatoriePage() {
                 <Link href="/servicii/extras-multilingv-certificat-casatorie/" className="text-primary-600 font-medium hover:underline">
                   extrasul multilingv de pe certificatul de căsătorie
                 </Link>
-                , acceptat fără traducere și fără apostilă în statele Convenției CIEC nr. 16. Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă și același avocat, inclusiv pentru duplicatul cu mențiunea de divorț:{' '}
+                , acceptat fără traducere și fără apostilă în statele Convenției CIEC nr. 16. Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă, inclusiv pentru duplicatul cu mențiunea de divorț:{' '}
                 <a href="https://documentero.ro/certificat-de-casatorie/" className="text-primary-600 font-medium hover:underline">documentero.ro</a>
                 . Te-ai căsătorit în străinătate? Vezi ghidul de{' '}
                 <Link href="/acte-necesare-casatorie/" className="text-primary-600 font-medium hover:underline">
@@ -523,7 +523,7 @@ export default async function CertificatCasatoriePage() {
                 </h3>
                 <p className="text-neutral-600 leading-relaxed mb-6">
                   Duplicatul este <strong>identic cu cel eliberat la ghișeul Stării Civile</strong> — doar
-                  că depunem cererea în numele tău și îți trimitem documentul prin curier, fără drum la primărie.
+                  că cererea se depune pe bază de împuternicire, iar documentul îl primești prin curier, fără drum la primărie.
                 </p>
                 <ul className="space-y-4">
                   {[
@@ -595,15 +595,15 @@ export default async function CertificatCasatoriePage() {
           faqs={[
             { q: 'Ce este certificatul de căsătorie?', a: 'Este actul de stare civilă care atestă încheierea căsătoriei dintre doi soți. Primul certificat se eliberează la încheierea căsătoriei; un exemplar nou se poate cere de la oricare serviciu de stare civilă sau primărie din țară (HG 255/2024 art. 158).' },
             { q: 'Care e diferența dintre duplicat și copie legalizată?', a: 'Duplicatul este un nou exemplar oficial al certificatului, eliberat de Starea Civilă, care înlocuiește originalul pierdut sau deteriorat. Copia legalizată este o fotocopie a certificatului existent, certificată conform cu originalul de un notar — folosită când trebuie să depui mai multe exemplare.' },
-            { q: 'Am pierdut certificatul de căsătorie. Ce fac?', a: 'Soliciți un duplicat la oricare serviciu de stare civilă sau primărie din țară (HG 255/2024 art. 158). Prin eGhișeul faci asta online, fără să te deplasezi — depunem cererea pe bază de împuternicire și primești noul certificat.' },
+            { q: 'Am pierdut certificatul de căsătorie. Ce fac?', a: 'Soliciți un duplicat la oricare serviciu de stare civilă sau primărie din țară (HG 255/2024 art. 158). Prin eGhișeul faci asta online, fără să te deplasezi: cererea se depune pe bază de împuternicire, iar tu primești noul certificat.' },
             // Primăria competentă (verificat 02.11.2026): HG 255/2024, Normele metodologice de stare civilă, în vigoare 31.03.2024 — art. 158 alin. (1): certificatele de stare civilă se eliberează „de către oricare S.P.C.L.E.P. sau, după caz, primărie”; art. 171 alin. (1): la fel extrasele multilingve; art. 12 lit. o): ofițerii de stare civilă din S.P.C.L.E.P. eliberează adeverința privind statutul civil (Anexa 18); art. 28 alin. (3): un act nedigitizat se validează în 3 zile la cererea serviciului care are cererea. https://legislatie.just.ro/Public/DetaliiDocument/280598 — aplicat de SPCLEP: „cererea pentru certificat duplicat/extras sau formular multilingv/Adeverință cu privire la statutul civil se poate depune la oricare primărie/serviciu de stare civilă/SPCLEP din România” https://primariatgfrumos.ro/wp-content/uploads/2023/01/Extrasele-multilingve-1.pdf
-            { q: 'Pot obține certificatul dintr-o altă localitate sau din străinătate?', a: 'Da. Nu trebuie să fii prezent. Pe baza unei împuterniciri (pe care o pregătim noi), depunem cererea la Starea Civilă; din 2024 se poate depune la orice primărie din țară, nu doar la cea unde v-ați căsătorit (HG 255/2024 art. 158). Serviciul este util mai ales pentru românii din diaspora.' },
+            { q: 'Pot obține certificatul dintr-o altă localitate sau din străinătate?', a: 'Da. Nu trebuie să fii prezent. Cererea se depune la Starea Civilă pe baza unei împuterniciri, pe care o semnezi online; din 2024 se poate depune la orice primărie din țară, nu doar la cea unde v-ați căsătorit (HG 255/2024 art. 158). Serviciul este util mai ales pentru românii din diaspora.' },
             { q: 'În cât timp ajunge duplicatul certificatului de căsătorie?', a: `${formatEstimatedDays(service)} în mod standard, în funcție de Starea Civilă a localității. Pentru căsătorii mai vechi sau din altă localitate poate dura puțin mai mult. Există și opțiunea Urgent.` },
             { q: 'Cât este valabil certificatul de căsătorie?', a: 'Certificatul de căsătorie nu expiră — atestă un eveniment de stare civilă. Totuși, unele instituții (în special pentru proceduri de cetățenie) pot cere un duplicat recent, emis în ultimele luni.' },
             { q: 'Cine poate cere un duplicat?', a: 'Oricare dintre soți, sau o persoană împuternicită. În anumite cazuri (succesiune, deces), îl pot solicita și descendenții sau persoanele cu interes legitim, cu documente justificative.' },
             { q: 'Primesc originalul sau o copie legalizată?', a: 'Duplicatul certificatului de căsătorie este un document fizic oficial. Îți trimitem confirmarea și o copie pe email, iar originalul / copia legalizată ajunge la tine prin curier în zile lucrătoare.' },
             { q: 'Ce este certificatul de căsătorie digital sau în format 2025?', a: 'Din 2025 actele de stare civilă se emit și în format digitalizat, cu noul model securizat. Indiferent de model, duplicatul rămâne un document emis de Starea Civilă și se livrează fizic prin curier — nu este generat instant online.' },
-            { q: 'Trebuie să fac programare pentru eliberarea duplicatului?', a: 'Nu. Prin eGhișeul nu ai nevoie de programare la ghișeul Stării Civile și nu stai la coadă. Completezi cererea online, iar noi depunem documentația la primărie în numele tău, pe bază de împuternicire.' },
+            { q: 'Trebuie să fac programare pentru eliberarea duplicatului?', a: 'Nu. Prin eGhișeul nu ai nevoie de programare la ghișeul Stării Civile și nu stai la coadă. Completezi cererea online și semnezi împuternicirea pe baza căreia se depune documentația la primărie.' },
             { q: 'Ce acte îmi trebuie pentru un duplicat de certificat de căsătorie?', a: 'Ai nevoie de un act de identitate valabil al solicitantului și de datele căsătoriei: numele și prenumele soților, CNP-urile, data și localitatea unde a fost înregistrată căsătoria. Pentru depunerea cererii se adaugă o împuternicire, pe care o pregătim noi.' },
           ]}
         />

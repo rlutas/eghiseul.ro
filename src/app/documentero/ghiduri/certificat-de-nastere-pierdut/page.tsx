@@ -5,7 +5,7 @@ import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, LAWYER, LEGAL_BASIS, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS, PROCESSING_STATS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -102,7 +102,7 @@ export default async function GhidPierdutPage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)} · procedura verificată cu <Link href="/despre/" className="underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link></span>
+                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -116,7 +116,7 @@ export default async function GhidPierdutPage() {
 
             <H id="s1">Ce NU trebuie să faci</H>
             <P>Nu e nevoie de declarație la poliție și nici de anunț în Monitorul Oficial. Certificatul pierdut nu se „anulează”: pur și simplu se eliberează un duplicat, iar cel vechi, dacă reapare, nu mai are valoare. Mulți pierd o zi la secția de poliție pentru o adeverință pe care primăria nu o cere. Excepția e furtul: dacă ți s-a furat portofelul cu buletin cu tot, la poliție te duci pentru buletin, nu pentru certificat.</P>
-            <P>Nu te duci nici la notar. Dacă vrei să ceară altcineva în locul tău, ai două variante: o procură notarială (drum, taxă, și tot trebuie cineva care să meargă la primărie) sau împuternicirea avocațială, pe care o semnezi electronic. A doua e ce folosim noi.</P>
+            <P>Nu te duci nici la notar. Dacă vrei să ceară altcineva în locul tău, ai două variante: o procură notarială (drum, taxă, și tot trebuie cineva care să meargă la primărie) sau împuternicirea avocațială, pe care o semnezi electronic.</P>
 
             <H id="s2">Unde se cere duplicatul</H>
             <P>Din 31 martie 2024, cererea se depune la orice primărie din România, nu doar la cea unde a fost înregistrată nașterea. Primăria unde depui eliberează duplicatul din registrul electronic de stare civilă, pe formularul actual, cu CNP. Dacă actul vechi nu e încă digitizat, primăria care îl păstrează îl încarcă întâi în sistem, în cel mult 3 zile. În București, fiecare sector are propriul oficiu de stare civilă, dar regula e aceeași: depui la oricare.</P>
@@ -131,7 +131,7 @@ export default async function GhidPierdutPage() {
               <li>Actul de identitate al solicitantului, în termen de valabilitate (buletin sau pașaport)</li>
               <li>Datele nașterii: data, localitatea, numele părinților (le ai din buletin sau din pașaport)</li>
               <li>Pentru minor: actul de identitate al părintelui care depune; peste 14 ani, copilul semnează și el</li>
-              <li>Prin avocat: împuternicirea avocațială, generată automat în <A href="/certificat-de-nastere/">comanda noastră</A></li>
+              <li>Prin împuternicit: împuternicirea, generată automat în <A href="/certificat-de-nastere/">comanda noastră</A></li>
             </ul>
             <P>Nu ai nevoie de certificatul vechi, de o copie a lui, de certificatul de căsătorie sau de vreo adeverință. Dacă buletinul ți-a expirat, ofițerul de stare civilă te verifică în evidența persoanelor și îți poate elibera totuși certificatul; dacă fizionomia ta nu mai corespunde cu poza din evidență, ți se cere întâi act de identitate nou (art. 158 alin. 5 din Normele metodologice).</P>
 
@@ -144,7 +144,7 @@ export default async function GhidPierdutPage() {
               head={['Situația', 'Ce se schimbă']}
               rows={[
                 ['Certificatul copilului', 'Cere părintele, cu buletinul lui. Nu contează la ce părinte locuiește copilul; nu e nevoie de acordul celuilalt.'],
-                ['Născut înainte de 1990, act la o comună comasată', 'Actul e la primăria care a preluat arhiva. Scrii localitatea așa cum o știi; avocatul identifică primăria corectă.'],
+                ['Născut înainte de 1990, act la o comună comasată', 'Actul e la primăria care a preluat arhiva. Scrii localitatea așa cum o știi; primăria corectă se identifică după ea.'],
                 ['Certificatul vechi, tipizat, era încă bun', 'Duplicatul iese oricum pe modelul nou, cu CNP. Îl vei folosi mai ușor la pașaport și în străinătate.'],
                 ['Numele s-a schimbat între timp (căsătorie, divorț)', 'Duplicatul de naștere iese cu numele de la naștere, plus mențiunile. Pentru numele actual folosești certificatul de căsătorie.'],
                 ['Datele din act sunt greșite', 'Duplicatul reproduce actul cu greșeală cu tot. Corectarea e altă procedură (rectificare), la primăria care are actul.'],
@@ -155,11 +155,11 @@ export default async function GhidPierdutPage() {
             />
 
             <H id="s7">Dacă ești în străinătate</H>
-            <P>Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, și ți-l pot trimite prin curier la adresa din străinătate. Termenul e cel din țară; în plus vine programarea la consulat. Prin avocat, cererea intră direct la primărie, iar tu semnezi împuternicirea de pe telefon, de oriunde.</P>
+            <P>Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, și ți-l pot trimite prin curier la adresa din străinătate. Termenul e cel din țară; în plus vine programarea la consulat. Prin documentero.ro, cererea intră direct la primărie, iar tu semnezi împuternicirea de pe telefon, de oriunde.</P>
             <P>Înainte să comanzi, întreabă instituția străină ce vrea exact. În Italia, Spania, Germania, Franța și celelalte state ale Convenției CIEC nr. 16, de cele mai multe ori nu vrea certificatul, ci <A href="/extras-multilingv/">extrasul multilingv</A>, acceptat fără traducere și fără apostilă. În Regatul Unit, SUA sau Canada vrea certificatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere. Amândouă se pot adăuga în aceeași comandă.</P>
 
             <H id="s8">Cât costă</H>
-            <P>La ghișeu, duplicatul este gratuit sau costă o taxă locală de câțiva lei, stabilită de consiliul local. Prin documentero.ro plătești {lei(p.basePrice)} lei, cu TVA: onorariul avocatului, împuternicirea, depunerea și ridicarea, scanul pe email și pregătirea pentru curier. Curierul se plătește separat, la alegere, în România sau în străinătate. Dacă primăria refuză și nu se poate rezolva, primești banii înapoi.</P>
+            <P>La ghișeu, duplicatul este gratuit sau costă o taxă locală de câțiva lei, stabilită de consiliul local. Prin documentero.ro plătești {lei(p.basePrice)} lei, cu TVA: cererea completată online, împuternicirea, urmărirea dosarului, scanul pe email și pregătirea pentru curier. Curierul se plătește separat, la alegere, în România sau în străinătate. Dacă primăria refuză și nu se poate rezolva, primești banii înapoi.</P>
 
             <H id="s9">Ce faci cu duplicatul după ce îl ai</H>
             <P>Îl păstrezi ca pe original, fiindcă asta e: singurul certificat valabil de acum înainte. Nu îl plastifia. Fă-i o poză clară și ține-o în telefon; pentru cele mai multe formulare online ajunge scanul, iar originalul rămâne acasă. Dacă îl găsești pe cel vechi, nu îl mai folosi: instituțiile verifică numărul certificatului în sistem și îl văd ca înlocuit.</P>
@@ -175,7 +175,7 @@ export default async function GhidPierdutPage() {
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, obținut de avocat și livrat acasă</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și livrat acasă</span>
               <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
               <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
               <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
@@ -194,7 +194,7 @@ export default async function GhidPierdutPage() {
             ))}
             <Link href="/certificat-de-nastere/" className="flex flex-col gap-2 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
               <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-d-acc">Serviciu</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicat certificat de naștere, prin avocat</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Duplicat certificat de naștere, livrat acasă</span>
             </Link>
           </div>
         </Section>

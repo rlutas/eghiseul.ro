@@ -63,7 +63,7 @@ const RESPONSABILITATI = [
   {
     icon: Scale,
     title: 'Relația cu partenerii',
-    body: 'Coordonarea cu cabinetul de avocatură și cu topograful autorizat care depun efectiv dosarele la instituții.',
+    body: 'Coordonarea cu topograful autorizat care depune dosarele cadastrale la OCPI.',
   },
 ];
 
@@ -178,11 +178,8 @@ export default function AutorPage() {
               </div>
             </div>
             <p className="text-neutral-700 leading-relaxed mt-5">
-              Formarea mea e în tehnologie, nu în drept, și e important să fie spus limpede. Partea
-              juridică a fiecărui dosar — contractul de asistență, împuternicirea avocațială,
-              reprezentarea în fața instituției — o face{' '}
-              <strong>cabinetul de avocatură partener</strong>, cu numere de delegație din registrul
-              Baroului Satu Mare. Documentațiile cadastrale le semnează un{' '}
+              Formarea mea e în tehnologie, nu în drept, și e important să fie spus limpede.
+              Documentațiile cadastrale le semnează un{' '}
               <strong>topograf autorizat ANCPI</strong>. Eu construiesc și operez sistemul care duce
               dosarul de la formular până la documentul livrat.
             </p>

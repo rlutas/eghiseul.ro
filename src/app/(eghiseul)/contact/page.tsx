@@ -133,7 +133,7 @@ export default function ContactPage() {
               <p className="text-sm text-amber-800">
                 <strong>eGhișeul.ro este un serviciu privat</strong> de asistență pentru obținerea documentelor —
                 nu suntem o instituție de stat și nu suntem afiliați cu portalul guvernamental ghiseul.ro. Documentele
-                sunt emise de instituțiile abilitate; noi depunem cererile în numele tău și ți le livrăm.
+                sunt emise de instituțiile abilitate.
               </p>
             </div>
 

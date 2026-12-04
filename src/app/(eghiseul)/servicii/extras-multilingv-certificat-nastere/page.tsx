@@ -36,7 +36,7 @@ import { PrivateServiceNotice } from '@/components/services/private-service-noti
 
 const SERVICE_SLUG = 'extras-multilingv-certificat-nastere';
 const PAGE_PATH = '/servicii/extras-multilingv-certificat-nastere/';
-const TITLE = 'Extras Multilingv Certificat de Naștere 2026 — Fără Traducere, prin Avocat';
+const TITLE = 'Extras Multilingv Certificat de Naștere 2026 — Fără Traducere';
 const DESCRIPTION =
   'Extrasul multilingv al actului de naștere (Convenția CIEC nr. 16) e acceptat fără traducere și ' +
   'fără apostilă în Italia, Spania, Germania, Franța și alte 19 state. 798 RON totul inclus.';
@@ -80,7 +80,7 @@ const jsonLdGraph = buildServicePageGraph({
   description:
     'Serviciu de obținere a extrasului multilingv al actului de naștere (Convenția CIEC nr. 16, ' +
     'Legea nr. 65/2012), acceptat fără traducere și fără apostilă în statele care aplică ' +
-    'convenția. Procesare 100% online, depunere prin avocat partener, livrare ' +
+    'convenția. Procesare 100% online, depunere pe bază de împuternicire, livrare ' +
     'electronică și prin curier, inclusiv internațional.',
   serviceType: 'Document Processing — Civil Status',
   datePublished: DATE_PUBLISHED,
@@ -180,7 +180,7 @@ export default async function ExtrasMultilingvNasterePage() {
                     {[
                       'Completezi online datele actului de naștere (dată, locul înregistrării, părinți)',
                       'Semnezi electronic împuternicirea, direct în formular',
-                      'Avocatul partener depune cererea la Starea Civilă care deține actul',
+                      'Cererea se depune la Starea Civilă pe baza împuternicirii semnate',
                       'Primești extrasul electronic și/sau prin curier, oriunde în lume',
                     ].map((step) => (
                       <li key={step} className="flex items-center gap-2">
@@ -190,8 +190,8 @@ export default async function ExtrasMultilingvNasterePage() {
                     ))}
                   </ul>
                   <p className="mt-3 text-white/75 text-xs sm:text-sm leading-relaxed">
-                    Avocatul nostru partener, înscris în Barou, depune cererea prin împuternicire la
-                    <strong className="text-white/90"> Starea Civilă</strong> și coordonează procedura în numele tău.
+                    Cererea se depune pe bază de împuternicire, pe care o semnezi online, la
+                    <strong className="text-white/90"> Starea Civilă</strong>, iar extrasul îl primești pe email și/sau prin curier.
                   </p>
                 </div>
               </div>
@@ -205,7 +205,7 @@ export default async function ExtrasMultilingvNasterePage() {
                         TOTUL INCLUS
                       </span>
                       <ServicePrice basePrice={service.base_price} />
-                      <p className="text-white/60 text-sm mt-2">Onorariu avocat inclus</p>
+                      <p className="text-white/60 text-sm mt-2">Depunere și livrare incluse</p>
                     </div>
                   </div>
 
@@ -335,7 +335,7 @@ export default async function ExtrasMultilingvNasterePage() {
                 nu doar la primăria unde s-a înregistrat nașterea (HG 255/2024, art. 171). Pentru cine e
                 plecat din țară, tot trebuie cineva care să meargă la un ghișeu. De-aia serviciul are sens:
                 completezi datele online, semnezi electronic împuternicirea în
-                formular, iar avocatul partener depune cererea la starea civilă. Primești extrasul
+                formular, iar cererea se depune la starea civilă pe baza ei. Primești extrasul
                 pe email și, dacă vrei, originalul prin curier, inclusiv în afara țării.
               </p>
               <p>
@@ -476,7 +476,7 @@ export default async function ExtrasMultilingvNasterePage() {
                 <Link href="/acte-necesare-certificat-de-nastere/" className="text-primary-600 font-medium hover:underline">
                   transcrierea certificatului de naștere
                 </Link>
-                . Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă și același avocat, unde explicăm și diferența dintre formularul UE și extrasul CIEC:{' '}
+                . Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă, unde explicăm și diferența dintre formularul UE și extrasul CIEC:{' '}
                 <a href="https://documentero.ro/extras-multilingv/" className="text-primary-600 font-medium hover:underline">documentero.ro</a>
                 .
               </p>
@@ -502,7 +502,7 @@ export default async function ExtrasMultilingvNasterePage() {
                 <h3 className="font-bold text-secondary-900 mb-1">Extras multilingv</h3>
                 <p className="text-sm text-neutral-600 mb-3">Extrasul CIEC, eliberat după actul din registru.</p>
                 <p className="text-3xl font-extrabold text-secondary-900">{service.base_price} <span className="text-base font-semibold text-neutral-500">RON</span></p>
-                <p className="text-xs text-neutral-500 mt-1">Totul inclus — onorariu avocat + depunere</p>
+                <p className="text-xs text-neutral-500 mt-1">Totul inclus: depunere și livrare</p>
               </div>
               <div className="bg-white rounded-2xl p-6 border-2 border-primary-400 relative">
                 <span className="absolute -top-3 left-6 px-3 py-0.5 bg-primary-500 text-secondary-900 text-xs font-bold rounded-full">
@@ -558,7 +558,7 @@ export default async function ExtrasMultilingvNasterePage() {
               {[
                 { step: 1, title: 'Completezi Datele', desc: 'Introduci datele actului de naștere: data, locul înregistrării și numele părinților.', icon: User },
                 { step: 2, title: 'Semnezi Împuternicirea', desc: 'Încarci actul de identitate, faci un selfie de verificare și semnezi electronic împuternicirea.', icon: FileText },
-                { step: 3, title: 'Plătești Securizat', desc: 'Card, Apple Pay, Google Pay — onorariul avocatului partener e inclus în preț.', icon: Shield },
+                { step: 3, title: 'Plătești Securizat', desc: 'Card, Apple Pay, Google Pay — preț final, fără taxe ascunse.', icon: Shield },
                 { step: 4, title: 'Primești Documentul', desc: `În ${formatEstimatedDays(service)} primești extrasul electronic și/sau prin curier.`, icon: CheckCircle },
               ].map((item) => (
                 <div key={item.step} className="relative text-center">
@@ -708,10 +708,10 @@ export default async function ExtrasMultilingvNasterePage() {
           faqs={[
             { q: 'Ce este extrasul multilingv de pe certificatul de naștere?', a: 'Este extrasul prevăzut de Convenția CIEC nr. 16 (Viena, 1976), la care România a aderat prin Legea nr. 65/2012. Îl eliberează starea civilă după actul de naștere din registru, are aceeași putere doveditoare ca certificatul și e acceptat fără traducere în statele care aplică convenția. Nu e același lucru cu formularul standard multilingv din Regulamentul (UE) 2016/1191, care doar însoțește un certificat.' },
             { q: 'Înlocuiește traducerea și apostila?', a: 'Da, în cele 23 de state care aplică Convenția CIEC nr. 16, între care Italia, Spania, Germania și Franța: extrasul e primit fără traducere, legalizare sau apostilă. În celelalte state folosești certificatul, cu traducere și, în afara UE, cu apostila de la Haga.' },
-            { q: 'Cât costă extrasul multilingv?', a: 'Serviciul complet costă 798 RON — totul inclus: onorariul avocatului partener, depunerea cererii prin împuternicire și livrarea. Nu există taxe ascunse.' },
+            { q: 'Cât costă extrasul multilingv?', a: 'Serviciul complet costă 798 RON — totul inclus: depunerea cererii pe bază de împuternicire și livrarea. Nu există taxe ascunse.' },
             { q: 'Pot comanda și certificatul de naștere împreună cu extrasul?', a: 'Da, și e varianta cea mai avantajoasă: adaugi certificatul (duplicat) la pachet pentru doar +498 RON, față de 998 RON cât costă comandat separat — economisești 500 RON. Există și calea inversă: comanzi certificatul de naștere la 998 RON și adaugi extrasul multilingv ca opțiune, la +398 RON.' },
             { q: 'Când am nevoie de extrasul multilingv?', a: 'Când îți cere actul de naștere o autoritate dintr-un stat care aplică Convenția CIEC nr. 16: căsătorie în străinătate, permis de ședere sau dosar de muncă, înscrierea copilului la școală, alocații și asigurări sociale sau alte dosare administrative.' },
-            { q: 'De unde se eliberează și cine depune cererea?', a: 'Din 2024 îl eliberează orice serviciu de stare civilă sau primărie din țară, precum și consulatele de carieră ale României, nu doar primăria care deține actul de naștere (HG 255/2024, art. 171). Prin eGhișeul, avocatul nostru partener depune cererea prin împuternicire — pe care o semnezi electronic direct în formular — fără să te deplasezi la ghișeu.' },
+            { q: 'De unde se eliberează și cine depune cererea?', a: 'Din 2024 îl eliberează orice serviciu de stare civilă sau primărie din țară, precum și consulatele de carieră ale României, nu doar primăria care deține actul de naștere (HG 255/2024, art. 171). Prin eGhișeul, cererea se depune pe bază de împuternicire, pe care o semnezi electronic direct în formular, fără să te deplasezi la ghișeu.' },
             { q: 'Cât durează și cum primesc documentul?', a: `Termenul standard este de ${formatEstimatedDays(service)}, în funcție de oficiul stării civile care deține actul. Primești extrasul electronic pe email și/sau în original prin curier, inclusiv internațional prin DHL, oriunde în lume.` },
             { q: 'Ce acte îmi trebuie ca să comand?', a: 'Doar actul de identitate (îl scanezi în formular), un selfie cu actul pentru verificarea identității și datele actului de naștere: data, locul înregistrării și numele părinților. Wizard-ul online te ghidează pas cu pas.' },
             { q: 'Extrasul multilingv înlocuiește certificatul de naștere?', a: 'În statele convenției, da: are aceeași putere doveditoare. În România, nu: aici ți se cere certificatul. Ca să obții extrasul nu ai nevoie de certificat, pentru că se eliberează după actul din registru.' },

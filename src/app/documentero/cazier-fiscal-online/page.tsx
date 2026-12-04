@@ -5,7 +5,6 @@ import { Card, Check, Eyebrow, FaqList, H2, QuickAnswer, Section } from '@/compo
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroServiceGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
-import { LEGAL_BASIS } from '@/lib/documentero/content';
 
 // Paid-search landing (05.10.2026). Always noindex and kept out of the
 // documentero sitemap: organically, cazier fiscal belongs to eghiseul.ro and
@@ -16,7 +15,7 @@ export const revalidate = 3600;
 const PATH = '/cazier-fiscal-online/';
 const TITLE = 'Cazier fiscal online, fără SPV și fără drum la ANAF';
 const DESCRIPTION =
-  'Cazier fiscal pentru persoane fizice, obținut de avocat, fără cont SPV și fără drum la ANAF. Scan pe email, originalul prin curier la cerere. Serviciu privat.';
+  'Cazier fiscal pentru persoane fizice, comandat online, fără cont SPV și fără drum la ANAF. Scan pe email, originalul prin curier la cerere. Serviciu privat.';
 const PUBLISHED = '2026-10-06';
 const UPDATED = '2026-11-02';
 
@@ -36,8 +35,8 @@ const CHOICES = [
 ] as const;
 
 const FAQ = [
-  { q: 'Sunteți ANAF sau un site al statului?', a: 'Nu. Documentero este un serviciu privat. Cazierul fiscal îl eliberează ANAF; noi depunem cererea în numele tău, prin avocat, și ți-l trimitem.' },
-  { q: 'Pot să-l obțin gratuit?', a: 'Da, la ghișeul ANAF sau din SPV, dacă ai cont activ. La noi plătești avocatul și procesarea, nu documentul.' },
+  { q: 'Sunteți ANAF sau un site al statului?', a: 'Nu. Documentero este un serviciu privat. Cazierul fiscal îl eliberează ANAF; cererea se depune pe bază de împuternicire, iar certificatul ți-l trimitem.' },
+  { q: 'Pot să-l obțin gratuit?', a: 'Da, la ghișeul ANAF sau din SPV, dacă ai cont activ. La noi plătești cererea completată online și procesarea, nu documentul.' },
   { q: 'Cazierul fiscal arată datoriile la stat?', a: 'Nu. Arată faptele fiscale sancționate înscrise pe numele tău sau al firmei. Datoriile apar în certificatul de atestare fiscală, care e alt document.' },
   { q: 'Cât e valabil?', a: '30 de zile de la emitere și doar pentru scopul pentru care a fost cerut. Pentru două dosare diferite îți trebuie două certificate.' },
   { q: 'Merge și pentru firmă?', a: 'Nu. Obținem cazierul fiscal doar pentru persoane fizice. Dacă îți trebuie pentru o firmă (de exemplu la înființare sau la o licitație), îl comanzi pe numele asociatului sau al administratorului, ca persoană fizică.' },
@@ -52,9 +51,9 @@ export default async function CazierFiscalAdsPage() {
 
   const graph = documenteroServiceGraph({
     path: PATH,
-    name: 'Cazier fiscal, obținut prin avocat',
+    name: 'Cazier fiscal, fără cont SPV',
     description: DESCRIPTION,
-    serviceType: 'Obținere cazier fiscal prin avocat',
+    serviceType: 'Obținere cazier fiscal',
     offers: [
       { name: 'Cazier fiscal', price: p.basePrice },
       { name: 'Cazier fiscal, procesare urgentă', price: p.basePrice + urgenta },
@@ -74,12 +73,12 @@ export default async function CazierFiscalAdsPage() {
           crumb="Cazier fiscal"
           eyebrow="Persoane fizice · serviciu privat, nu ANAF"
           title="Cazier fiscal fără SPV și fără drum la ANAF."
-          intro="Semnezi la distanță, pe telefon, împuternicirea avocațială; avocatul depune cererea, iar ANAF eliberează cazierul fiscal. Îl primești scanat pe email, iar originalul prin curier, dacă îl alegi."
+          intro="Semnezi la distanță, pe telefon, împuternicirea; cererea se depune pe baza ei, iar ANAF eliberează cazierul fiscal. Îl primești scanat pe email, iar originalul prin curier, dacă îl alegi."
           orderSlug="cazier-fiscal"
           cta="Comandă cazierul fiscal"
           secondary={{ label: 'Variantele gratuite', href: '#variante' }}
           facts={[[`${p.estimatedDays ?? 3} zile`, 'lucrătoare, standard'], ['Fără SPV', 'nu-ți trebuie cont ANAF'], ['Scan pe email', 'originalul, la cerere']]}
-          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Avocata depune o cerere la ghișeu" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
+          media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="O cerere depusă la ghișeu" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
           priceLabel="Cazier fiscal"
           price={p.basePrice}
           optionsTitle="Opțional"
@@ -88,11 +87,11 @@ export default async function CazierFiscalAdsPage() {
             { name: 'Traducere autorizată', desc: 'pentru străinătate', price: traducere },
             { name: 'Apostilă de la Haga', desc: 'pentru state din afara UE', price: apostila },
           ]}
-          note="Prețul include onorariul avocatului și procesarea. Opțiunile se aleg în formular; totalul îl vezi înainte de plată."
+          note="Prețul include procesarea comenzii. Opțiunile se aleg în formular; totalul îl vezi înainte de plată."
         />
 
         <QuickAnswer updated={UPDATED}>
-          Cazierul fiscal îl eliberează ANAF. Arată faptele fiscale sancționate, nu datoriile, și e valabil 30 de zile, doar pentru scopul cerut. Îl poți obține gratuit la ghișeul ANAF sau din SPV. Documentero este un serviciu privat: un avocat cu împuternicire ({LEGAL_BASIS.short}) depune cererea pentru tine, fără cont SPV și fără drum. Costă {lei(p.basePrice)} lei, cu urgență {lei(p.basePrice + urgenta)} lei.
+          Cazierul fiscal îl eliberează ANAF. Arată faptele fiscale sancționate, nu datoriile, și e valabil 30 de zile, doar pentru scopul cerut. Îl poți obține gratuit la ghișeul ANAF sau din SPV. Documentero este un serviciu privat: semnezi împuternicirea pe telefon, cererea se depune pe baza ei, fără cont SPV și fără drum. Costă {lei(p.basePrice)} lei, cu urgență {lei(p.basePrice + urgenta)} lei.
         </QuickAnswer>
 
         <Section id="variante" className="mt-24 flex scroll-mt-24 flex-col gap-7 lg:mt-32">
@@ -117,7 +116,7 @@ export default async function CazierFiscalAdsPage() {
               {[
                 ['Completezi formularul', 'Datele tale, actul de identitate și semnătura.'],
                 ['Plătești online', 'Cu cardul, prin Stripe. Primești factură pe email.'],
-                ['Avocatul depune cererea', 'Cu împuternicire avocațială semnată la distanță, la ANAF.'],
+                ['Cererea se depune', 'Pe baza împuternicirii semnate la distanță, la ANAF.'],
                 ['Primești cazierul fiscal', 'Scanat pe email; originalul prin curier, la cerere, în țară sau în străinătate.'],
               ].map(([t, d], i) => (
                 <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">
@@ -132,15 +131,15 @@ export default async function CazierFiscalAdsPage() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea',
-                'Depunerea cererii la ANAF și urmărirea ei',
+                'Cererea completată online și împuternicirea semnată pe telefon',
+                'Urmărirea cererii la ANAF',
                 'Cazierul fiscal scanat pe email, originalul prin curier',
                 'Banii înapoi dacă cererea nu se poate rezolva',
               ].map((t) => (
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
               ))}
             </ul>
-            <span className="text-[13px] text-d-muted">Cazierul fiscal în sine e gratuit. Noi vindem drumul și dosarul.</span>
+            <span className="text-[13px] text-d-muted">Cazierul fiscal în sine e gratuit. La noi plătești cererea, procesarea și livrarea.</span>
           </Card>
         </Section>
 

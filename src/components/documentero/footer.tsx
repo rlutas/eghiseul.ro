@@ -36,7 +36,7 @@ export function FooterDocumentero() {
           <div className="flex flex-col gap-4 md:col-span-5">
             <DocumenteroLogo size={20} />
             <p className="m-0 max-w-[360px] text-[14px] leading-relaxed text-d-muted">
-              Acte de stare civilă obținute prin avocat și livrate prin curier, în România și în străinătate.
+              Acte de stare civilă comandate online și livrate prin curier, în România și în străinătate.
               Parte din grupul{' '}
               <a href={BRANDS.eghiseul.baseUrl} className="underline underline-offset-2">
                 eghiseul.ro
@@ -103,8 +103,8 @@ export function FooterDocumentero() {
           <p className="m-0 mt-5 text-[12px] leading-relaxed text-d-muted">
             documentero.ro este un serviciu privat de asistență și intermediere al {ORGANIZATION.legalName}. Nu suntem
             instituție de stat și nu suntem afiliați autorităților. Documentele sunt emise exclusiv de instituțiile
-            competente (oficiile de stare civilă, Poliția Română, ANAF) și pot fi solicitate și direct, la ghișeu; tarifele noastre acoperă asistența, reprezentarea prin
-            avocat înscris în Barou și livrarea.
+            competente (oficiile de stare civilă, Poliția Română, ANAF) și pot fi solicitate și direct, la ghișeu; tarifele noastre acoperă asistența
+            și livrarea.
           </p>
         </div>
       </div>

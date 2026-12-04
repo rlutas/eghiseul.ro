@@ -59,7 +59,7 @@ export default async function Page() {
         ['daca-nu-ai-cont-spv', 'Dacă nu ai cont SPV'],
       ]}
       readMinutes={3}
-      orderLead="Fără cont SPV, cazierul fiscal se cere la ghișeul ANAF sau printr-un împuternicit. La noi, cererea o depune avocatul, pe baza împuternicirii pe care o semnezi pe telefon, iar certificatul îl primești pe email."
+      orderLead="Fără cont SPV, cazierul fiscal se cere la ghișeul ANAF sau printr-un împuternicit. La noi, semnezi împuternicirea pe telefon, cererea se depune pe baza ei, iar certificatul îl primești pe email."
     >
       <h2 id="ce-iti-trebuie-inainte">Ce îți trebuie înainte</h2>
       <p>
@@ -113,7 +113,7 @@ export default async function Page() {
         </li>
         <li>
           <strong>Printr-un împuternicit sau avocat.</strong> Cererea o poate depune un împuternicit (OG 39/2015, art. 9
-          alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). Asta facem noi: <Link href="/">cazier fiscal online prin avocat</Link>,
+          alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). Online, fără SPV: <Link href="/">cazier fiscal online</Link>,
           {' '}{lei(p.basePrice)} lei, în 1–3 zile lucrătoare.
         </li>
       </ul>

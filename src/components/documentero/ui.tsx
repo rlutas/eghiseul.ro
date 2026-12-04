@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { fmtDateRo, LAWYER } from '@/lib/documentero/content';
+import { fmtDateRo } from '@/lib/documentero/content';
 
 /**
  * Small building blocks for documentero.ro pages. Same names and roles as in
@@ -188,7 +188,7 @@ export function Initials({ text, tone = 0, size = 44 }: { text: string; tone?: 0
   );
 }
 
-/** Placeholder for a REAL photo we do not have yet (team, lawyer). Never a generated face. */
+/** Placeholder for a REAL photo we do not have yet (team). Never a generated face. */
 export function PhotoSlot({ label, className = '' }: { label: string; className?: string }) {
   return (
     <div
@@ -275,14 +275,11 @@ export function QuickAnswer({ children, updated }: { children: ReactNode; update
   );
 }
 
-/** "Actualizat la 21 septembrie 2026 · cererile le depune av. …" — the same date feeds dateModified in the schema. */
+/** "Actualizat la 21 septembrie 2026" — the same date feeds dateModified in the schema. */
 export function UpdatedLine({ date }: { date: string }) {
   return (
     <p className="m-0 text-[13px] text-d-muted">
-      Actualizat la {fmtDateRo(date)} · cererile le depune{' '}
-      <Link href="/despre/" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">
-        av. {LAWYER.name}, Baroul Satu Mare
-      </Link>
+      Actualizat la {fmtDateRo(date)}
     </p>
   );
 }
@@ -363,8 +360,8 @@ export function SeoBlock({
         <H2 className="sm:text-[32px]">La ghișeu sau prin noi: ce diferă</H2>
         <CompareTable rows={rows} />
         <p className="m-0 text-[14px] text-d-muted">
-          Îl poți obține și singur, gratuit sau cu o taxă locală de câțiva lei. Noi vindem drumul, dosarul și
-          urmărirea, făcute de un avocat.
+          Îl poți obține și singur, gratuit sau cu o taxă locală de câțiva lei. La noi plătești cererea completată
+          online, urmărirea ei și livrarea actului.
         </p>
       </Section>
       <Section className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-12">

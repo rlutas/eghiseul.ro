@@ -15,11 +15,11 @@ const STEPS = [
   },
   {
     number: '2',
-    title: 'Avocatul colaborator preia cererea ta',
+    title: 'Cererea ta ajunge la instituție',
     desc: (
       <>
-        Plătești online cu cardul în siguranță (criptare SSL). Avocatul nostru colaborator, înscris în Barou, depune
-        cererea în numele tău la instituțiile competente pentru <strong>certificate de naștere</strong>,{' '}
+        Plătești online cu cardul în siguranță (criptare SSL). Cererea se depune la instituția competentă,
+        pe baza împuternicirii semnate în formular, pentru <strong>certificate de naștere</strong>,{' '}
         <strong>căsătorie</strong>, <strong>celibat</strong> sau alte <strong>acte</strong>.
       </>
     ),

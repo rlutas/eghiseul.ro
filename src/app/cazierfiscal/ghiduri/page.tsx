@@ -10,7 +10,7 @@ const PATH = '/ghiduri/';
 export const metadata = buildPageMetadata({
   brand: 'cazierfiscal',
   title: 'Ghiduri despre cazierul fiscal',
-  description: 'Răspunsuri scurte și verificate despre cazierul fiscal: ce arată, cât e valabil, cum îl obții din SPV, de la ghișeu sau prin avocat.',
+  description: 'Răspunsuri scurte și verificate despre cazierul fiscal: ce arată, cât e valabil, cum îl obții din SPV, de la ghișeu sau printr-un împuternicit.',
   path: PATH,
   noindex: !CAZIERFISCAL_INDEXABLE || CAZIERFISCAL_GUIDES.length === 0,
 });

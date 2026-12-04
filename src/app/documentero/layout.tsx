@@ -30,7 +30,7 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   metadataBase: new URL(brand.baseUrl),
   title: {
-    default: 'documentero.ro — Acte de stare civilă prin avocat, livrate acasă',
+    default: 'documentero.ro — Acte de stare civilă comandate online, livrate acasă',
     template: '%s | documentero.ro',
   },
   authors: [{ name: brand.name }],

@@ -178,7 +178,7 @@ export default async function CertificatNasterePage() {
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     {[
                       'Completezi datele (nume, CNP, data și localitatea nașterii)',
-                      'Avocatul colaborator depune cererea prin împuternicire la Starea Civilă',
+                      'Semnezi online împuternicirea pentru depunerea cererii la Starea Civilă',
                       'Plătești securizat, preț final',
                       `Primești certificatul în ${formatEstimatedDays(service)}`,
                     ].map((step) => (
@@ -189,8 +189,8 @@ export default async function CertificatNasterePage() {
                     ))}
                   </ul>
                   <p className="mt-3 text-white/75 text-xs sm:text-sm leading-relaxed">
-                    Avocatul nostru colaborator, înscris în Barou, depune cererea prin împuternicire la
-                    <strong className="text-white/90"> Starea Civilă</strong> și coordonează procedura în numele tău.
+                    Cererea se depune pe bază de împuternicire, pe care o semnezi online, la
+                    <strong className="text-white/90"> Starea Civilă</strong>, iar documentul îl primești prin curier.
                   </p>
                 </div>
               </div>
@@ -272,7 +272,7 @@ export default async function CertificatNasterePage() {
         >
           Duplicatul certificatului de naștere îl eliberează oficiul de stare civilă, pe baza actului din registru, când
           certificatul s-a pierdut, s-a deteriorat sau trebuie înlocuit cu modelul nou. Dacă nu poți merge la primărie,
-          cererea o depune avocatul pe bază de împuternicire avocațială, iar originalul ți-l trimitem prin curier.
+          cererea se depune la starea civilă pe bază de împuternicire, pe care o semnezi online, iar originalul îl primești prin curier.
         </ServiceAnswerBlock>
 
         <PrivateServiceNotice
@@ -320,14 +320,14 @@ export default async function CertificatNasterePage() {
                 <strong>Eliberarea certificatului de naștere</strong> (duplicat) se poate cere, din 2024, de la
                 oricare serviciu public comunitar local de evidență a persoanelor sau primărie din țară, nu doar
                 de la cea care are registrul nașterii (HG 255/2024 art. 158). Indiferent dacă ai
-                un <strong>certificat de naștere pierdut</strong>, deteriorat sau furat, noi depunem cererea în
-                numele tău și îți trimitem documentul pe email și prin curier, fără să te deplasezi.
+                un <strong>certificat de naștere pierdut</strong>, deteriorat sau furat, prin eGhișeul.ro îl comanzi online: cererea se depune
+                pe bază de împuternicire, iar documentul îl primești pe email și prin curier, fără să te deplasezi.
               </p>
               <p>
                 Cel mai mare avantaj este că obții duplicatul fără să mergi în localitatea de naștere și fără
                 programare la ghișeu. Fie că ai nevoie de eliberarea certificatului de naștere din altă localitate
                 — de exemplu te-ai născut în Galați sau Timișoara, dar locuiești în altă parte — fie că ești plecat
-                din țară, depunem cererea prin împuternicire și îți trimitem documentul acasă.
+                din țară, cererea se depune pe bază de împuternicire, iar documentul îl primești acasă.
                 Nu trebuie să te deplasezi și nu aștepți la coadă.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-white p-5">
@@ -389,8 +389,8 @@ export default async function CertificatNasterePage() {
                   Situații frecvente — duplicat certificat de naștere
                 </h2>
                 <p className="text-neutral-600 max-w-2xl mx-auto">
-                  Indiferent de motiv, procedura este aceeași: completezi datele, noi depunem cererea la Starea
-                  Civilă și primești documentul acasă.
+                  Indiferent de motiv, procedura este aceeași: completezi datele, semnezi împuternicirea, iar
+                  Starea Civilă eliberează documentul, pe care îl primești acasă.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -398,12 +398,12 @@ export default async function CertificatNasterePage() {
                   {
                     icon: FileText,
                     title: 'Certificat de naștere pierdut sau deteriorat',
-                    desc: 'Dacă ai pierdut certificatul, ți-a fost furat sau s-a deteriorat, soliciți un duplicat — un certificat nou, original, emis de Serviciul de Stare Civilă. Depunem direct cererea de duplicat în numele tău.',
+                    desc: 'Dacă ai pierdut certificatul, ți-a fost furat sau s-a deteriorat, soliciți un duplicat — un certificat nou, original, emis de Serviciul de Stare Civilă. Cererea de duplicat se depune pe bază de împuternicire, pe care o semnezi online.',
                   },
                   {
                     icon: Landmark,
                     title: 'Din altă localitate, fără deplasare',
-                    desc: 'Din 2024 certificatul se poate cere de la orice primărie din țară, nu doar de la cea unde a fost înregistrată nașterea (HG 255/2024 art. 158), și oricum nu trebuie să mergi tu. Depunem cererea prin împuternicire și îți trimitem certificatul prin curier, fără programare.',
+                    desc: 'Din 2024 certificatul se poate cere de la orice primărie din țară, nu doar de la cea unde a fost înregistrată nașterea (HG 255/2024 art. 158), și oricum nu trebuie să mergi tu. Cererea se depune pe bază de împuternicire, iar certificatul îl primești prin curier, fără programare.',
                   },
                   {
                     icon: User,
@@ -436,7 +436,7 @@ export default async function CertificatNasterePage() {
                   extrasul multilingv de pe certificatul de naștere
                 </Link>
                 , acceptat fără traducere și fără apostilă în statele Convenției CIEC nr. 16. Pentru actele de stare
-                civilă avem și un site dedicat, cu aceeași echipă și același avocat:{' '}
+                civilă avem și un site dedicat, cu aceeași echipă:{' '}
                 <a href="https://documentero.ro/certificat-de-nastere/" className="text-primary-600 font-medium hover:underline">
                   documentero.ro
                 </a>
@@ -634,7 +634,7 @@ export default async function CertificatNasterePage() {
               Certificatul de naștere se eliberează de Serviciul de Stare Civilă din localitatea unde
               a fost înregistrată nașterea — în București, de Direcția de Stare Civilă a sectorului
               respectiv. Prin eGhișeul.ro <strong>nu trebuie să mergi la ghișeu și nu faci
-              programare</strong>: depunem cererea prin împuternicire la primăria competentă, indiferent
+              programare</strong>: cererea se depune pe bază de împuternicire la primăria competentă, indiferent
               de sector sau oraș, iar tu primești duplicatul prin curier.
             </p>
             <p className="text-neutral-700 leading-relaxed mb-4">
@@ -672,16 +672,16 @@ export default async function CertificatNasterePage() {
           faqs={[
             { q: 'Ce este certificatul de naștere?', a: 'Este actul de stare civilă care atestă identitatea, data și locul nașterii unei persoane, precum și numele părinților. Primul certificat se eliberează la înregistrarea nașterii; un exemplar nou se poate cere de la oricare serviciu de stare civilă sau primărie din țară (HG 255/2024 art. 158).' },
             { q: 'Care e diferența dintre duplicat și copie legalizată?', a: 'Duplicatul este un certificat de naștere nou, original, emis de Starea Civilă atunci când ai pierdut sau ai deteriorat documentul. Copia legalizată este o fotocopie certificată conform cu originalul de un notar. Pentru cele mai multe dosare se cere duplicatul (originalul).' },
-            { q: 'Cum obțin un certificat de naștere pierdut?', a: 'Soliciți un nou exemplar de la Starea Civilă; din 2024 se poate cere de la orice primărie, nu doar de la cea a localității de naștere (HG 255/2024 art. 158). Prin eGhișeul completezi datele online, noi depunem cererea, iar tu primești noul certificat fără să te deplasezi.' },
-            { q: 'Pot obține certificatul din altă localitate sau din străinătate?', a: 'Da. Certificatul se poate cere de la orice primărie din țară (HG 255/2024 art. 158), iar oricum nu trebuie să mergi tu. Depunem cererea prin împuternicire în numele tău, util mai ales pentru românii din diaspora.' },
+            { q: 'Cum obțin un certificat de naștere pierdut?', a: 'Soliciți un nou exemplar de la Starea Civilă; din 2024 se poate cere de la orice primărie, nu doar de la cea a localității de naștere (HG 255/2024 art. 158). Prin eGhișeul completezi datele online și semnezi împuternicirea, iar tu primești noul certificat fără să te deplasezi.' },
+            { q: 'Pot obține certificatul din altă localitate sau din străinătate?', a: 'Da. Certificatul se poate cere de la orice primărie din țară (HG 255/2024 art. 158), iar oricum nu trebuie să mergi tu. Cererea se depune pe bază de împuternicire, pe care o semnezi online, util mai ales pentru românii din diaspora.' },
             { q: 'În cât timp ajunge duplicatul certificatului de naștere?', a: `${formatEstimatedDays(service)} în mod standard. Dacă Starea Civilă are nevoie de verificări, eliberarea poate dura până la 30 de zile (HG 255/2024 art. 162). Pentru cereri din diaspora termenul poate fi puțin mai lung. Există și opțiunea Urgent.` },
             { q: 'Cât timp este valabil certificatul de naștere?', a: 'Certificatul de naștere nu expiră — este valabil pe toată durata vieții. Unele instituții pot cere însă o copie legalizată recentă, emisă în ultimele luni, pentru anumite dosare.' },
             { q: 'Certificatul original ajunge prin curier?', a: 'Documentul original îl primești prin curier la adresa indicată, iar confirmarea și datele de tracking pe email. Te ținem la curent pe tot parcursul procesării.' },
             { q: 'Pot cere certificatul pentru altcineva?', a: 'Da, pe baza unei împuterniciri. Poți solicita certificatul de naștere pentru un membru al familiei sau o altă persoană, atâta timp cât ai acordul și împuternicirea necesară pentru depunerea cererii.' },
-            { q: 'Pot obține certificatul de naștere dintr-o altă localitate, fără să mă deplasez?', a: 'Da. Nașterea poate fi înregistrată la Galați, Timișoara sau oriunde altundeva; din 2024 certificatul se poate cere de la orice primărie din țară (HG 255/2024 art. 158). Depunem cererea prin împuternicire și îți trimitem documentul prin curier, oriunde te-ai afla.' },
-            { q: 'Trebuie să fac programare pentru eliberarea duplicatului?', a: 'Nu. Prin eGhișeul nu ai nevoie de programare la ghișeul Stării Civile și nu stai la coadă. Completezi cererea online, iar noi depunem documentația la primărie în numele tău.' },
+            { q: 'Pot obține certificatul de naștere dintr-o altă localitate, fără să mă deplasez?', a: 'Da. Nașterea poate fi înregistrată la Galați, Timișoara sau oriunde altundeva; din 2024 certificatul se poate cere de la orice primărie din țară (HG 255/2024 art. 158). Cererea se depune pe bază de împuternicire, iar documentul îl primești prin curier, oriunde te-ai afla.' },
+            { q: 'Trebuie să fac programare pentru eliberarea duplicatului?', a: 'Nu. Prin eGhișeul nu ai nevoie de programare la ghișeul Stării Civile și nu stai la coadă. Completezi cererea online și semnezi împuternicirea pe baza căreia se depune cererea la primărie.' },
             { q: 'Ce acte îmi trebuie pentru un duplicat de certificat de naștere?', a: 'Ai nevoie de un act de identitate valabil și de datele de naștere ale titularului: nume complet, CNP, data și localitatea nașterii și numele părinților așa cum apar în actul de naștere. Pentru cereri în numele altei persoane sau din diaspora se adaugă o împuternicire.' },
-            { q: 'Sunt cetățean român plecat din țară — pot cere certificatul din diaspora?', a: 'Da. Românii din diaspora pot obține duplicatul fără să revină în țară. Depunem cererea prin împuternicire la Starea Civilă și îți trimitem documentul prin curier, util pentru dosare de cetățenie, pașaport sau acte la autoritățile străine.' },
+            { q: 'Sunt cetățean român plecat din țară — pot cere certificatul din diaspora?', a: 'Da. Românii din diaspora pot obține duplicatul fără să revină în țară. Cererea se depune la Starea Civilă pe bază de împuternicire, iar documentul îl primești prin curier, util pentru dosare de cetățenie, pașaport sau acte la autoritățile străine.' },
           ]}
         />
 

@@ -37,7 +37,7 @@ export default function Page() {
         {
           slug: 'certificat-nastere',
           label: 'Certificat de Naștere',
-          desc: 'Exemplar nou obținut de la starea civilă, cu împuternicire avocațială, livrat prin curier.',
+          desc: 'Exemplar nou de la starea civilă, livrat prin curier.',
         },
         {
           slug: 'extras-multilingv-certificat-nastere',
@@ -235,10 +235,10 @@ export default function Page() {
         Legea 119/1996 art. 10 alin. (1) permite eliberarea către titular sau reprezentantul legal,
         către o persoană împuternicită prin <strong>procură specială</strong> și către un avocat cu{' '}
         <strong>împuternicire avocațială</strong>. Cuvântul „specială” nu e decorativ: procura trebuie
-        să spună pentru ce document și ce operațiune e dată. Pe împuternicirea avocațială funcționează
-        și{' '}
+        să spună pentru ce document și ce operațiune e dată. Pe bază de împuternicire, pe care o semnezi
+        online, funcționează și{' '}
         <Link href={serviceUrl('certificat-nastere')}>serviciul nostru de certificat de naștere</Link>:
-        cererea o depunem noi, documentul îl eliberează starea civilă, iar ce plătești e demersul și
+        cererea se depune la starea civilă, care eliberează documentul, iar ce plătești e demersul și
         transportul. Dacă ești în țară și ai o dimineață liberă, drumul până la orice ghișeu de stare
         civilă e acum scurt.
       </p>

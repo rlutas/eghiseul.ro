@@ -5,7 +5,7 @@ import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, LAWYER, LEGAL_BASIS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -100,7 +100,7 @@ export default async function GhidProcuraPage() {
                 <span className="text-[14px] font-bold">
                   <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
                 </span>
-                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)} · procedura verificată cu <Link href="/despre/" className="underline underline-offset-2 hover:text-d-acc">av. {LAWYER.name}, Baroul Satu Mare</Link></span>
+                <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -132,24 +132,24 @@ export default async function GhidProcuraPage() {
             ]} />
 
             <H id="s4">Calea 3: împuternicirea avocațială</H>
-            <P>Legea 119/1996 (art. 10) permite ca certificatele de stare civilă să fie cerute și de un avocat, în baza împuternicirii avocațiale, iar Legea 51/1995 și Statutul profesiei îi dau împuternicirii forța necesară în fața instituțiilor. Practic: semnezi un contract de asistență juridică și împuternicirea, electronic, în formularul nostru, de pe telefon; avocatul depune cererea la primăria competentă, ridică documentul și ți-l trimite prin curier oriunde ești. Fără notar, fără consulat, fără rudă în țară.</P>
+            <P>Legea 119/1996 (art. 10) permite ca certificatele de stare civilă să fie cerute și de un avocat, în baza împuternicirii avocațiale, iar Legea 51/1995 și Statutul profesiei îi dau împuternicirii forța necesară în fața instituțiilor. Practic: semnezi împuternicirea electronic, de pe telefon, iar cererea se depune pe baza ei la primăria competentă; documentul îți vine prin curier oriunde ești. Fără notar, fără consulat, fără rudă în țară.</P>
             <UL items={[
               `Costă: ${lei(nastere.basePrice)} lei pentru duplicatul de naștere sau de căsătorie, ${lei(celibat.basePrice)} lei pentru certificatul de celibat, cu TVA, plus curierul la final.`,
               'Durează: semnezi în 5 minute; depunerea a doua zi lucrătoare; termenul legal de eliberare de cel mult 30 de zile; curier 3–7 zile în UE.',
               'Depinde de: un act de identitate valabil și de datele corecte ale actului.',
             ]} />
-            <P>Fiecare împuternicire și fiecare contract primesc un număr din registrul Baroului, deci primăria vede exact cine depune și în ce temei. Cine depune pentru tine: <A href="/despre/">avocata noastră, Tarța Ana Gabriela, Baroul Satu Mare</A>. Cât stă cererea la primărie după depunere, pe etape: <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
+            <P>Cât stă cererea la primărie după depunere, pe etape: <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
 
             <H id="s5">Comparația, pe scurt</H>
             <InfoTable
-              head={['', 'Notar în străinătate', 'Consulat', 'Avocat (noi)']}
+              head={['', 'Notar în străinătate', 'Consulat', 'Online, prin noi']}
               rows={[
                 ['Drumuri pe care le faci tu', 'notar + poștă', 'consulat, cu programare', 'niciunul; semnezi pe telefon'],
                 ['Apostilă și traducere pe procură', 'da, amândouă', 'nu', 'nu'],
-                ['Om în România care să depună', 'da, obligatoriu', 'da, pentru procură; nu, dacă ceri actul direct la consulat', 'nu; depune avocatul'],
+                ['Om în România care să depună', 'da, obligatoriu', 'da, pentru procură; nu, dacă ceri actul direct la consulat', 'nu; cererea se depune pe bază de împuternicire'],
                 ['Cost estimat', '50–150 € + apostilă + traducere', 'taxă consulară mică', `${lei(nastere.basePrice)} lei, tot inclus`],
                 ['Timp până depune cineva la primărie', '2–4 săptămâni', '3–8 săptămâni (programarea)', '1–2 zile lucrătoare'],
-                ['Cine ridică și trimite', 'ruda', 'ruda; sau consulatul, dacă îi ceri actul direct', 'avocatul; curier oriunde'],
+                ['Cine ridică și trimite', 'ruda', 'ruda; sau consulatul, dacă îi ceri actul direct', 'se ridică pe bază de împuternicire; curier oriunde'],
               ]}
             />
 
@@ -176,7 +176,7 @@ export default async function GhidProcuraPage() {
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără om în țară</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Avocatul depune cu împuternicirea semnată pe telefon</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Comandă online, cu împuternicirea semnată pe telefon</span>
               <div className="flex flex-col gap-1.5 text-[14px]">
                 <Link href="/certificat-de-nastere/" className="underline underline-offset-2 hover:text-d-acc">Certificat de naștere · {lei(nastere.basePrice)} lei</Link>
                 <Link href="/certificat-de-casatorie/" className="underline underline-offset-2 hover:text-d-acc">Certificat de căsătorie</Link>

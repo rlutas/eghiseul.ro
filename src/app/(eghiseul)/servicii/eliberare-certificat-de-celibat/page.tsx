@@ -193,8 +193,8 @@ export default async function CertificatCelibatPage() {
                     ))}
                   </ul>
                   <p className="mt-3 text-white/75 text-xs sm:text-sm leading-relaxed">
-                    Avocatul nostru colaborator, înscris în Barou, depune cererea prin împuternicire la
-                    <strong className="text-white/90"> Starea Civilă</strong> și coordonează procedura în numele tău.
+                    Cererea se depune pe bază de împuternicire, pe care o semnezi online, la
+                    <strong className="text-white/90"> Starea Civilă</strong>, iar documentul îl primești pe email și prin curier.
                   </p>
                 </div>
               </div>
@@ -277,8 +277,8 @@ export default async function CertificatCelibatPage() {
           {/* Primăria competentă (verificat 02.11.2026): HG 255/2024, Normele metodologice de stare civilă, în vigoare 31.03.2024 — art. 158 alin. (1): certificatele de stare civilă se eliberează „de către oricare S.P.C.L.E.P. sau, după caz, primărie”; art. 171 alin. (1): la fel extrasele multilingve; art. 12 lit. o): ofițerii de stare civilă din S.P.C.L.E.P. eliberează adeverința privind statutul civil (Anexa 18); art. 28 alin. (3): un act nedigitizat se validează în 3 zile la cererea serviciului care are cererea. https://legislatie.just.ro/Public/DetaliiDocument/280598 — aplicat de SPCLEP: „cererea pentru certificat duplicat/extras sau formular multilingv/Adeverință cu privire la statutul civil se poate depune la oricare primărie/serviciu de stare civilă/SPCLEP din România” https://primariatgfrumos.ro/wp-content/uploads/2023/01/Extrasele-multilingve-1.pdf */}
           Certificatul de celibat se numește legal adeverință privind statutul civil (Anexa 18 la H.G. 255/2024). O
           eliberează serviciul de stare civilă, iar din 2024 cererea se poate depune la oricare din țară, nu doar la cel
-          din localitatea de naștere sau de domiciliu. Confirmă că în registrele din România nu figurezi căsătorit. Se cere de obicei pentru o căsătorie în străinătate; cererea o depune avocatul, pe bază
-          de împuternicire avocațială, fără să vii în țară.
+          din localitatea de naștere sau de domiciliu. Confirmă că în registrele din România nu figurezi căsătorit. Se cere de obicei pentru o căsătorie în străinătate; cererea se depune pe bază
+          de împuternicire, pe care o semnezi online, fără să vii în țară.
         </ServiceAnswerBlock>
 
         <PrivateServiceNotice
@@ -459,7 +459,7 @@ export default async function CertificatCelibatPage() {
                 </h3>
                 <p className="text-neutral-600 leading-relaxed mb-6">
                   Certificatul de celibat este <strong>eliberat de Serviciul de Stare Civilă</strong> și atestă
-                  că nu ești căsătorit(ă) — îl depunem în numele tău și ți-l trimitem fără drum la ghișeu.
+                  că nu ești căsătorit(ă) — cererea se depune pe bază de împuternicire, iar documentul îl primești fără drum la ghișeu.
                 </p>
                 <ul className="space-y-4">
                   {[
@@ -547,7 +547,7 @@ export default async function CertificatCelibatPage() {
                   Din 2024, cererea pentru certificatul de celibat se poate depune la{' '}
                   <strong>orice serviciu de stare civilă din țară</strong>, nu doar la cel din localitatea de naștere
                   sau de domiciliu. Dacă ești plecat în alt oraș sau în <strong>diaspora</strong>, nu trebuie să te
-                  întorci în România: completezi datele online, noi depunem cererea, iar documentul îl primești pe
+                  întorci în România: completezi datele online și semnezi împuternicirea, iar documentul îl primești pe
                   email și prin curier la adresa indicată.
                 </p>
                 <p>
@@ -564,7 +564,7 @@ export default async function CertificatCelibatPage() {
                   <Link href="/servicii/eliberare-certificat-de-casatorie/" className="text-primary-600 font-semibold hover:underline">
                     certificatul de căsătorie
                   </Link>
-                  , pe care le poți obține tot online. Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă și același avocat, cu tabelul pe țări (Italia, Spania, Germania, UK) pentru certificatul de celibat:{' '}
+                  , pe care le poți obține tot online. Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă, cu tabelul pe țări (Italia, Spania, Germania, UK) pentru certificatul de celibat:{' '}
                   <a href="https://documentero.ro/certificat-de-celibat/" className="text-primary-600 font-medium hover:underline">documentero.ro</a>
                   .
                 </p>
@@ -584,8 +584,8 @@ export default async function CertificatCelibatPage() {
             { q: 'Am nevoie de apostilă pe certificatul de celibat?', a: 'Dacă îl folosești în străinătate, de regulă da — apostila de la Haga (sau supralegalizarea) confirmă autenticitatea documentului pentru autoritățile străine. Putem adăuga apostila și traducerea legalizată la comandă.' },
             { q: 'Cât durează eliberarea certificatului de celibat?', a: `${formatEstimatedDays(service)} în mod standard. Dacă ai nevoie mai repede, există și opțiunea Urgent. Apostila și traducerea pot adăuga câteva zile.` },
             { q: 'Cât este valabil certificatul de celibat?', a: 'Reflectă situația din ziua eliberării. În practică, autoritățile (mai ales cele străine) cer un certificat emis recent — de obicei în ultimele 3-6 luni. Verifică termenul cerut de instituția unde îl depui.' },
-            { q: 'Cine poate cere certificatul de celibat?', a: 'Persoana în cauză, pe baza datelor proprii de stare civilă. Prin eGhișeul completezi datele tale și noi depunem cererea, fără să te deplasezi.' },
-            { q: 'Pot obține certificatul de celibat din altă localitate sau din diaspora?', a: 'Da. Din 2024 cererea se poate depune la orice serviciu de stare civilă din țară (HG 255/2024), iar oricum nu trebuie să te deplasezi. Completezi datele online, noi depunem cererea, iar documentul ajunge la tine pe email și prin curier, oriunde te-ai afla în țară sau în străinătate.' },
+            { q: 'Cine poate cere certificatul de celibat?', a: 'Persoana în cauză, pe baza datelor proprii de stare civilă. Prin eGhișeul completezi datele tale online și semnezi împuternicirea pentru depunerea cererii, fără să te deplasezi.' },
+            { q: 'Pot obține certificatul de celibat din altă localitate sau din diaspora?', a: 'Da. Din 2024 cererea se poate depune la orice serviciu de stare civilă din țară (HG 255/2024), iar oricum nu trebuie să te deplasezi. Completezi datele online și semnezi împuternicirea, iar documentul ajunge la tine pe email și prin curier, oriunde te-ai afla în țară sau în străinătate.' },
             // Taxa de timbru: Legea nr. 1/2017 art. VI abrogă Legea nr. 117/1999 (taxe extrajudiciare de timbru),
             // în vigoare 01.02.2017 — https://legislatie.just.ro/Public/DetaliiDocument/185507 (verificat 02.11.2026)
             { q: 'Cât costă certificatul de celibat în România?', a: 'Prin eGhișeul costă 698 RON, preț final, fără cont și fără drum la ghișeu. La ghișeul Stării Civile nu se plătește taxă de timbru (taxele extrajudiciare de timbru au fost abrogate din februarie 2017). Apostila de la Haga și traducerea legalizată, dacă îl folosești în străinătate, se pot adăuga separat la comandă.' },

@@ -13,9 +13,9 @@ import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 export const revalidate = 3600;
 
 const PATH = '/certificat-de-nastere/';
-const TITLE = 'Certificat de Naștere Online: Duplicat prin Avocat, Livrat Acasă';
+const TITLE = 'Certificat de Naștere Online: Duplicat Livrat Acasă';
 const DESCRIPTION =
-  'Duplicat certificat de naștere obținut de un avocat de la starea civilă: pierdut, deteriorat, model vechi sau pentru străinătate. Semnezi pe telefon, fără programare, fără notar. Originalul vine prin curier.';
+  'Duplicat certificat de naștere obținut de la starea civilă: pierdut, deteriorat, model vechi sau pentru străinătate. Semnezi pe telefon, fără programare, fără notar. Originalul vine prin curier.';
 const DATE_PUBLISHED = '2026-09-19';
 const DATE_MODIFIED = '2026-11-02';
 
@@ -41,23 +41,23 @@ const SITUATIONS: Array<[string, string, string?]> = [
 const WHO_CAN_ASK = [
   ['Titularul', 'Tu, pentru propriul certificat, cu actul de identitate valabil. De la 14 ani ai buletin și poți semna singur, cu un părinte alături.'],
   ['Părintele sau tutorele', 'Pentru copilul minor. Depune cu actul lui de identitate; nu e nevoie de acordul celuilalt părinte.'],
-  ['Avocatul cu împuternicire', `În temeiul ${LEGAL_BASIS.shortGen}. Împuternicirea avocațială se semnează electronic, fără notar. Așa lucrăm noi.`],
+  ['Avocatul cu împuternicire', `În temeiul ${LEGAL_BASIS.shortGen}. Împuternicirea avocațială se semnează electronic, fără notar.`],
   ['O persoană cu procură notarială', 'Merge și așa, dar procura se face la notar sau la consulat, costă și durează. Împuternicirea avocațială o înlocuiește.'],
 ] as const;
 
 const MISMATCH = [
   ['Numele e scris altfel în pașaport', 'Diacritice lipsă sau „Ş” cu sedilă în loc de „Ș”: nu contează, duplicatul iese după actul de naștere. Pentru autoritățile străine, extrasul multilingv are numele exact ca în act.'],
   ['Data nașterii sau numele părinților sunt greșite în act', 'Duplicatul reproduce actul, cu greșeală cu tot. Corectarea se numește rectificare, se face de primăria care are actul, prin dispoziție a primarului, și e o procedură separată. Îți spunem înainte să plătești dacă vedem o problemă.'],
-  ['Nu știu la ce primărie e actul', 'Scrie localitatea nașterii așa cum o știi. Din 2024 cererea se depune la orice primărie, care eliberează duplicatul din registrul electronic; avocatul nostru găsește primăria corectă și pentru sate care s-au comasat între timp.'],
+  ['Nu știu la ce primărie e actul', 'Scrie localitatea nașterii așa cum o știi. Din 2024 cererea se depune la orice primărie, care eliberează duplicatul din registrul electronic; primăria corectă se identifică și pentru sate care s-au comasat între timp.'],
   ['Născut în străinătate, fără act românesc', 'Atunci nu ai nevoie de duplicat, ci de transcriere: certificatul străin se înscrie în registrele din România. E alt serviciu, cu alte acte; nu-l vindem încă, dar îți spunem ce trebuie.'],
 ] as const;
 
 const FAQ = [
   { q: 'Cât durează să obțin duplicatul certificatului de naștere?', a: `Termenul legal este de cel mult 30 de zile de la depunere. La comenzile noastre din vara lui 2026, jumătate au ajuns la client în cel mult ${PROCESSING_STATS.byService['certificat-nastere'].medianDays} zile de la plată, cu tot cu curier. Actele vechi, nescanate, ajung aproape de termenul maxim, fiindcă primăria de origine le caută în registrul de hârtie.` },
-  { q: 'Trebuie să merg la notar pentru împuternicire?', a: `Nu. Împuternicirea avocațială se semnează electronic în formular și este recunoscută de oficiile de stare civilă în temeiul ${LEGAL_BASIS.shortGen}.` },
+  { q: 'Trebuie să merg la notar pentru împuternicire?', a: 'Nu. Împuternicirea se semnează electronic, direct în formular, fără drum la notar.' },
   { q: 'Cine poate cere duplicatul certificatului de naștere?', a: 'Titularul, părintele pentru copilul minor, o persoană cu procură notarială sau un avocat cu împuternicire avocațială. Pentru un alt adult (soț, frate, prieten) nu poți cere tu, chiar dacă plătești tu comanda: el semnează împuternicirea, de pe telefonul lui.' },
   { q: 'Trebuie să știu exact primăria unde am fost înregistrat?', a: 'Ajută, dar nu e obligatoriu. Din 2024 cererea se depune la orice primărie din țară; dacă actul vechi nu e încă în registrul electronic, primăria care îl păstrează îl încarcă întâi. Scrii localitatea nașterii și ne ocupăm noi.' },
-  { q: 'Cât costă duplicatul la primărie?', a: 'Nimic sau o taxă locală de câțiva lei, stabilită de consiliul local. La noi plătești avocatul, împuternicirea, depunerea, urmărirea dosarului și livrarea, nu documentul.' },
+  { q: 'Cât costă duplicatul la primărie?', a: 'Nimic sau o taxă locală de câțiva lei, stabilită de consiliul local. La noi plătești cererea completată online, împuternicirea, urmărirea dosarului și livrarea, nu documentul.' },
   { q: 'Ce se întâmplă cu certificatul vechi, dacă îl găsesc?', a: 'La eliberarea duplicatului, cel vechi își pierde valabilitatea. Dacă îl mai ai, se predă primăriei. Dacă apare mai târziu, nu îl mai folosești.' },
   { q: 'Duplicatul iese pe modelul nou, cu CNP?', a: 'Da. Orice duplicat eliberat acum iese pe formularul actual, cu CNP și elemente de siguranță, indiferent de anul nașterii. Certificatele vechi, tipizate, rămân valabile, dar la pașaport sau în străinătate ți se cere tot mai des modelul nou.' },
   { q: 'Ce se întâmplă dacă primăria refuză?', a: 'Te sunăm, îți explicăm motivul și, dacă nu se poate rezolva, returnăm banii conform politicii de anulare. Cele mai dese motive: act de identitate expirat sau o cerere de transcriere confundată cu una de duplicat.' },
@@ -94,7 +94,7 @@ export default async function NasterePage() {
     path: PATH,
     name: 'Duplicat certificat de naștere',
     description: DESCRIPTION,
-    serviceType: 'Obținere acte de stare civilă prin avocat',
+    serviceType: 'Obținere acte de stare civilă',
     offers: [
       { name: 'Duplicat certificat de naștere', price: p.basePrice },
       { name: 'Cu extras multilingv', price: p.basePrice + extras },
@@ -113,9 +113,9 @@ export default async function NasterePage() {
       <main id="main-content">
         <ServiceHero
           crumb="Certificat de naștere"
-          eyebrow="Duplicat certificat de naștere · depus de avocat"
+          eyebrow="Duplicat certificat de naștere · semnezi pe telefon"
           title="Certificatul de naștere, duplicat, fără drum la starea civilă."
-          intro="Completezi în 5 minute și semnezi pe telefon. Avocatul nostru depune cererea la primăria care păstrează actul de naștere, iar originalul ajunge la tine prin curier, oriunde în România sau în lume. Fără programare, fără notar."
+          intro="Completezi în 5 minute și semnezi pe telefon. Cererea se depune pe baza împuternicirii semnate, iar originalul ajunge la tine prin curier, oriunde în România sau în lume. Fără programare, fără notar."
           orderSlug="certificat-nastere"
           cta="Comandă duplicatul"
           secondary={{ label: 'În ce situații', href: '#situatii' }}
@@ -134,14 +134,14 @@ export default async function NasterePage() {
         />
 
         <QuickAnswer updated={DATE_MODIFIED}>
-          Duplicatul certificatului de naștere se eliberează de oficiul de stare civilă, pe baza actului de naștere din registru, și din 2024 se poate cere la orice primărie din România. Cererea o depune titularul, părintele pentru minor sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}). Termenul legal este de cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală de câțiva lei. Prin documentero.ro, avocatul depune cererea în locul tău și primești originalul prin curier. Prețul la noi: {lei(p.basePrice)} lei, cu onorariul inclus, preț final.
+          Duplicatul certificatului de naștere se eliberează de oficiul de stare civilă, pe baza actului de naștere din registru, și din 2024 se poate cere la orice primărie din România. Cererea o depune titularul, părintele pentru minor sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}). Termenul legal este de cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală de câțiva lei. Prin documentero.ro semnezi împuternicirea pe telefon și primești originalul prin curier. Prețul la noi: {lei(p.basePrice)} lei, preț final.
         </QuickAnswer>
 
         <Section id="situatii" className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
           <div className="flex flex-col gap-4 lg:col-span-5">
             <Eyebrow>Situații frecvente</Eyebrow>
             <H2>Oricare ar fi motivul, procedura e aceeași: un duplicat nou.</H2>
-            <p className="m-0 text-[16px] leading-[1.55] text-d-muted">Din 2024, duplicatul se poate cere de la orice primărie. Noi mergem oricum acolo unde e actul.</p>
+            <p className="m-0 text-[16px] leading-[1.55] text-d-muted">Din 2024, duplicatul se poate cere de la orice primărie. Cererea ajunge oricum acolo unde e actul.</p>
             <div className="h-[240px] overflow-hidden rounded-[20px]">
               <Image src="/images/documentero/certificat-pe-masa.webp" alt="Certificat de naștere pe masă, lângă plicul în care a venit" width={1370} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 520px, 100vw" />
             </div>
@@ -180,24 +180,24 @@ export default async function NasterePage() {
         </Section>
 
         <SeoBlock
-          title="Duplicat certificat de naștere online: cum funcționează prin avocat"
+          title="Duplicat certificat de naștere online: cum funcționează"
           intro={[
             'Duplicatul certificatului de naștere se eliberează pe baza actului de naștere aflat în registrul de stare civilă al primăriei unde a fost înregistrată nașterea. Cererea o poate depune titularul, un părinte pentru minor sau un avocat cu împuternicire avocațială, în temeiul articolului 10 din Legea 119/1996 și al Legii 51/1995 privind profesia de avocat. Din 2023 cererea se depune la orice primărie din țară, iar sistemul informatic de stare civilă o trimite la cea care păstrează actul. Duplicatul iese pe formularul actual, cu CNP, indiferent de anul nașterii.',
-            'La noi merge așa: completezi datele nașterii (data, localitatea, numele părinților), încarci o poză a actului de identitate și semnezi împuternicirea pe telefon. Avocatul depune cererea, ridică duplicatul și îl trimitem prin curier, cu scanul pe email în ziua ridicării. Nu există taxă de stat pentru eliberare; ce plătești este onorariul avocatului, împuternicirea, depunerea, urmărirea și livrarea.',
+            'La noi merge așa: completezi datele nașterii (data, localitatea, numele părinților), încarci o poză a actului de identitate și semnezi împuternicirea pe telefon. Cererea se depune pe baza împuternicirii, iar duplicatul ți-l trimitem prin curier, cu scanul pe email în ziua ridicării. Nu există taxă de stat pentru eliberare; ce plătești este cererea completată online, împuternicirea, urmărirea și livrarea.',
             'Un lucru pe care îl lămurim înainte de plată, fiindcă aduce comenzi greșite: duplicatul nu e același lucru cu transcrierea. Dacă te-ai născut în străinătate și nu ai avut niciodată certificat românesc, certificatul străin trebuie mai întâi înscris în registrele din România. Aia e transcriere, cu alte acte și alt termen. Duplicatul se cere doar pentru un act care există deja în registrele românești.',
           ]}
           acte={['Act de identitate valabil (buletin sau pașaport), poză față-verso', 'Datele nașterii: data, localitatea, numele părinților', 'Pentru minor: actul de identitate al părintelui care semnează', 'Semnătura ta, în formular']}
           rows={[
-            ['Unde depui', 'la orice primărie, cu programare', 'nicăieri; depune avocatul'],
-            ['Cine merge', 'tu, personal, sau părintele pentru minor', 'avocatul, cu împuternicire semnată pe telefon'],
+            ['Unde depui', 'la orice primărie, cu programare', 'nicăieri; semnezi online împuternicirea'],
+            ['Cine merge', 'tu, personal, sau părintele pentru minor', 'nu tu; cererea se depune pe bază de împuternicire semnată pe telefon'],
             ['Taxă', '0 lei sau taxă locală', `${lei(p.basePrice)} lei, tot inclus`],
             ['Termen', 'legal, până la 30 de zile', 'același termen legal; te anunțăm la fiecare pas'],
-            ['Din străinătate', 'la consulatul de carieră, cu programare; poate trimite certificatul prin curier', 'avocatul depune în România, curier internațional'],
+            ['Din străinătate', 'la consulatul de carieră, cu programare; poate trimite certificatul prin curier', 'cererea se depune în România, curier internațional'],
             ['Pentru statele convenției', 'extras multilingv, drum separat', 'îl adaugi în aceeași comandă'],
           ]}
           diasporaTitle="Duplicatul certificatului de naștere din străinătate"
           diaspora={[
-            'Cei mai mulți clienți ai noștri pentru naștere locuiesc în Italia, Spania, Germania sau Regatul Unit și au nevoie de certificat pentru rezidență, cetățenie, căsătorie sau pentru pașaportul copilului. Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, iar la cerere îl pot trimite prin curier la adresa ta din străinătate. Ce costă timp acolo e programarea. Prin avocat nu ai nevoie de programare: cererea intră direct la o primărie din țară.',
+            'Cei mai mulți clienți ai noștri pentru naștere locuiesc în Italia, Spania, Germania sau Regatul Unit și au nevoie de certificat pentru rezidență, cetățenie, căsătorie sau pentru pașaportul copilului. Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, iar la cerere îl pot trimite prin curier la adresa ta din străinătate. Ce costă timp acolo e programarea. Prin documentero.ro nu ai nevoie de programare: cererea intră direct la o primărie din țară.',
             `Pentru instituțiile din statele Convenției CIEC nr. 16 (Italia, Spania, Germania, Franța și altele), extrasul multilingv de naștere înlocuiește traducerea și apostila; îl adaugi în aceeași comandă, ${lei(extras)} lei, și pleacă în același plic. Pentru Regatul Unit, Irlanda, SUA sau Canada rămâne duplicatul cu traducere și, în afara UE, apostilă, pe care le facem noi, în ordinea corectă: întâi apostila pe original, apoi traducerea.`,
           ]}
           guides={[
@@ -216,7 +216,7 @@ export default async function NasterePage() {
               paras={[
                 'Legea spune „cel mult 30 de zile” de la depunere. Nu spune însă cât așteaptă omul, fiindcă depinde de un singur lucru: dacă actul tău de naștere e deja scanat în sistemul informatic sau stă într-un registru de hârtie, într-o arhivă de primărie.',
                 `Cifrele noastre, nu ale altora: din comenzile de duplicat plătite pe documentero.ro și eghiseul.ro de la ${PROCESSING_STATS.since}, ${stats.done} au fost finalizate până la ${PROCESSING_STATS.asOf.split('-').reverse().join('.')}. Jumătate au ajuns la client în cel mult ${stats.medianDays} zile de la plată, 8 din 10 în cel mult ${stats.p80Days} zile. Timpul include depunerea, așteptarea la primărie și curierul. Eșantionul e mic și îl actualizăm pe măsură ce crește.`,
-                'Ce nu putem controla: primăria care caută un act din 1962 într-un registru legat cu sfoară. Ce controlăm: depunerea în ziua următoare semnării și un mesaj la fiecare schimbare de stare, ca să nu suni tu să întrebi.',
+                'Ce nu putem controla: primăria care caută un act din 1962 într-un registru legat cu sfoară. Ce controlăm: plecarea cererii în ziua următoare semnării și un mesaj la fiecare schimbare de stare, ca să nu suni tu să întrebi.',
               ]}
             />
           </div>
@@ -224,8 +224,7 @@ export default async function NasterePage() {
             <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
             <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
               {[
-                'Onorariul avocatului și împuternicirea avocațială, cu număr din registrul Baroului',
-                'Depunerea cererii și ridicarea duplicatului de la primărie',
+                'Cererea completată online și împuternicirea semnată pe telefon',
                 'Urmărirea dosarului și un mesaj la fiecare schimbare de stare',
                 'Scanul pe email în ziua ridicării, originalul prin curier',
                 'Banii înapoi dacă primăria refuză și nu se poate rezolva',
@@ -233,7 +232,7 @@ export default async function NasterePage() {
                 <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
               ))}
             </ul>
-            <span className="text-[13px] text-d-muted">Certificatul în sine e gratuit la ghișeu. Noi vindem drumul și dosarul.</span>
+            <span className="text-[13px] text-d-muted">Certificatul în sine e gratuit la ghișeu. La noi plătești cererea, urmărirea și livrarea.</span>
           </Card>
         </Section>
 

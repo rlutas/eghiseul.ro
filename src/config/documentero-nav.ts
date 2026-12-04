@@ -79,7 +79,7 @@ export const DOCUMENTERO_FOOTER = {
     { label: 'Toate ghidurile', href: '/ghiduri/' },
   ],
   companie: [
-    { label: 'Despre noi și avocatul nostru', href: '/despre/' },
+    { label: 'Despre noi', href: '/despre/' },
     { label: 'Contact', href: '/contact/' },
     { label: 'Urmărește comanda', href: DOCUMENTERO_TRACK_HREF },
   ],

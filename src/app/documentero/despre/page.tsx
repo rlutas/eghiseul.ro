@@ -9,14 +9,13 @@ import { SITE_AUTHOR } from '@/lib/seo/author';
 import { BRANDS } from '@/lib/brand/brands';
 import { SUPPORT_HOURS_SHORT } from '@/config/contact';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
-import { LAWYER } from '@/lib/documentero/content';
 
 const PATH = '/despre/';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
-  title: 'Despre noi: firma, avocatul și cum lucrăm',
-  description: 'documentero.ro este brandul de stare civilă al eDigitalizare SRL (eghiseul.ro), Satu Mare. Cererile sunt depuse de avocat Tarța Ana Gabriela, Baroul Satu Mare.',
+  title: 'Despre noi: firma și cum lucrăm',
+  description: 'documentero.ro este brandul de stare civilă al eDigitalizare SRL (eghiseul.ro), Satu Mare. Completezi cererea online și semnezi împuternicirea pe telefon.',
   path: PATH,
   noindex: !DOCUMENTERO_INDEXABLE,
 });
@@ -28,15 +27,6 @@ export default function DesprePage() {
       documenteroOrganizationNode(),
       documenteroWebsiteNode(),
       documenteroBreadcrumb([{ name: 'Acasă', path: '/' }, { name: 'Despre noi', path: PATH }], PATH),
-      {
-        '@type': 'Person',
-        '@id': `${BRANDS.documentero.baseUrl}${PATH}#avocat`,
-        name: LAWYER.name,
-        jobTitle: 'Avocat',
-        affiliation: { '@type': 'Organization', name: 'Baroul Satu Mare' },
-        url: LAWYER.site,
-        image: `${BRANDS.documentero.baseUrl}${LAWYER.photo}`,
-      },
     ],
   };
   return (
@@ -47,7 +37,7 @@ export default function DesprePage() {
         <Section className="mt-12 grid items-center gap-10 lg:mt-20 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-6">
             <Eyebrow>Despre noi</Eyebrow>
-            <h1 className="m-0 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">O firmă din Satu Mare, un avocat, și drumurile pe care nu le mai faci tu.</h1>
+            <h1 className="m-0 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">O firmă din Satu Mare și drumurile pe care nu le mai faci tu.</h1>
             <p className="m-0 text-[17px] leading-[1.6] text-d-muted sm:text-[18px]">
               documentero.ro este brandul de stare civilă al {ORGANIZATION.legalName}, echipa din spatele{' '}
               <a href={BRANDS.eghiseul.baseUrl} className="underline underline-offset-2">eghiseul.ro</a>. Din 2023 obținem acte de la instituțiile din România pentru oameni care nu pot sau nu vor să stea la ghișeu: peste {SOCIAL_PROOF.roundedDown} de recenzii pe Google, {SOCIAL_PROOF.ratingValue.toString().replace('.', ',')} din 5.
@@ -79,31 +69,15 @@ export default function DesprePage() {
                   </li>
                 ))}
               </ul>
-              <span className="text-[14px] leading-[1.6] text-d-muted">Toate de la oficiile de stare civilă din România, prin avocat, cu împuternicire semnată pe telefon. Nu suntem instituție publică.</span>
+              <span className="text-[14px] leading-[1.6] text-d-muted">Toate de la oficiile de stare civilă din România, cu împuternicire semnată pe telefon. Nu suntem instituție publică.</span>
             </Card>
           </div>
         </Section>
 
-        <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
-          <div className="flex flex-col gap-3 lg:col-span-4">
-            <Eyebrow>Cine depune</Eyebrow>
-            <H2 className="sm:text-[36px]">Avocatul care semnează fiecare cerere</H2>
-            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">Legea 119/1996 permite avocaților să obțină acte de stare civilă pentru clienți, cu împuternicire avocațială. Fiecare cerere depusă prin documentero.ro poartă numărul ei din registrul Baroului.</p>
-          </div>
-          <Card className="grid gap-7 rounded-3xl p-7 sm:grid-cols-[260px_1fr] lg:col-span-8">
-            <Image src={LAWYER.photo} alt={`${LAWYER.name}, avocat`} width={1200} height={1800} className="h-[340px] w-full rounded-2xl object-cover object-top sm:w-[260px]" sizes="260px" />
-            <div className="flex flex-col gap-3">
-              <span className="text-[24px] font-bold tracking-[-0.02em]">{LAWYER.name}</span>
-              <span className="text-[14px] text-d-muted">{LAWYER.title} · {LAWYER.experience}</span>
-              <p className="m-0 mt-2 text-[16px] leading-[1.6] text-d-body">
-                Cabinet individual în Satu Mare ({LAWYER.office}). Depune și ridică actele de stare civilă pentru clienții documentero.ro și eghiseul.ro pe baza împuternicirii avocațiale semnate în comandă. Fiecare împuternicire și fiecare contract de asistență primesc un număr din registrul Baroului Satu Mare.
-              </p>
-              <div className="flex flex-wrap gap-2.5 pt-2">
-                {LAWYER.areas.map((t) => <span key={t} className="rounded-full bg-d-soft px-3 py-2 text-[13px] font-semibold">{t}</span>)}
-              </div>
-              <a href={LAWYER.site} target="_blank" rel="noopener" className="mt-1 text-[14px] font-semibold text-d-acc hover:underline">avocat-tarta.ro →</a>
-            </div>
-          </Card>
+        <Section className="mt-24 flex flex-col gap-3 lg:mt-32">
+          <Eyebrow>Cum se depune cererea</Eyebrow>
+          <H2 className="sm:text-[36px]">Cu împuternicire, semnată pe telefon</H2>
+          <p className="m-0 max-w-[760px] text-[16px] leading-[1.6] text-d-body">Cererea se depune la oficiul de stare civilă pe baza împuternicirii pe care o semnezi pe telefon, în formularul de comandă. Nu ai nevoie de notar și nici de programare.</p>
         </Section>
 
         <Section className="mt-24 flex flex-col gap-7 lg:mt-32">
@@ -111,7 +85,7 @@ export default function DesprePage() {
           <div className="grid gap-5 md:grid-cols-3">
             {[
               ['Spunem ce e realist', 'Termenul legal e 30 de zile. Nu promitem „3 zile” ca să vindem; te anunțăm la fiecare schimbare de stare.'],
-              ['Nu suntem instituție', 'Certificatul îl eliberează starea civilă. Îl poți cere și singur, gratuit, la ghișeu. Noi vindem drumul și dosarul făcute corect.'],
+              ['Nu suntem instituție', 'Certificatul îl eliberează starea civilă. Îl poți cere și singur, gratuit, la ghișeu. La noi plătești cererea făcută corect, urmărirea ei și livrarea.'],
               ['Datele tale stau la noi', 'Actul de identitate și semnătura se folosesc doar pentru cererea ta, se păstrează criptat și se șterg conform politicii de confidențialitate.'],
             ].map(([t, d]) => (
               <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">

@@ -223,8 +223,8 @@ export default async function CazierJudiciarPFPage() {
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20 mb-6">
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
                     <strong className="text-primary-500">Cazierul Judiciar</strong> este documentul
-                    care atestă că nu ai antecedente penale. Avocatul nostru colaborator, înscris în Barou,
-                    depune cererea la IGPR și coordonează procedura legală în numele tău:
+                    care atestă că nu ai antecedente penale. Prin eGhișeul.ro îl comanzi online, iar cererea
+                    se depune pe bază de împuternicire, pe care o semnezi online:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     <li className="flex items-center gap-2">
@@ -373,8 +373,8 @@ export default async function CazierJudiciarPFPage() {
               <p>
                 Prin eGhișeul obții <strong>cazierul judiciar online pentru persoane fizice</strong> în 3-5 zile
                 lucrătoare, fără să te deplasezi la ghișeu și fără cont SPV. Completezi formularul în câteva minute,
-                îți încarci actul de identitate și un selfie pentru verificarea identității, plătești securizat, iar
-                avocatul colaborator înscris în Barou depune cererea la IGPR în numele tău, pe baza unei împuterniciri.
+                îți încarci actul de identitate și un selfie pentru verificarea identității, plătești securizat și
+                semnezi online împuternicirea pe baza căreia se depune cererea.
                 Primești documentul pe email (PDF) și, opțional, prin curier.
               </p>
               <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-5">
@@ -556,7 +556,7 @@ export default async function CazierJudiciarPFPage() {
                 eGhișeul vs alți operatori și ghișeul Poliției
               </h2>
               <p className="text-neutral-600 max-w-2xl mx-auto">
-                Același cazier judiciar oficial emis de IGPR — diferă timpul, comoditatea și asistența juridică.
+                Același cazier judiciar oficial emis de IGPR — diferă timpul și comoditatea.
               </p>
             </div>
 
@@ -573,7 +573,6 @@ export default async function CazierJudiciarPFPage() {
                   ['Procesare 100% online', true, true, false],
                   ['Deplasare la ghișeu', false, false, true],
                   ['Disponibil din diaspora', true, 'Variabil', false],
-                  ['Asistență avocat inclus', true, false, false],
                   ['Originalul prin curier, și în străinătate', true, 'Variabil', false],
                   ['Livrare pe email', 'Automat', true, 'Ridici fizic'],
                 ].map((row, i) => (

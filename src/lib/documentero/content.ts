@@ -12,7 +12,7 @@ export const HOME_FAQ = [
   },
   {
     q: 'Trebuie să merg la notar pentru împuternicire?',
-    a: 'Nu. Împuternicirea avocațială se semnează electronic în formular și e recunoscută de starea civilă în temeiul Legii 119/1996.',
+    a: 'Nu. Împuternicirea se semnează electronic, direct în formular, fără drum la notar.',
   },
   {
     q: 'Pot cere duplicatul pentru altcineva?',
@@ -24,28 +24,11 @@ export const HOME_FAQ = [
   },
   {
     q: 'Sunteți instituție de stat?',
-    a: 'Nu. documentero.ro este un serviciu privat al eDigitalizare SRL. Certificatul îl eliberează exclusiv oficiul de stare civilă; noi facem drumul și dosarul în locul tău.',
+    a: 'Nu. documentero.ro este un serviciu privat al eDigitalizare SRL. Certificatul îl eliberează exclusiv oficiul de stare civilă; noi te ajutăm cu cererea, completată online, și cu livrarea actului.',
   },
 ];
 
-/**
- * The lawyer who files every documentero request. Facts from avocat-tarta.ro
- * (19.09.2026); shown on /despre/ and, as one line, on every service page.
- */
-export const LAWYER = {
-  name: 'Tarța Ana Gabriela',
-  title: 'avocat, Baroul Satu Mare',
-  experience: 'peste 8 ani de practică',
-  office: 'Str. Mihai Viteazu nr. 20A, biroul 3, Satu Mare',
-  areas: ['Drept civil', 'Dreptul familiei', 'Drept comercial', 'Drept imobiliar'],
-  site: 'https://www.avocat-tarta.ro/',
-  photo: '/images/documentero/avocat-tarta-ana-gabriela.webp',
-} as const;
-
-/**
- * Legal basis, spelled the same way on every page (and in the FAQ answer
- * about the lawyer).
- */
+/** Legal basis, spelled the same way on every page. */
 export const LEGAL_BASIS = {
   short: 'Legea 119/1996, Legea 51/1995 și H.G. 255/2024',
   /** Genitive, for "în temeiul …". */
@@ -75,7 +58,7 @@ export const PROCESSING_STATS = {
    * Where the time goes, birth-certificate duplicates only (same 14 orders):
    * order_history status_changed events. Filing = paid → first
    * submitted_to_institution; institution = submitted → first shipped (the
-   * primărie issues, the lawyer picks it up, we scan and hand to courier).
+   * primărie issues, the document is picked up, scanned and handed to the courier).
    */
   phasesNastere: { fileMaxDays: 1, institutionMinDays: 4, institutionMedianDays: 12.5, institutionMaxDays: 21 },
 } as const;
@@ -100,7 +83,7 @@ export interface GuideMeta {
 
 export const GUIDES: GuideMeta[] = [
   { slug: 'certificat-de-nastere-pierdut', title: 'Certificat de naștere pierdut: ce faci în 2026', desc: 'Fără declarație la poliție, fără drum la primăria natală. Pașii, actele, termenul real.', category: 'Naștere', minutes: 7, published: true },
-  { slug: 'acte-necesare-duplicat-certificat-de-nastere', title: 'Acte necesare pentru duplicatul certificatului de naștere (2026)', desc: 'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin avocat, din străinătate. Plus sectoarele din București.', category: 'Naștere', minutes: 6, published: true },
+  { slug: 'acte-necesare-duplicat-certificat-de-nastere', title: 'Acte necesare pentru duplicatul certificatului de naștere (2026)', desc: 'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin împuternicit, din străinătate. Plus sectoarele din București.', category: 'Naștere', minutes: 6, published: true },
   { slug: 'cat-dureaza-duplicat-certificat-de-nastere', title: 'Cât durează duplicatul certificatului de naștere și se poate mai repede?', desc: 'Pe loc sau până la 30 de zile: de ce depinde, ce primării au urgență și cât au durat comenzile noastre, pe etape.', category: 'Naștere', minutes: 7, published: true },
   { slug: 'certificat-de-nastere-vechi-tipizat', title: 'Certificat de naștere vechi (model tipizat): mai e valabil în 2026?', desc: 'Da, H.G. 255/2024 o spune expres. Când trebuie totuși schimbat și de unde ceri modelul nou.', category: 'Naștere', minutes: 7, published: true },
   { slug: 'procura-din-strainatate-notar-consulat-avocat', title: 'Procură din străinătate pentru acte de stare civilă: notar, consulat sau avocat', desc: 'Trei căi ca să ceară cineva în locul tău: ce costă, cât durează, ce poate merge prost.', category: 'Diaspora', minutes: 7, published: true },

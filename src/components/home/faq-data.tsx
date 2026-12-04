@@ -46,13 +46,13 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
         <ul>
           <li>Completezi formularul online (2 minute)</li>
           <li>Efectuezi plata securizată</li>
-          <li>Avocatul depune cererea, iar poliția eliberează certificatul</li>
+          <li>Cererea se depune la ghișeul de cazier, iar poliția eliberează certificatul</li>
           <li>Primești scanul pe email, iar originalul prin curier, dacă l-ai ales</li>
         </ul>
         <p>Livrăm în România și internațional, inclusiv în UE, SUA, Canada și alte țări.</p>
       </>
     ),
-    plain: `${cazierSentence} Completezi formularul online și plătești securizat; avocatul depune cererea, iar poliția eliberează certificatul. Primești scanul pe email, iar originalul prin curier, dacă l-ai ales. Livrăm în România și internațional.`,
+    plain: `${cazierSentence} Completezi formularul online și plătești securizat; cererea se depune la ghișeul de cazier, iar poliția eliberează certificatul. Primești scanul pe email, iar originalul prin curier, dacă l-ai ales. Livrăm în România și internațional.`,
   },
   {
     question: 'Pot obține documente dacă sunt în străinătate?',
@@ -74,24 +74,16 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
     question: 'Documentele obținute prin eGhișeul sunt valabile?',
     answer: (
       <>
-        <p><strong>Da.</strong> Noi doar depunem cererea; documentele le eliberează instituțiile competente ale statului român:</p>
+        <p><strong>Da.</strong> Documentele le eliberează instituțiile competente ale statului român:</p>
         <ul>
           <li>Cazierul judiciar — de la Inspectoratul General al Poliției Române</li>
           <li>Certificatele de stare civilă — de la primăriile competente</li>
           <li>Cazierul fiscal — de la ANAF</li>
           <li>Extrasul CF — de la ANCPI</li>
         </ul>
-        <p>Avocatul nostru colaborator, înscris în Barou, depune cererea în numele clientului în baza unui contract de mandat (împuternicire avocațială). Documentele sunt emise de autorități — noi oferim asistență juridică profesională pentru facilitarea procedurii.</p>
       </>
     ),
-    plain: 'Da. Noi doar depunem cererea; documentele le eliberează instituțiile competente ale statului român: cazierul judiciar de la Poliția Română, certificatele de stare civilă de la primării, cazierul fiscal de la ANAF, extrasul CF de la ANCPI. Avocatul colaborator, înscris în Barou, depune cererea în numele clientului în baza unui contract de mandat. Noi oferim asistență juridică pentru facilitarea procedurii.',
-  },
-  {
-    question: 'Cine procesează cererile și ce înseamnă „avocat colaborator"?',
-    answer: (
-      <p>Toate cererile depuse prin eGhișeul.ro sunt gestionate de un <strong>avocat colaborator</strong>, membru al Baroului din România, cu drept de exercitare a profesiei. Când soliciți un document, se încheie un <strong>contract de mandat</strong> (împuternicire avocațială) prin care avocatul te reprezintă în fața autorităților competente. Acesta depune cererea în numele tău, iar documentul este emis de autoritatea statului român (Poliția Română, ANAF, Primării, ANCPI sau ONRC). Secretul profesional avocațial protejează datele tale personale, iar procedura este 100% conformă cu legislația română.</p>
-    ),
-    plain: 'Toate cererile sunt gestionate de un avocat colaborator, membru al Baroului din România. Se încheie un contract de mandat (împuternicire avocațială) prin care avocatul te reprezintă în fața autorităților și depune cererea în numele tău. Documentul este emis de autoritatea statului (Poliția Română, ANAF, Primării, ANCPI sau ONRC). Secretul profesional avocațial protejează datele personale.',
+    plain: 'Da. Documentele le eliberează instituțiile competente ale statului român: cazierul judiciar de la Poliția Română, certificatele de stare civilă de la primării, cazierul fiscal de la ANAF, extrasul CF de la ANCPI.',
   },
   {
     question: 'Ce metode de plată acceptați?',

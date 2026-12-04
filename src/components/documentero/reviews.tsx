@@ -132,7 +132,7 @@ export function ReviewsDocumentero({ limit = 6, match, title }: { limit?: number
       <div className="flex flex-col gap-3 text-[13px] text-d-muted sm:flex-row sm:items-center sm:justify-between">
         <p className="m-0 max-w-[720px] leading-relaxed">
           Recenzii publice de pe profilul Google al eDigitalizare SRL, firma din spatele documentero.ro: aceeași echipă
-          și același avocat obțin actele de stare civilă comandate aici. Citite la {DOCUMENTERO_REVIEWS_COLLECTED}.
+          se ocupă și de comenzile de acte de stare civilă de aici. Citite la {DOCUMENTERO_REVIEWS_COLLECTED}.
         </p>
         <a href={GOOGLE_REVIEW_WRITE_URL} target="_blank" rel="noopener noreferrer" className="shrink-0 font-semibold text-d-ink underline underline-offset-4 hover:text-d-acc">
           Lasă o recenzie pe Google

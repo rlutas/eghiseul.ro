@@ -10,8 +10,8 @@ const BENEFITS = [
   },
   {
     icon: ShieldCheck,
-    title: 'Avocat colaborator înscris în Barou',
-    desc: 'Cererile sunt procesate de un avocat membru al Baroului din România. Datele tale sunt protejate de secretul profesional avocațial și GDPR.',
+    title: 'Date protejate',
+    desc: 'Folosim datele tale doar pentru cererea comandată, conform GDPR. Documentele le eliberează instituțiile statului.',
   },
   {
     icon: MessageCircle,
@@ -61,7 +61,7 @@ export function WhyUsSection() {
             {/* chip verificat — sus dreapta */}
             <div className="absolute -top-4 right-4 flex items-center gap-2 rounded-2xl bg-white/95 px-4 py-2.5 shadow-[0_10px_30px_rgba(6,16,31,0.15)] backdrop-blur">
               <BadgeCheck className="h-5 w-5 text-primary-500" aria-hidden="true" />
-              <span className="text-sm font-bold text-secondary-900">Avocat în Barou</span>
+              <span className="text-sm font-bold text-secondary-900">Preț afișat</span>
             </div>
 
             {/* badge clienți — jos stânga, suprapus */}
@@ -81,8 +81,7 @@ export function WhyUsSection() {
               Expertiză și încredere în obținerea documentelor
             </h2>
             <p className="text-base lg:text-[17px] leading-relaxed text-neutral-600 mb-8">
-              Din 2023, oferim asistență profesională românilor din țară și din diaspora. Avocatul nostru colaborator,
-              înscris în Barou, te reprezintă în fața autorităților pentru obținerea <strong className="text-secondary-900">cazierului
+              Din 2023, ajutăm românii din țară și din diaspora să obțină online <strong className="text-secondary-900">cazierul
               judiciar</strong>, a <strong className="text-secondary-900">certificatelor de stare civilă</strong> și a altor documente,
               fără deplasări la ghișee.
             </p>
