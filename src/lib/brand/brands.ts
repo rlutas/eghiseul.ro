@@ -136,7 +136,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     emailHeaderBg: '#0F2A22',
     emailCtaBg: '#2FBF8F',
     emailCtaFg: '#0F2A22',
-    ogDefault: '/og/documentero-default.png',
+    ogDefault: '/og/documentero-2026-12.png',
     serviceSlugs: DOCUMENTERO_SERVICE_SLUGS,
     registryPlatform: 'documentero',
     legalBaseUrl: 'https://documentero.ro',
@@ -161,7 +161,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     emailHeaderBg: '#2A1438',
     emailCtaBg: '#FF8A5B',
     emailCtaFg: '#2A1438',
-    ogDefault: '/og/cazierfiscal-default.png',
+    ogDefault: '/og/cazierfiscal-2026-12.png',
     serviceSlugs: CAZIERFISCAL_SERVICE_SLUGS,
     // Same company, same lawyer, same Stripe as eghiseul: the Barou numbers
     // are allocated on the eghiseul platform, so the central registry needs
