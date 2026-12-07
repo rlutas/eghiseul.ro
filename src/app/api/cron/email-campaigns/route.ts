@@ -23,6 +23,7 @@ import { renderCampaignEmail } from '@/lib/email/templates/campaign';
 import { appBase } from '@/lib/lifecycle/contacts';
 import { campaignUtmKey, withUtm } from '@/lib/email/utm';
 import { isExpiredBlackFridayCampaign } from '@/lib/coupons/black-friday';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 export const maxDuration = 300;
 const SEND_SPACING_MS = 600;
@@ -100,6 +101,12 @@ export async function POST(request: NextRequest) {
 
     if (isExpiredBlackFridayCampaign(c.body_text)) {
       console.warn(`[email-campaigns] campaign ${c.id} promises an ended offer, skipped`);
+      continue;
+    }
+
+    // Discontinued services are no longer sold: never mail their buyers about them.
+    if (isServiceDiscontinued(c.service_slug)) {
+      console.warn(`[email-campaigns] campaign ${c.id} targets a discontinued service, skipped`);
       continue;
     }
 

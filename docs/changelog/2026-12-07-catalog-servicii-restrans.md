@@ -7,7 +7,7 @@
 - **Comenzile deja plătite merg mai departe normal**: le procesați din admin ca până acum (documente, AWB, emailuri, facturi).
 - În „Comandă telefonică” aceste servicii nu mai apar în listă. Dacă sună un client pentru ele, nu se poate face comanda; paginile site-ului explică de unde obține documentul direct de la instituție.
 - Rămân active: certificat constatator, extras de carte funciară, toate serviciile cu topograful, apostila.
-- Emailurile automate de recuperare, „mai ai nevoie de…”, reminderul de expirare și campania warm-up nu mai pleacă pentru serviciile oprite.
+- Emailurile automate de recuperare, „mai ai nevoie de…”, reminderul de expirare, cererea de recenzie, campaniile pe serviciu și campania warm-up nu mai pleacă pentru serviciile oprite. Emailurile despre comenzile deja plătite (status, AWB, document gata, factură) pleacă în continuare.
 
 ---
 

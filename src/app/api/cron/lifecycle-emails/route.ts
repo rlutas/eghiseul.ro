@@ -228,6 +228,8 @@ export async function POST(request: NextRequest) {
     const minT = now.getTime() - REVIEW_MAX_DAYS * DAY;
     const maxT = now.getTime() - REVIEW_MIN_DAYS * DAY;
     const candidates = orders.filter((o) => {
+      // No review requests for discontinued services (orders finished under old contracts).
+      if (isServiceDiscontinued(o.services?.slug)) return false;
       const t = new Date(o.completed_at!).getTime();
       return t >= minT && t <= maxT;
     });
