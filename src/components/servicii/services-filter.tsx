@@ -18,7 +18,7 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import type { Service, ServiceCategory } from '@/types/services';
+import { formatEstimatedDays, type Service, type ServiceCategory } from '@/types/services';
 import { serviceUrl } from '@/lib/seo/constants';
 import { filterServices, CATEGORY_LABELS } from '@/lib/services/service-search';
 import { isServiceDiscontinued } from '@/lib/services/discontinued';
@@ -40,7 +40,7 @@ const INSTITUTION_GROUPS: { key: ServiceCategory; title: string; authority: stri
   { key: 'comerciale', title: 'Firme', authority: 'ONRC' },
   { key: 'fiscale', title: 'Fiscal', authority: 'ANAF' },
   { key: 'personale', title: 'Stare Civilă', authority: 'Primării / D.E.P.A.B.D.' },
-  { key: 'auto', title: 'Auto', authority: 'Poliția Rutieră / CNAIR' },
+  { key: 'auto', title: 'Auto', authority: 'CNAIR' },
 ];
 
 const SERVICE_SPECIMENS: Record<string, string> = {
@@ -60,7 +60,10 @@ function ServiceCardItem({ service }: { service: Service }) {
   const icon = categoryIcons[service.category] ?? <FileText className="h-6 w-6" />;
   const detailHref = serviceUrl(service.slug);
   // Discontinued services never reach this card (filtered in ServicesFilter).
-  const orderHref = `/comanda/${service.slug}`;
+  // base_price 0 = bought at the third party's tariff (rovinieta): no own price,
+  // no urgency, and the button opens the guide page that leads to the purchase.
+  const externalTariff = service.base_price <= 0;
+  const orderHref = externalTariff ? detailHref : `/comanda/${service.slug}`;
   const specimen = serviceSpecimen(service);
 
   return (
@@ -69,7 +72,7 @@ function ServiceCardItem({ service }: { service: Service }) {
         className="relative w-full bg-gradient-to-b from-neutral-50 to-white border-b border-neutral-100"
         style={{ paddingTop: '92%' }}
       >
-        {service.urgent_available && (
+        {service.urgent_available && !externalTariff && (
           <span className="absolute top-3 right-3 z-10 inline-flex items-center rounded-md bg-primary-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-secondary-900 shadow-sm">
             <Zap className="h-3 w-3 mr-1" />
             Urgent
@@ -103,15 +106,21 @@ function ServiceCardItem({ service }: { service: Service }) {
           <div>
             <p className="text-[10px] text-neutral-400 uppercase tracking-wide font-medium">Preț</p>
             <p className="text-base font-extrabold text-secondary-900">
-              <span className="text-primary-600">{service.base_price}</span>{' '}
-              <span className="text-xs font-bold text-neutral-500">{service.currency || 'RON'}</span>
+              {externalTariff ? (
+                <span className="text-sm">Tarif CNAIR</span>
+              ) : (
+                <>
+                  <span className="text-primary-600">{service.base_price}</span>{' '}
+                  <span className="text-xs font-bold text-neutral-500">{service.currency || 'RON'}</span>
+                </>
+              )}
             </p>
           </div>
           <div className="text-right">
             <p className="text-[10px] text-neutral-400 uppercase tracking-wide font-medium">Termen</p>
             <p className="text-xs font-semibold text-secondary-900 flex items-center justify-end gap-1">
               <Clock className="h-3.5 w-3.5 text-primary-500" />
-              {service.estimated_days === 1 ? '24 ore' : `${service.estimated_days} zile`}
+              {formatEstimatedDays(service)}
             </p>
           </div>
         </div>
@@ -123,7 +132,7 @@ function ServiceCardItem({ service }: { service: Service }) {
           className="w-full bg-primary-500 hover:bg-primary-600 text-secondary-900 font-bold rounded-xl h-10 shadow-[0_4px_12px_rgba(236,185,95,0.25)] hover:shadow-[0_6px_16px_rgba(236,185,95,0.35)] hover:-translate-y-0.5 transition-all duration-200"
         >
           <Link href={orderHref}>
-            Comandă acum
+            {externalTariff ? 'Cumpără rovinieta' : 'Comandă acum'}
             <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
         </Button>

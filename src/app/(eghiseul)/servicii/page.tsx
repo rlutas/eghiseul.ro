@@ -80,11 +80,10 @@ export default async function ServiciiPage() {
                 name: service.name,
                 description: service.short_description || service.description || undefined,
                 url: `https://eghiseul.ro${serviceUrl(service.slug)}`,
-                offers: {
-                  '@type': 'Offer',
-                  price: service.base_price,
-                  priceCurrency: service.currency || 'RON',
-                },
+                // No Offer for services sold by a third party at its own tariff (base_price 0, e.g. rovinieta).
+                ...(service.base_price > 0
+                  ? { offers: { '@type': 'Offer', price: service.base_price, priceCurrency: service.currency || 'RON' } }
+                  : {}),
               },
             })),
           }),
