@@ -1,10 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, H2, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroBreadcrumb, documenteroOrganizationNode, documenteroWebsiteNode } from '@/lib/seo/documentero-schema';
-import { SITE_AUTHOR } from '@/lib/seo/author';
 import { LEGAL_BASIS } from '@/lib/documentero/content';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -77,24 +75,6 @@ export default function DesprePage() {
               </Card>
             ))}
           </div>
-        </Section>
-
-        <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
-          <div className="flex flex-col gap-3 lg:col-span-4">
-            <Eyebrow>Cine scrie ghidurile</Eyebrow>
-            <H2 className="sm:text-[36px]">Autorul</H2>
-          </div>
-          <Card className="flex flex-col gap-4 rounded-3xl p-7 sm:flex-row sm:items-center lg:col-span-8">
-            <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={96} height={96} className="h-24 w-24 rounded-full object-cover" />
-            <div className="flex flex-col gap-1.5">
-              <span className="text-[22px] font-bold tracking-[-0.02em]">{SITE_AUTHOR.name}</span>
-              <span className="text-[14px] text-d-muted">{SITE_AUTHOR.credential}</span>
-              <div className="flex gap-4 pt-1 text-[14px] font-semibold text-d-acc">
-                <a href={SITE_AUTHOR.url} className="hover:underline">pagina de autor</a>
-                {SITE_AUTHOR.linkedin && <a href={SITE_AUTHOR.linkedin} target="_blank" rel="noopener" className="hover:underline">LinkedIn</a>}
-              </div>
-            </div>
-          </Card>
         </Section>
       </main>
     </>

@@ -5,7 +5,6 @@ import { Card, Eyebrow, FaqList, H2, InfoTable, RelatedServices, Section, Update
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { fmtDateRo } from '@/lib/documentero/content';
-import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
 export const revalidate = 3600;
@@ -106,14 +105,8 @@ export default function GhidValabilitateCelibatPage() {
             <Eyebrow>Celibat · 7 minute de citit</Eyebrow>
             <h1 className="m-0 text-[34px] font-bold leading-[1.06] tracking-[-0.035em] sm:text-[50px]">{TITLE}</h1>
             <p className="m-0 text-[18px] leading-[1.55] text-d-muted sm:text-[20px]">{DESCRIPTION}</p>
-            <div className="flex items-center gap-3.5 border-y border-d-line py-4">
-              <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
-              <div className="flex flex-col">
-                <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
-                </span>
-                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)}</span>
-              </div>
+            <div className="border-y border-d-line py-4">
+              <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)}</span>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
               <Image src={IMAGE} alt="Doi logodnici la birou, verificând actele pentru căsătorie lângă laptop și pașaport" width={1370} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />

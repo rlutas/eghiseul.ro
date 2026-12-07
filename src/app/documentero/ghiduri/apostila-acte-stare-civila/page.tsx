@@ -5,7 +5,6 @@ import { Card, Eyebrow, FaqList, H2, Section } from '@/components/documentero/ui
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
 import { fmtDateRo, GUIDES, guideHref } from '@/lib/documentero/content';
-import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
 export const revalidate = 3600;
@@ -112,14 +111,8 @@ export default function GhidApostilaPage() {
             <Eyebrow>Diaspora · 9 minute de citit</Eyebrow>
             <h1 className="m-0 text-[36px] font-bold leading-[1.04] tracking-[-0.035em] sm:text-[54px]">{TITLE}</h1>
             <p className="m-0 text-[18px] leading-[1.55] text-d-muted sm:text-[20px]">{DESCRIPTION}</p>
-            <div className="flex items-center gap-3.5 border-y border-d-line py-4">
-              <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
-              <div className="flex flex-col">
-                <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
-                </span>
-                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)} · actualizat {fmtDateRo(DATE_MODIFIED)}</span>
-              </div>
+            <div className="border-y border-d-line py-4">
+              <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)} · actualizat {fmtDateRo(DATE_MODIFIED)}</span>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
               <Image src="/images/documentero/certificat-pe-masa.webp" alt="Certificat de stare civilă pe masă, lângă un plic" width={1371} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />

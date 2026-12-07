@@ -8,7 +8,6 @@
  * authors (.claude/rules/content-and-seo.md §3).
  */
 import { BRANDS } from '@/lib/brand/brands';
-import { authorNode, authorSchemaId, SITE_AUTHOR } from './author';
 
 const brand = BRANDS.documentero;
 const BASE = brand.baseUrl;
@@ -100,7 +99,6 @@ export function documenteroArticleGraph(input: {
   faq?: Array<{ q: string; a: string }>;
 }) {
   const url = `${BASE}${input.path}`;
-  const author = { name: SITE_AUTHOR.name, url: SITE_AUTHOR.url };
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -116,12 +114,12 @@ export function documenteroArticleGraph(input: {
         datePublished: input.datePublished,
         dateModified: input.dateModified,
         ...(input.image ? { image: `${BASE}${input.image}` } : {}),
-        author: { '@id': authorSchemaId(author) },
+        // Author = the brand (informational site since 12.2026, no cross-site links).
+        author: { '@id': `${BASE}/#organization` },
         publisher: { '@id': `${BASE}/#organization` },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
         inLanguage: 'ro-RO',
       },
-      authorNode(author),
       ...(input.faq && input.faq.length > 0
         ? [
             {
