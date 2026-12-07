@@ -4,8 +4,7 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, FaqList, H2, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
-import { GUIDES, guideHref } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -21,14 +20,14 @@ const META_DESCRIPTION =
 const DESCRIPTION =
   'În UE nu mai ai nevoie de apostilă pe certificatul de naștere sau de căsătorie. În afara UE, apostila o pune Prefectura, pe original, iar pe traducerea legalizată o pune Camera Notarilor. Cine o cere, în ce ordine, cât durează și cât costă.';
 const DATE_PUBLISHED = '2026-09-20';
-const DATE_MODIFIED = '2026-10-06';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
   title: META_TITLE,
   description: META_DESCRIPTION,
   path: PATH,
-  ogImage: '/images/documentero/curier-livrare-plic.webp',
+  ogImage: '/images/documentero/certificat-pe-masa.webp',
   noindex: !DOCUMENTERO_INDEXABLE,
 });
 
@@ -60,7 +59,7 @@ const FAQ = [
   },
   {
     q: 'În Italia mi se cere apostilă pe certificatul de naștere. E corect?',
-    a: 'Pentru o instituție dintr-un stat membru UE, Regulamentul (UE) 2016/1191 scutește certificatul românesc de stare civilă de apostilă. Arată-le regulamentul. Dacă insistă, de exemplu într-o procedură de cetățenie, e mai simplu să comanzi apostila decât să pierzi termenul.',
+    a: 'Pentru o instituție dintr-un stat membru UE, Regulamentul (UE) 2016/1191 scutește certificatul românesc de stare civilă de apostilă. Arată-le regulamentul. Dacă insistă, de exemplu într-o procedură de cetățenie, e mai simplu să ceri apostila decât să pierzi termenul.',
   },
   {
     q: 'Apostila confirmă că datele din certificat sunt adevărate?',
@@ -85,21 +84,14 @@ function Ext({ href, children }: { href: string; children: string }) {
   return <a href={href} rel="noopener noreferrer" target="_blank" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">{children}</a>;
 }
 
-export default async function GhidApostilaPage() {
-  const nastere = await getServicePricing('certificat-nastere');
-  const extras = await getServicePricing('extras-multilingv-certificat-nastere');
-  const apostila = optionPrice(nastere, 'apostila_haga', 198);
-  const traducere = optionPrice(nastere, 'traducere', 178.5);
-  const legalizare = optionPrice(nastere, 'legalizare', 99);
-  const apostilaNotari = optionPrice(nastere, 'apostila_notari', 83.3);
-
+export default function GhidApostilaPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
     description: DESCRIPTION,
     datePublished: DATE_PUBLISHED,
     dateModified: DATE_MODIFIED,
-    image: '/images/documentero/curier-livrare-plic.webp',
+    image: '/images/documentero/certificat-pe-masa.webp',
     breadcrumb: [{ name: 'Acasă', path: '/' }, { name: 'Ghiduri', path: '/ghiduri/' }, { name: 'Apostila pe acte de stare civilă', path: PATH }],
     faq: FAQ,
   });
@@ -124,13 +116,13 @@ export default async function GhidApostilaPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
-                <span className="text-[13px] text-d-muted">Publicat 20 septembrie 2026 · actualizat 6 octombrie 2026</span>
+                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)} · actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
-              <Image src="/images/documentero/curier-livrare-plic.webp" alt="Plicul cu actul apostilat, predat de curier" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
+              <Image src="/images/documentero/certificat-pe-masa.webp" alt="Certificat de stare civilă pe masă, lângă un plic" width={1371} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
             </div>
 
             <H id="s1">Ce este apostila, pe scurt</H>
@@ -160,8 +152,8 @@ export default async function GhidApostilaPage() {
 
             <H id="s4">În afara UE: apostila pe original</H>
             <P>Pentru Regatul Unit, Elveția, Norvegia, Statele Unite, Canada sau Australia, toate semnatare ale Convenției de la Haga, apostila rămâne necesară. Se pune pe originalul certificatului. Pentru Elveția, Turcia sau Republica Moldova verifică întâi dacă nu îți ajunge <A href="/extras-multilingv/">extrasul multilingv</A>: aceste state aplică și ele Convenția CIEC nr. 16 de la Viena din 1976. Cu unele state, România are tratate de asistență juridică prin care actele circulă fără nicio formalitate.</P>
-            <P>Cererea o poate depune titularul, soțul sau soția, o rudă până la gradul al doilea, o persoană cu procură notarială sau un avocat cu împuternicire avocațială. Prin noi, o adaugi în aceeași comandă cu certificatul, iar cererea se depune pe baza împuternicirii pe care o semnezi pe telefon.</P>
-            <P>Prefecturile pot refuza apostila pe certificatele vechi, tipizate, completate de mână sau deteriorate. În practică se cere întâi un duplicat, apoi apostila pe duplicat. De asta le comandăm împreună. Despre cum recunoști un certificat vechi și dacă mai e valabil, vezi <A href="/ghiduri/certificat-de-nastere-vechi-tipizat/">ghidul despre certificatele tipizate</A>.</P>
+            <P>Cererea o poate depune titularul, soțul sau soția, o rudă până la gradul al doilea, o persoană cu procură notarială sau un avocat cu împuternicire avocațială.</P>
+            <P>Prefecturile pot refuza apostila pe certificatele vechi, tipizate, completate de mână sau deteriorate. În practică se cere întâi un duplicat, apoi apostila pe duplicat. Despre cum recunoști un certificat vechi și dacă mai e valabil, vezi <A href="/ghiduri/certificat-de-nastere-vechi-tipizat/">ghidul despre certificatele tipizate</A>.</P>
 
             <H id="s5">Ordinea: apostilă, traducere, legalizare</H>
             <P>Instituțiile din afara UE cer de obicei certificatul apostilat plus o traducere autorizată în limba lor. Ordinea contează, pentru că traducerea trebuie să cuprindă și textul apostilei:</P>
@@ -180,15 +172,14 @@ export default async function GhidApostilaPage() {
               <li>o altă persoană, cu procură notarială; o procură făcută la un notar străin trebuie tradusă și legalizată, iar cea de la consulat se folosește direct (vezi <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>);</li>
               <li>un avocat, cu împuternicire avocațială, fără procură și fără drum la consulat.</li>
             </ul>
-            <P>Originalul apostilat îți vine apoi prin curier internațional, cu număr de urmărire pe email.</P>
 
             <H id="s7">Cât durează și cât costă</H>
             <P>La Prefectură, apostila e gratuită: taxele de 22 de lei și de 3 lei pentru înregistrarea cererii au fost eliminate de la 1 februarie 2017, prin Legea nr. 1/2017. Instrucțiunile nu fixează un termen; cererile se rezolvă după programul și volumul fiecărui birou, de multe ori în aceeași zi sau în câteva zile lucrătoare.</P>
-            <P>{`Prin documentero.ro, apostila Prefecturii pe original costă ${lei(apostila)} lei în plus față de certificat, cu depunerea și ridicarea incluse. Traducerea autorizată costă ${lei(traducere)} lei, legalizarea notarială ${lei(legalizare)} lei, iar apostila Camerei Notarilor pe traducere ${lei(apostilaNotari)} lei. Extrasul multilingv, alternativa pentru UE, costă ${lei(extras.basePrice)} lei și nu are nevoie de apostilă.`}</P>
-            <P>Termenul total e dat de certificat, nu de apostilă: până la 30 de zile legale pentru duplicat, apoi apostila și traducerea, dacă le alegi, apoi curierul. Pentru străinătate trimitem prin DHL Express sau Poșta Română.</P>
+            <P>Dacă trimiți pe altcineva în locul tău, la apostilă se adaugă costul procurii notariale sau onorariul avocatului. Traducerea autorizată, legalizarea notarială și apostila Camerei Notarilor pe traducere se plătesc separat. <A href="/extras-multilingv/">Extrasul multilingv</A>, alternativa pentru statele Convenției CIEC nr. 16, nu are nevoie de apostilă.</P>
+            <P>Termenul total e dat de certificat, nu de apostilă: până la 30 de zile legale pentru duplicat, apoi apostila și traducerea, dacă sunt cerute.</P>
 
             <H id="s8">Țări care nu acceptă apostila</H>
-            <P>Statele care nu au semnat Convenția de la Haga cer supralegalizarea. Pentru actele românești de stare civilă, actul trece pe la Ministerul Afacerilor Externe, la Direcția Consulară, apoi pe la ambasada sau consulatul statului de destinație. Supralegalizarea la MAE e gratuită, dar drumul durează mai mult, de obicei câteva săptămâni. Spune-ne țara în formular și îți confirmăm înainte de plată dacă putem face supralegalizarea sau dacă e nevoie de alt traseu.</P>
+            <P>Statele care nu au semnat Convenția de la Haga cer supralegalizarea. Pentru actele românești de stare civilă, actul trece pe la Ministerul Afacerilor Externe, la Direcția Consulară, apoi pe la ambasada sau consulatul statului de destinație. Supralegalizarea la MAE e gratuită, dar drumul durează mai mult, de obicei câteva săptămâni. Verifică traseul exact la ambasada statului de destinație.</P>
             <P>Înainte de orice, verifică dacă statul nu a aderat între timp la convenție. Lista actualizată e pe site-ul Conferinței de la Haga (HCCH), în tabelul de stare al convenției.</P>
 
             <H id="faq">Întrebări frecvente</H>
@@ -216,12 +207,11 @@ export default async function GhidApostilaPage() {
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">În statele Convenției CIEC</span>
               <span className="text-[18px] font-bold leading-[1.25]">Extrasul multilingv: fără apostilă, fără traducere</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(extras.basePrice)} lei</span>
-              <Link href="/extras-multilingv/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Vezi extrasul</Link>
+              <Link href="/extras-multilingv/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre extrasul multilingv</Link>
             </div>
             <Card className="flex flex-col gap-2 rounded-2xl p-5">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">În afara UE</span>
-              <span className="text-[16px] font-bold leading-[1.3]">Certificat + apostilă, dintr-o singură comandă</span>
+              <span className="text-[16px] font-bold leading-[1.3]">Întâi actul, apoi apostila pe original</span>
               <Link href="/certificat-de-nastere/" className="text-[14px] font-semibold text-d-ink underline underline-offset-4 hover:text-d-acc">Certificat de naștere</Link>
               <Link href="/certificat-de-casatorie/" className="text-[14px] font-semibold text-d-ink underline underline-offset-4 hover:text-d-acc">Certificat de căsătorie</Link>
               <Link href="/certificat-de-celibat/" className="text-[14px] font-semibold text-d-ink underline underline-offset-4 hover:text-d-acc">Certificat de celibat</Link>

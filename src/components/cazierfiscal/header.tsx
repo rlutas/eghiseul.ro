@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { CAZIERFISCAL_NAV, CAZIERFISCAL_ORDER_HREF, CAZIERFISCAL_TRACK_HREF } from '@/config/cazierfiscal-nav';
+import { CAZIERFISCAL_NAV } from '@/config/cazierfiscal-nav';
 import { CazierFiscalLogo } from './logo';
 
 /**
  * cazierfiscal.com header: server component, no client JS. Used by the public
  * pages and by the shared wizard/checkout/status routes on this host
  * (src/app/(order)/layout.tsx). Under 1024px the links sit in a <details>
- * menu, which works without JavaScript. The order button is always visible.
+ * menu, which works without JavaScript. Informational site: no order or
+ * tracking buttons (07.12.2026).
  */
 export function HeaderCazierFiscal({ active }: { active?: string }) {
   const path = (active ?? '').split('#')[0];
@@ -32,19 +33,6 @@ export function HeaderCazierFiscal({ active }: { active?: string }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href={CAZIERFISCAL_TRACK_HREF}
-            className="hidden h-11 items-center whitespace-nowrap rounded-[10px] px-3 text-[15px] font-medium text-d-ink hover:bg-d-soft/60 sm:inline-flex"
-          >
-            Urmărește comanda
-          </Link>
-          <Link
-            href={CAZIERFISCAL_ORDER_HREF}
-            className="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-d-ink px-3.5 text-[15px] font-bold text-d-bg hover:opacity-90 sm:px-5"
-          >
-            <span className="sm:hidden">Comandă</span>
-            <span className="hidden sm:inline">Comandă cazierul fiscal</span>
-          </Link>
           <details className="relative lg:hidden">
             <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-[10px] border border-d-line text-d-ink" aria-label="Meniu">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -55,9 +43,6 @@ export function HeaderCazierFiscal({ active }: { active?: string }) {
                   {item.label}
                 </Link>
               ))}
-              <Link href={CAZIERFISCAL_TRACK_HREF} className="rounded-lg px-3 py-2.5 text-[15px] font-medium text-d-ink hover:bg-d-soft/60">
-                Urmărește comanda
-              </Link>
             </nav>
           </details>
         </div>

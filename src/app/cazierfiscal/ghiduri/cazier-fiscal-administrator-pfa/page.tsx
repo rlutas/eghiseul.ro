@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { CazierFiscalGuide, GuideLink } from '@/components/cazierfiscal/guide';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { cazierFiscalArticleGraph } from '@/lib/seo/cazierfiscal-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
-
-export const revalidate = 3600;
 
 const PATH = '/ghiduri/cazier-fiscal-administrator-pfa/';
 const PUBLISHED = '2026-11-25';
-const UPDATED = '2026-11-25';
+const UPDATED = '2026-12-07';
 const TITLE = 'Cazier fiscal pentru administrator, firmă sau PFA';
 const DESCRIPTION =
   'Când îți trebuie cazierul fiscal la înființarea unei firme, a unui PFA, la cesiune sau la numirea unui administrator, când îl verifică singur Registrul Comerțului și cum te afectează o firmă inactivă.';
@@ -26,8 +23,7 @@ const SOURCES = [
   ['OPANAF nr. 2048/2023: formularele de cerere și certificat (legislatie.just.ro)', 'https://legislatie.just.ro/Public/DetaliiDocument/277749'],
 ] as const;
 
-export default async function Page() {
-  const p = await getServicePricing('cazier-fiscal');
+export default function Page() {
   const graph = cazierFiscalArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -46,7 +42,6 @@ export default async function Page() {
       updated={UPDATED}
       graph={graph}
       sources={SOURCES}
-      price={lei(p.basePrice)}
       summary={[
         <>La înființare, cesiune și numire de administrator, Registrul Comerțului primește datele direct de la ANAF, în maximum 2 ore (OG 39/2015, art. 8 alin. 2).</>,
         <>La asociații și fundații nu există verificarea automată: fondatorii aduc ei certificatul (art. 8 alin. 1 lit. b).</>,
@@ -61,7 +56,6 @@ export default async function Page() {
         ['cine-il-poate-cere', 'Cine poate cere certificatul pentru firmă'],
       ]}
       readMinutes={4}
-      orderLead="Dacă îți cere cineva certificatul tău, ca persoană fizică, și nu ai SPV, îl poți comanda online: semnezi împuternicirea pe telefon, iar cererea se depune pe baza ei. Pentru firmă nu îl obținem. Certificatul vine pe email. Gratuit îl iei de la ANAF, din SPV sau de la ghișeu."
     >
       <h2 id="cand-e-obligatoriu">Când e obligatoriu</h2>
       <p>Articolul 8 alin. 1 din OG 39/2015 enumeră situațiile:</p>
@@ -132,8 +126,7 @@ export default async function Page() {
       </p>
       <p>
         Ca împuternicit, un avocat folosește împuternicirea avocațială, nu formularul ANAF (Codul de procedură fiscală,
-        art. 18 alin. 3). La noi îl comanzi online doar pentru persoane fizice: pentru tine ca asociat, administrator sau
-        titular de PFA, nu pentru firmă. <Link href="/">Cazier fiscal online</Link>, {lei(p.basePrice)} lei.
+        art. 18 alin. 3). Variantele pentru persoane fizice, pe scurt: <Link href="/">cazier fiscal online</Link>.
       </p>
     </CazierFiscalGuide>
   );

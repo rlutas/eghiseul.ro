@@ -16,38 +16,8 @@ interface FooterService {
 const CONSTATATOR = serviceUrl('certificat-constatator');
 
 const serviceGroups: { title: string; items: FooterService[] }[] = [
-  {
-    title: 'Caziere',
-    items: [
-      {
-        name: 'Cazier Judiciar',
-        href: serviceUrl('cazier-judiciar'),
-        children: [
-          { name: 'Persoană Fizică', href: serviceUrl('cazier-judiciar-persoana-fizica') },
-          { name: 'Persoană Juridică', href: serviceUrl('cazier-judiciar-persoana-juridica') },
-        ],
-      },
-      { name: 'Cazier Fiscal', href: serviceUrl('cazier-fiscal') },
-      { name: 'Cazier Auto', href: serviceUrl('cazier-auto') },
-      { name: 'Certificat Integritate', href: serviceUrl('certificat-integritate') },
-    ],
-  },
-  {
-    title: 'Stare civilă',
-    items: [
-      {
-        name: 'Certificat Naștere',
-        href: serviceUrl('certificat-nastere'),
-        children: [{ name: 'Extras Multilingv', href: '/servicii/extras-multilingv-certificat-nastere/' }],
-      },
-      {
-        name: 'Certificat Căsătorie',
-        href: serviceUrl('certificat-casatorie'),
-        children: [{ name: 'Extras Multilingv', href: '/servicii/extras-multilingv-certificat-casatorie/' }],
-      },
-      { name: 'Certificat Celibat', href: serviceUrl('certificat-celibat') },
-    ],
-  },
+  // Caziere and stare civilă are not here: discontinued services
+  // (src/lib/services/discontinued.ts) are not linked from the service footer.
   {
     title: 'Firme & auto',
     items: [
@@ -100,9 +70,9 @@ export function Footer() {
     <footer className="bg-secondary-900 text-white">
       {/* Mega top */}
       <div className="container mx-auto px-4 py-12 lg:py-16 max-w-[1200px]">
-        {/* Un singur rând pe desktop: brand (mai lat) + 4 grupe servicii +
+        {/* Un singur rând pe desktop: brand (mai lat) + 2 grupe servicii +
             contact. Pe mobil/tabletă brandul ocupă rândul întreg. */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_0.95fr_1.25fr_1.05fr] gap-8 lg:gap-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-[1.6fr_0.95fr_1.25fr_1.05fr] gap-8 lg:gap-10">
           <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-4">
             {/* The real lockup, same as the header, with the lettering in white
                 for this dark background — the wordmark is uppercase and carries
@@ -119,7 +89,7 @@ export function Footer() {
             </Link>
             <p className="text-sm text-white/70 leading-relaxed">
               Ne dedicăm simplificării proceselor birocratice pentru românii de pretutindeni: acces rapid și sigur la
-              certificate de naștere, căsătorie și celibat, cazier judiciar și auto, traduceri legalizate, apostile
+              extrase de carte funciară, acte cadastrale, certificate constatatoare, traduceri legalizate, apostile
               și supralegalizări.
             </p>
 
@@ -190,25 +160,6 @@ export function Footer() {
                 <span className="text-white/70">L-V: 08:00 - 16:00</span>
               </li>
             </ul>
-            {/* Legătura declarată cu site-ul soră pentru stare civilă (același grup,
-                aceeași echipă) — dofollow, un singur link, din text, nu din listă
-                de servicii: content-and-seo.md §5/§6, docs/documentero/. */}
-            <p className="mt-6 text-xs leading-relaxed text-white/50">
-              Acte de stare civilă, pe site-ul nostru dedicat:{' '}
-              <a href="https://documentero.ro/" className="text-white/80 underline underline-offset-2 hover:text-primary-500">
-                documentero.ro
-              </a>
-              .
-            </p>
-            {/* Al doilea site soră (caziere judiciare, fiscale, auto) — același
-                tipar: un link din text, nu din lista de servicii. */}
-            <p className="mt-2 text-xs leading-relaxed text-white/50">
-              Ghiduri și comenzi pentru cazier judiciar, fiscal sau auto:{' '}
-              <a href="https://ecazier.ro/" className="text-white/80 underline underline-offset-2 hover:text-primary-500">
-                ecazier.ro
-              </a>
-              .
-            </p>
           </div>
         </div>
       </div>

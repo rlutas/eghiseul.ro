@@ -31,8 +31,8 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-4 sm:mt-6 text-base sm:text-lg text-white/85 leading-relaxed">
-              Obțineți cazier judiciar, certificat de integritate, cazier fiscal, extras
-              carte funciară și toate certificatele de stare civilă{' '}
+              Obțineți extras de carte funciară, extras de plan cadastral, certificat
+              constatator și alte documente imobiliare și comerciale{' '}
               <strong className="text-white">fără cozi, fără deplasări</strong>.
               Completați formularul online, iar documentul eliberat de instituție ajunge
               la dumneavoastră.
@@ -166,16 +166,14 @@ export function HeroSection() {
   );
 }
 
-// Services data with icons
+// Services data with icons. Discontinued services (src/lib/services/discontinued.ts)
+// are not listed: their pages are informational guides, not order entry points.
 import {
   FileText,
-  Shield,
-  Receipt,
   Car,
-  User,
-  Heart,
-  CheckCircle,
   Building,
+  MapPin,
+  Search,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -189,14 +187,10 @@ interface ServiceItem {
 }
 
 const services: ServiceItem[] = [
-  { name: 'Cazier Judiciar', slug: 'cazier-judiciar', icon: FileText, badge: 'Popular' },
-  { name: 'Certificat Integritate', slug: 'certificat-integritate', icon: Shield },
-  { name: 'Cazier Fiscal', slug: 'cazier-fiscal', icon: Receipt },
-  { name: 'Rovinieta Online', slug: 'rovinieta', icon: Car, badge: 'NOU', href: '/tools/verificare-rovinieta-online/' },
-  { name: 'Cazier Auto', slug: 'cazier-auto', icon: Car },
-  { name: 'Certificat Naștere', slug: 'certificat-nastere', icon: User, badge: 'Popular' },
-  { name: 'Certificat Căsătorie', slug: 'certificat-casatorie', icon: Heart },
-  { name: 'Certificat Celibat', slug: 'certificat-celibat', icon: CheckCircle, badge: 'Popular' },
   { name: 'Extras Carte Funciară', slug: 'extras-carte-funciara', icon: Building, badge: '24/7' },
   { name: 'Certificat Constatator', slug: 'certificat-constatator', icon: Building, badge: '24/7' },
+  { name: 'Extras Plan Cadastral', slug: 'extras-plan-cadastral', icon: MapPin },
+  { name: 'Identificare Imobil', slug: 'identificare-imobil', icon: Search },
+  { name: 'Certificat de Urbanism', slug: 'certificat-urbanism-informare', icon: FileText },
+  { name: 'Rovinieta Online', slug: 'rovinieta', icon: Car, badge: 'NOU', href: '/tools/verificare-rovinieta-online/' },
 ];

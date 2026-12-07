@@ -1,8 +1,8 @@
 /**
- * JSON-LD for cazierfiscal.com, copied from documentero-schema.ts with the
- * brand swapped. No legalName, address, parentOrganization or sameAs: the
- * company data lives only in the legal pages, and cazierfiscal.com stands as
- * its own brand (decisions 10–11.11.2026).
+ * JSON-LD for cazierfiscal.com. The site is an informational guide (07.12.2026):
+ * no company data (legalName, taxID, address, telephone, contactPoint,
+ * parentOrganization, sameAs) and no Service/Offer nodes — only Organization
+ * (brand name, url, logo), WebSite, WebPage, Article and BreadcrumbList.
  * No aggregateRating, no invented authors (content rules §3), and no new
  * FAQPage: Google retired FAQ rich results on 07.05.2026, so callers do not
  * pass `faq`.
@@ -19,13 +19,6 @@ export function cazierFiscalOrganizationNode() {
     name: brand.name,
     url: BASE,
     logo: `${BASE}${brand.ogDefault}`,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      url: `${BASE}/contact/`,
-      contactType: 'customer service',
-      areaServed: 'RO',
-      availableLanguage: ['Romanian', 'English'],
-    },
   };
 }
 
@@ -48,44 +41,24 @@ export function cazierFiscalBreadcrumb(items: Array<{ name: string; path: string
   };
 }
 
-export interface CazierFiscalServiceInput {
+export interface CazierFiscalPageInput {
   path: string;
   name: string;
   description: string;
-  serviceType: string;
-  offers: Array<{ name: string; price: number }>;
   datePublished: string;
   dateModified: string;
   breadcrumb: Array<{ name: string; path: string }>;
-  /** Questions that are visible on the page (FAQPage is emitted only then). */
-  faq?: Array<{ q: string; a: string }>;
 }
 
-export function cazierFiscalServiceGraph(input: CazierFiscalServiceInput) {
+/** A plain informational page: Organization + WebSite + Breadcrumb + WebPage. */
+export function cazierFiscalPageGraph(input: CazierFiscalPageInput) {
   const url = `${BASE}${input.path}`;
-  const prices = input.offers.map((o) => o.price);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       cazierFiscalOrganizationNode(),
       cazierFiscalWebsiteNode(),
       cazierFiscalBreadcrumb(input.breadcrumb, input.path),
-      {
-        '@type': 'Service',
-        '@id': `${url}#service`,
-        name: input.name,
-        description: input.description,
-        serviceType: input.serviceType,
-        url,
-        provider: { '@id': `${BASE}/#organization` },
-        areaServed: { '@type': 'Country', name: 'România' },
-        // Service + Offer only (02.11.2026): the Product node carried a false
-        // free-shipping detail and pulled the page into Merchant listings.
-        offers:
-          input.offers.length === 1
-            ? { '@type': 'Offer', name: input.offers[0].name, price: input.offers[0].price, priceCurrency: 'RON', availability: 'https://schema.org/InStock', url: `${BASE}/comanda/cazier-fiscal/` }
-            : { '@type': 'AggregateOffer', lowPrice: Math.min(...prices), highPrice: Math.max(...prices), priceCurrency: 'RON', offerCount: input.offers.length, url },
-      },
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
@@ -97,17 +70,7 @@ export function cazierFiscalServiceGraph(input: CazierFiscalServiceInput) {
         dateModified: input.dateModified,
         isPartOf: { '@id': `${BASE}/#website` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
-        about: { '@id': `${url}#service` },
       },
-      ...(input.faq && input.faq.length > 0
-        ? [
-            {
-              '@type': 'FAQPage',
-              '@id': `${url}#faq`,
-              mainEntity: input.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-            },
-          ]
-        : []),
     ],
   };
 }
@@ -160,24 +123,6 @@ export function cazierFiscalArticleGraph(input: {
             },
           ]
         : []),
-    ],
-  };
-}
-
-export function cazierFiscalHomeGraph() {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      cazierFiscalOrganizationNode(),
-      cazierFiscalWebsiteNode(),
-      {
-        '@type': 'WebPage',
-        '@id': `${BASE}/#webpage`,
-        url: `${BASE}/`,
-        name: 'cazierfiscal.com — cazier fiscal online, fără SPV',
-        inLanguage: 'ro-RO',
-        isPartOf: { '@id': `${BASE}/#website` },
-      },
     ],
   };
 }

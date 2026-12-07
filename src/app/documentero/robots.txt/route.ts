@@ -4,18 +4,13 @@ import { AI_ASSISTANT_FETCHERS, AI_CRAWLERS } from '@/lib/seo/ai-bots';
 /**
  * robots.txt for documentero.ro (served through the host rewrite in
  * next.config.ts). Same policy as eghiseul: public content open to every
- * crawler including the AI ones, private routes closed.
+ * crawler including the AI ones, private and order routes closed.
  */
 const DISALLOW = ['/admin/', '/api/', '/comanda/', '/auth/', '/account/', '/orders/', '/completare/', '/reincarca-poza/'];
 
 export function GET(): Response {
-  // Same groups as eghiseul's robots.ts: every AI crawler explicitly allowed;
-  // assistant fetchers may open the first order step (still noindex).
-  const assistantDisallow = DISALLOW.filter((p) => p !== '/comanda/').concat([
-    '/comanda/checkout/',
-    '/comanda/success/',
-    '/comanda/status/',
-  ]);
+  // Informational site: no ordering here, so the order routes stay closed to
+  // every group, assistant fetchers included.
   const group = (agents: string[], disallow: string[]) => [
     ...agents.map((a) => `User-agent: ${a}`),
     'Allow: /',
@@ -25,7 +20,7 @@ export function GET(): Response {
   const lines = [
     ...group(['*'], DISALLOW),
     ...group([...AI_CRAWLERS], DISALLOW),
-    ...group([...AI_ASSISTANT_FETCHERS], assistantDisallow),
+    ...group([...AI_ASSISTANT_FETCHERS], DISALLOW),
     `Sitemap: ${BRANDS.documentero.baseUrl}/sitemap.xml`,
     '',
   ];

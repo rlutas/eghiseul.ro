@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { isServiceDiscontinued, DISCONTINUED_SERVICE_MESSAGE } from '@/lib/services/discontinued';
 import { sendEmail } from '@/lib/email/resend';
 import { appBaseForOrder, brandForOrder } from '@/lib/brand/for-order';
 import { attachPaymentProof } from '@/lib/orders/attach-payment-proof';
@@ -60,7 +61,7 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     // Fetch order
     const { data: order, error: orderError } = await adminClient
       .from('orders')
-      .select('id, user_id, status, payment_status, payment_method')
+      .select('id, user_id, status, payment_status, payment_method, services(slug)')
       .eq('id', id)
       .single();
 
@@ -86,6 +87,13 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
     }
 
     const alreadyRegistered = order.payment_status === 'awaiting_verification' && order.status === 'awaiting_payment';
+
+    // Discontinued services: no NEW bank-transfer registration. A transfer
+    // already registered before the stop can still receive its proof.
+    const svcRel = Array.isArray(order.services) ? order.services[0] : order.services;
+    if (!alreadyRegistered && isServiceDiscontinued(svcRel?.slug)) {
+      return NextResponse.json({ success: false, error: DISCONTINUED_SERVICE_MESSAGE }, { status: 410 });
+    }
 
     if (proofOnly) {
       if (!rawProofKey) {

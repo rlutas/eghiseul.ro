@@ -12,7 +12,7 @@ const DESCRIPTION =
   'reactivare), PF vs firmă, de ce nu poți verifica cazierul altcuiva, formularele 502 și 504 și cele trei ' +
   'căi: SPV, orice ghișeu ANAF sau împuternicit.';
 const DATE_PUBLISHED = '2026-08-07';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -33,13 +33,13 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="august 2026"
-      updatedLabel="2 noiembrie 2026"
+      updatedLabel="7 decembrie 2026"
       imageAlt="Bărbat la masa din bucătărie, seara, comparând buletinul cu ecranul telefonului în fața laptopului, blocat la activarea contului SPV"
       relatedServices={[
         {
           href: '/servicii/cazier-fiscal-online/',
-          label: 'Cazier Fiscal Online',
-          desc: 'Îl comanzi online, cu împuternicire semnată la distanță, fără cont SPV. 198 RON, 1–3 zile lucrătoare.',
+          label: 'Cazier fiscal: pe scurt',
+          desc: 'Ce arată certificatul, cum îl eliberează ANAF și cât e valabil.',
         },
         {
           href: '/servicii/certificat-constatator-online/',
@@ -48,7 +48,7 @@ export default function Page() {
         },
         {
           href: '/servicii/cazier-judiciar-online/',
-          label: 'Cazier Judiciar Online',
+          label: 'Cazier Judiciar',
           desc: 'Alt document, de la Poliție: fapte penale, nu fiscale.',
         },
       ]}
@@ -430,12 +430,11 @@ export default function Page() {
         și împuternicirea avocațială. E calea pentru cine e plecat și nu trece de video, pentru
         cine are actul expirat, pentru cine are nevoie de cazierul unei firme în care nu e
         reprezentant legal dar are mandat de la acesta, și pentru cine nu vrea să se ocupe de drum
-        și de coadă. Prin serviciul de{' '}
-        <Link href="/servicii/cazier-fiscal-online/">cazier fiscal online</Link> te ajutăm cu partea
-        online: semnezi împuternicirea la distanță, cererea se depune pe baza ei, certificatul pe hârtie
-        se ridică de la ghișeu, iar tu primești scanul pe email și, dacă îl ceri, originalul prin curier, în 1–3 zile lucrătoare, pentru 198 RON cu TVA. Plătești munca, nu documentul; certificatul în sine nu costă nimic la nicio cale.
-        Dacă ești în țară, ai act valabil și un ghișeu în apropiere, varianta 2 e mai rapidă și
-        gratuită.
+        și de coadă. Mandatarul depune cererea la ANAF pe baza procurii sau a împuternicirii, iar
+        certificatul pe hârtie se ridică de la ghișeu; certificatul în sine nu costă nimic la nicio
+        cale. Un rezumat al documentului găsești și pe pagina despre{' '}
+        <Link href="/servicii/cazier-fiscal-online/">cazierul fiscal</Link>. Dacă ești în țară, ai act
+        valabil și un ghișeu în apropiere, varianta 2 e mai rapidă.
       </p>
 
       <table>
@@ -452,13 +451,13 @@ export default function Page() {
             <td>Cost</td>
             <td>gratuit</td>
             <td>gratuit</td>
-            <td>tariful serviciului</td>
+            <td>gratuit la ANAF; procura sau avocatul se plătesc separat</td>
           </tr>
           <tr>
             <td>Timp</td>
             <td>ore, cel mult o zi lucrătoare</td>
             <td>pe loc</td>
-            <td>1–3 zile lucrătoare</td>
+            <td>pe loc, la depunerea cererii</td>
           </tr>
           <tr>
             <td>Ce îți trebuie</td>
@@ -470,7 +469,7 @@ export default function Page() {
             <td>Deplasare</td>
             <td>niciuna</td>
             <td>la orice administrație fiscală</td>
-            <td>niciuna</td>
+            <td>a mandatarului, nu a ta</td>
           </tr>
           <tr>
             <td>Potrivit când</td>

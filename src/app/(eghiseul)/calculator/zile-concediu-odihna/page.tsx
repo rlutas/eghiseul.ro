@@ -159,7 +159,7 @@ export default function Page() {
 
       <p>
         Dacă pregătești un dosar pentru un nou loc de muncă, ai putea avea nevoie și de un{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar online</Link>, iar pentru a-ți
+        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link>, iar pentru a-ți
         verifica anii de activitate poți folosi{' '}
         <Link href="/calculator/vechime-in-munca/">calculatorul de vechime în muncă</Link>. Pentru a estima
         venitul net din care se calculează indemnizația de concediu, poți consulta și{' '}

@@ -1,36 +1,38 @@
-import { Briefcase, Plane, Home, GraduationCap, Heart, Building } from 'lucide-react';
+import { Home, Banknote, Users, Hammer, Building, Gavel } from 'lucide-react';
 
+// Only situations covered by the services we still obtain (CF, cadastru,
+// urbanism, constatator). Discontinued ones: src/lib/services/discontinued.ts.
 const useCases = [
-  {
-    icon: Briefcase,
-    title: 'Angajare nouă',
-    description: 'Cazier judiciar și certificat de integritate pentru dosarul de angajare',
-    highlight: 'Cel mai solicitat',
-  },
-  {
-    icon: Plane,
-    title: 'Emigrare / Viză',
-    description: 'Cazier apostilat pentru vize de muncă sau rezidență în străinătate',
-  },
   {
     icon: Home,
     title: 'Tranzacții imobiliare',
-    description: 'Extras de carte funciară și certificat fiscal pentru vânzare/cumpărare',
+    description: 'Extras de carte funciară pentru vânzare sau cumpărare',
+    highlight: 'Cel mai solicitat',
   },
   {
-    icon: GraduationCap,
-    title: 'Studii în străinătate',
-    description: 'Acte de stare civilă apostilate pentru facultăți din Europa',
+    icon: Banknote,
+    title: 'Credit ipotecar',
+    description: 'Extras de carte funciară pentru dosarul de credit',
   },
   {
-    icon: Heart,
-    title: 'Căsătorie în străinătate',
-    description: 'Certificat de celibat și extras multilingv pentru căsătorie',
+    icon: Users,
+    title: 'Moșteniri și partaje',
+    description: 'Extras CF și identificarea imobilelor unui proprietar',
+  },
+  {
+    icon: Hammer,
+    title: 'Construire și autorizații',
+    description: 'Certificat de urbanism și extras de plan cadastral',
   },
   {
     icon: Building,
     title: 'Înființare firmă',
-    description: 'Certificat constatator și cazier fiscal pentru SRL/PFA',
+    description: 'Certificat constatator ONRC pentru SRL/PFA',
+  },
+  {
+    icon: Gavel,
+    title: 'Licitații și contracte',
+    description: 'Certificat constatator pentru dosarul de licitație',
   },
 ];
 

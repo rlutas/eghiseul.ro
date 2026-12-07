@@ -4,7 +4,6 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
@@ -17,7 +16,7 @@ const TITLE = 'Acte necesare pentru duplicatul certificatului de naștere (2026)
 const DESCRIPTION =
   'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin împuternicit, din străinătate. Ce nu îți cere nimeni, ce te întoarce de la ghișeu, și unde depui în București, pe sectoare.';
 const DATE_PUBLISHED = '2026-09-21';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -75,8 +74,7 @@ function UL({ items }: { items: string[] }) {
  * Adeverința privind statutul civil (celibat) e în atribuțiile ofițerilor din S.P.C.L.E.P./primării (art. 12
  * lit. o); pentru consulate normele nu o spun la fel de clar, deci nu afirmăm.
  */
-export default async function GhidActeNecesarePage() {
-  const p = await getServicePricing('certificat-nastere');
+export default function GhidActeNecesarePage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -107,7 +105,7 @@ export default async function GhidActeNecesarePage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
                 <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
@@ -118,16 +116,15 @@ export default async function GhidActeNecesarePage() {
 
             <Card className="flex flex-col gap-2 border-l-4 border-l-d-acc p-5">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Pe scurt</span>
-              <P>Pentru duplicatul certificatului de naștere ai nevoie de un singur act: actul tău de identitate, valabil. Restul sunt date, nu hârtii: data și localitatea nașterii, numele părinților. Pentru un minor depune părintele, cu buletinul lui. Prin avocat se adaugă împuternicirea avocațială, pe care o semnezi electronic. Certificatul vechi, o copie a lui sau vreo adeverință nu se cer.</P>
+              <P>Pentru duplicatul certificatului de naștere ai nevoie de un singur act: actul tău de identitate, valabil. Restul sunt date, nu hârtii: data și localitatea nașterii, numele părinților. Pentru un minor depune părintele, cu buletinul lui. Prin avocat se adaugă împuternicirea avocațială, iar printr-o altă persoană, procura notarială. Certificatul vechi, o copie a lui sau vreo adeverință nu se cer.</P>
             </Card>
 
             <H id="s1">Lista scurtă</H>
-            <P>Ce ai în mână la ghișeu, sau în telefon când comanzi la noi:</P>
+            <P>Ce ai în mână la ghișeu:</P>
             <UL items={[
-              'Cartea de identitate sau pașaportul, în termen de valabilitate. Originalul la ghișeu; la noi, poză față-verso.',
+              'Cartea de identitate sau pașaportul, în termen de valabilitate, în original.',
               'Datele nașterii: data, localitatea, județul, numele și prenumele părinților. Le ai din buletin sau din pașaport; nu trebuie dovedite cu alt act.',
-              'Cererea tip, completată la ghișeu sau generată de noi din formular.',
-              'Semnătura ta: pe cerere, la ghișeu; în formular, la noi.',
+              'Cererea tip, completată și semnată la ghișeu.',
             ]} />
             <P>Atât. Primăria verifică datele în registrul de stare civilă, nu în hârtiile tale. De asta lista e scurtă și de asta cererea se poate depune din 2024 la orice primărie din România, nu doar la cea unde ai fost înregistrat: actul se citește din registrul electronic de stare civilă.</P>
 
@@ -141,15 +138,15 @@ export default async function GhidActeNecesarePage() {
             <P>Nu contează la ce părinte locuiește copilul și nici dacă părinții sunt căsătoriți. Certificatul se eliberează pe baza actului de naștere, în care ambii părinți au aceleași drepturi.</P>
 
             <H id="s3">Prin avocat sau cu procură</H>
-            <P>Dacă nu poți merge tu, cineva depune în locul tău. Legea ({LEGAL_BASIS.long}) acceptă două forme: procura notarială specială, făcută la notar sau la consulat, și împuternicirea avocațială, pe care o dă un avocat cu care ai un contract de asistență. La procură se adaugă drumul la notar, taxa notarială și, din străinătate, apostila pe procură plus traducerea ei. La împuternicirea avocațială nu se adaugă drum sau taxă notarială: o semnezi electronic.</P>
+            <P>Dacă nu poți merge tu, cineva depune în locul tău. Legea ({LEGAL_BASIS.long}) acceptă două forme: procura notarială specială, făcută la notar sau la consulat, și împuternicirea avocațială, pe care o dă un avocat cu care ai un contract de asistență. La procură se adaugă drumul la notar, taxa notarială și, din străinătate, apostila pe procură plus traducerea ei. La împuternicirea avocațială nu se adaugă drum sau taxă notarială: se încheie direct cu avocatul.</P>
             <UL items={[
-              'Prin documentero.ro: actul tău de identitate, poză; datele nașterii; semnătura electronică pe împuternicire și pe contract.',
+              'Prin avocat: copia actului tău de identitate, datele nașterii, împuternicirea avocațială.',
               'Prin procură: actul de identitate al persoanei împuternicite, procura în original, copia actului tău de identitate.',
             ]} />
             <P>Diferența dintre cele trei drumuri, cu costuri și timp, e în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
 
             <H id="s4">Din străinătate</H>
-            <P>Aceleași acte. Ce se schimbă e drumul: la consulatul de carieră al României te programezi, iar consulatul eliberează el însuși duplicatul, din registrul electronic, și ți-l poate trimite prin curier (art. 158 din Normele metodologice). Prin documentero.ro, cererea intră direct la primărie, iar tu semnezi de pe telefon. Dacă certificatul îți trebuie pentru o instituție din UE, întreabă întâi dacă nu vrea de fapt <A href="/extras-multilingv/">extrasul multilingv</A>, care se acceptă fără traducere și fără apostilă. În afara UE, cere duplicatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere.</P>
+            <P>Aceleași acte. Ce se schimbă e drumul: la consulatul de carieră al României te programezi, iar consulatul eliberează el însuși duplicatul, din registrul electronic, și ți-l poate trimite prin curier (art. 158 din Normele metodologice). Cealaltă cale este un împuternicit în țară. Dacă certificatul îți trebuie pentru o instituție din UE, întreabă întâi dacă nu vrea de fapt <A href="/extras-multilingv/">extrasul multilingv</A>, care se acceptă fără traducere și fără apostilă. În afara UE, cere duplicatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere.</P>
 
             <H id="s5">Ce NU ți se cere</H>
             <UL items={[
@@ -162,7 +159,7 @@ export default async function GhidActeNecesarePage() {
             ]} />
 
             <H id="s6">Ce te întoarce de la ghișeu</H>
-            <P>Din cererile care ni se întorc, motivele sunt aceleași, în ordinea asta:</P>
+            <P>Motivele cele mai dese, în ordinea asta:</P>
             <UL items={[
               'Buletin expirat și poză care nu mai seamănă. Cu actul expirat, ofițerul te verifică în evidența persoanelor și poate elibera certificatul; dacă fizionomia nu mai corespunde cu poza din evidență, îți cere întâi act de identitate nou (art. 158 alin. 5 din Normele metodologice). Ieșirea cea mai simplă: depune cu pașaportul valabil, dacă îl ai.',
               'Cerere de duplicat pentru un act care nu există în România. Cine s-a născut în străinătate și nu a avut niciodată certificat românesc are nevoie de transcriere, altă procedură.',
@@ -186,7 +183,7 @@ export default async function GhidActeNecesarePage() {
             <P>Toate șase lucrează cu programare online și cu ghișee aglomerate dimineața. Sectoarele 2 și 5 au calendare separate pentru stare civilă. Direcția Generală de Evidență a Persoanelor a Municipiului București (dgepmb.ro) coordonează, dar nu eliberează certificate.</P>
 
             <H id="s8">Cât costă și cât durează</H>
-            <P>La ghișeu: 0 lei sau o taxă locală de câțiva lei, hotărâtă de consiliul local. Termenul legal e de cel mult 30 de zile; actele scanate ies în câteva zile, cele vechi se apropie de termen. Prin documentero.ro plătești {lei(p.basePrice)} lei cu TVA, pentru cererea completată online, împuternicire, urmărirea dosarului, scan pe email și pregătirea pentru curier. Cifrele noastre reale de termen sunt pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>, iar de ce variază termenul și unde există regim de urgență, în ghidul <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
+            <P>La ghișeu: 0 lei sau o taxă locală de câțiva lei, hotărâtă de consiliul local. Termenul legal e de cel mult 30 de zile; actele scanate ies în câteva zile, cele vechi se apropie de termen. Despre act, pe scurt: <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>; de ce variază termenul și unde există regim de urgență, în ghidul <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
           </article>
 
           <aside className="flex flex-col gap-5 self-start lg:sticky lg:top-24 lg:col-span-3 lg:col-start-10">
@@ -197,11 +194,9 @@ export default async function GhidActeNecesarePage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și livrat acasă</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
-              <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
-              <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Pe scurt</span>
+              <span className="text-[16px] font-bold leading-[1.35]">Un singur act: actul de identitate valabil. Cererea se depune la orice primărie din țară.</span>
+              <Link href="/certificat-de-nastere/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre duplicatul certificatului de naștere</Link>
             </div>
           </aside>
         </Section>

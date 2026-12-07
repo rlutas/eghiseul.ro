@@ -10,6 +10,7 @@ import { uploadOrderSignature, uploadBase64, copyFile, getFileInfo, downloadFile
 import { computeEstimatedCompletionISOForOrder } from '@/lib/orders/order-estimate';
 import { classifyInlineDocument } from '@/lib/orders/inline-document';
 import { getMissingInvoiceClientFields } from '@/lib/oblio/invoice';
+import { isServiceDiscontinued, DISCONTINUED_SERVICE_MESSAGE } from '@/lib/services/discontinued';
 import { computeServerPricing, type CouponRow, type OptionRow, type StoredOption } from '@/lib/orders/server-pricing';
 import { emailDomainAcceptsMail } from '@/lib/email-mx';
 import { isIdentityFrontType, isPassportType, isSelfieType, identityFrontTypes } from '@/lib/kyc/identity-documents';
@@ -56,6 +57,15 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
           },
         },
         { status: 404 }
+      );
+    }
+
+    // Discontinued services accept no new orders. Already-paid orders never
+    // come back through /submit, so this only stops unpaid drafts.
+    if (order.payment_status !== 'paid' && isServiceDiscontinued((order.services as { slug?: string | null } | null)?.slug)) {
+      return NextResponse.json(
+        { success: false, error: { code: 'SERVICE_DISCONTINUED', message: DISCONTINUED_SERVICE_MESSAGE } },
+        { status: 410 }
       );
     }
 

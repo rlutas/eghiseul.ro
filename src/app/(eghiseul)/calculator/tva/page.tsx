@@ -219,8 +219,8 @@ export default function Page() {
         Rezultatele sunt orientative. Pentru încadrarea corectă a cotei pe produsul/serviciul tău,
         consultă Codul Fiscal sau un contabil. Vezi și{' '}
         <Link href="/calculator/calculator-procente/">calculatorul de procente</Link>,{' '}
-        <Link href="/calculator/salariu/">calculatorul de salariu net/brut</Link> sau verifică online{' '}
-        <Link href="/servicii/cazier-fiscal-online/">cazierul fiscal al firmei</Link>.
+        <Link href="/calculator/salariu/">calculatorul de salariu net/brut</Link> sau vezi ce arată{' '}
+        <Link href="/servicii/cazier-fiscal-online/">cazierul fiscal</Link>.
       </p>
     </CalculatorLayout>
   );

@@ -357,7 +357,7 @@ export default function Page() {
         {
           slug: 'certificat-nastere',
           label: 'Certificat de naștere (duplicat)',
-          desc: 'Cerut la dosarul de pensie. Îl scoatem noi de la Starea Civilă, fără drum la primăria de naștere.',
+          desc: 'Cerut la dosarul de pensie; duplicatul îl eliberează starea civilă.',
         },
         {
           slug: 'certificat-casatorie',

@@ -23,7 +23,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <LegalLayout title="GDPR — Protecția Datelor" updated="27 iunie 2026">
+      <LegalLayout title="GDPR — Protecția Datelor" updated="7 decembrie 2026">
         <p>
           <strong>eDigitalizare SRL</strong> (eGhișeul.ro), în calitate de operator de date, respectă Regulamentul
           General privind Protecția Datelor (UE) 2016/679 și Legea nr. 190/2018. Această pagină rezumă angajamentele
@@ -42,8 +42,7 @@ export default function Page() {
         <h2>Persoane împuternicite (art. 28 GDPR)</h2>
         <p>
           Pentru a presta serviciul, lucrăm cu colaboratori și furnizori care prelucrează datele în numele nostru, pe
-          baza unor contracte de prelucrare conforme cu art. 28 GDPR: avocatul partener (documente judiciare/fiscale/
-          stare civilă), topograful autorizat (documente cadastrale ANCPI/OCPI) și furnizori tehnici (procesare plăți,
+          baza unor contracte de prelucrare conforme cu art. 28 GDPR: topograful autorizat (documente cadastrale ANCPI/OCPI) și furnizori tehnici (procesare plăți,
           găzduire, email/SMS, facturare, curierat). Lista detaliată este în{' '}
           <Link href="/politica-de-confidentialitate/">Politica de Confidențialitate</Link>, secțiunea 5.
         </p>

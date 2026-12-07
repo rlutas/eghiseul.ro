@@ -221,10 +221,9 @@ export default function Page() {
       <ul>
         <li>
           <strong>certificatul de naștere al copilului</strong> (original și copie) — piesa centrală a
-          dosarului; dacă nu l-ai ridicat încă sau ai nevoie de un duplicat, îl poți obține și online,
-          prin serviciul de{' '}
-          <Link href="/servicii/eliberare-certificat-de-nastere/">eliberare a certificatului de naștere</Link>,
-          fără drumuri la starea civilă;
+          dosarului; dacă nu l-ai ridicat încă sau ai nevoie de un duplicat, vezi ghidul despre{' '}
+          <Link href="/servicii/eliberare-certificat-de-nastere/">eliberarea certificatului de naștere</Link>,
+          pe care îl eliberează starea civilă;
         </li>
         <li>actele de identitate ale ambilor părinți și, după caz, certificatul de căsătorie;</li>
         <li>
@@ -260,7 +259,7 @@ export default function Page() {
       <p>
         Dacă pregătești dosarul pentru indemnizație sau pentru reluarea activității, ai putea avea nevoie
         și de un{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar online</Link> sau de o estimare a{' '}
+        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link> sau de o estimare a{' '}
         <Link href="/calculator/salariu/">salariului net din salariul brut</Link> pentru perioada de după
         revenirea la muncă.
       </p>

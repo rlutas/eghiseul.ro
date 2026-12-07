@@ -20,29 +20,29 @@
  * Generat inițial din cele 48 de pagini existente, 28.07.2026.
  */
 export const PAGE_LAST_MODIFIED: Record<string, string> = {
-  'acte-necesare-casatorie': '2026-09-09',
-  'acte-necesare-certificat-de-nastere': '2026-09-09',
+  'acte-necesare-casatorie': '2026-12-07',
+  'acte-necesare-certificat-de-nastere': '2026-12-07',
   'amenda-rovinieta-2025-tarife-plata-online-ghid-complet': '2026-10-13',
-  'cazier-fiscal-fara-spv': '2026-11-02',
+  'cazier-fiscal-fara-spv': '2026-12-07',
   'ancpi-nu-functioneaza': '2026-08-21',
   'anii-lucrati-in-strainatate-se-pun-la-pensie-in-romania': '2026-08-28',
   'cat-costa-cadastrul-si-intabularea': '2026-09-09',
-  'cazier-si-certificat-de-integritate-pentru-profesori': '2026-07-29',
-  'cazier-judiciar-vs-certificat-integritate-comportamentala': '2026-06-16',
+  'cazier-si-certificat-de-integritate-pentru-profesori': '2026-12-07',
+  'cazier-judiciar-vs-certificat-integritate-comportamentala': '2026-12-07',
   'cele-4-tipuri-de-certificat-constatator-online': '2026-08-28',
   'cum-aflam-numarul-carte-functionara-si-nr-cadastral': '2026-10-14',
-  'cum-vor-arata-documentele-de-stare-civila-2025': '2026-09-09',
+  'cum-vor-arata-documentele-de-stare-civila-2025': '2026-12-07',
   'eliberare-certificat-constatator-onrc-ghid': '2026-09-09',
   'extras-carte-funciara-gratuit': '2026-07-13',
-  'ghid-complet-certificat-de-integritate-comportamentala': '2026-09-09',
-  'informatii-cazier-auto-online': '2026-09-09',
+  'ghid-complet-certificat-de-integritate-comportamentala': '2026-12-07',
+  'informatii-cazier-auto-online': '2026-12-07',
   'rolul-si-atributiile-onrc-romania': '2026-09-09',
-  'schimbare-certificat-de-nastere-vechi': '2026-11-02',
-  'sms-fals-amenda-ghiseul-ro': '2026-08-28',
+  'schimbare-certificat-de-nastere-vechi': '2026-12-07',
+  'sms-fals-amenda-ghiseul-ro': '2026-12-07',
   'tabel-varsta-pensionare-anticipata-femei': '2026-06-16',
   'plan-de-amplasament-si-delimitare-copie-sau-intocmire': '2026-10-06',
   'cadastru-sistematic': '2026-10-14',
-  'taxa-cazier-judiciar': '2026-08-24',
+  'taxa-cazier-judiciar': '2026-12-07',
   'totul-despre-cartea-funciara-colectiva': '2026-08-24',
   'tva-9-locuinte-31-iulie-2026': '2026-09-09',
   'valabilitate-extras-de-carte-funciara': '2026-06-16',
@@ -64,34 +64,34 @@ export const PAGE_LAST_MODIFIED: Record<string, string> = {
  * să aibă o dată și ca nicio dată să nu fie din viitor sau data build-ului.
  */
 export const PATH_LAST_MODIFIED: Record<string, string> = {
-  '/': '2026-09-09',
-  '/servicii/': '2026-09-17',
+  '/': '2026-12-07', // fără serviciile întrerupte (discontinued.ts)
+  '/servicii/': '2026-12-07',
   '/calculator/': '2026-07-14',
   '/tools/': '2026-06-23',
   '/blog/': '2026-08-07',
-  '/despre-noi/': '2026-09-09',
+  '/despre-noi/': '2026-12-07',
   '/despre-noi/raul-lutas/': '2026-09-09',
   '/curs-valutar/': '2026-06-22',
-  '/contact/': '2026-09-09',
+  '/contact/': '2026-12-07',
   '/termeni-si-conditii/': '2026-09-09',
   '/politica-de-confidentialitate/': '2026-09-17',
   '/gdpr/': '2026-06-27',
   '/politica-cookies/': '2026-09-09',
   '/politica-de-anulare/': '2026-07-15',
-  '/servicii/cazier-judiciar-online/': '2026-11-02', // originalul prin curier, la cerere
-  '/servicii/cazier-fiscal-online/': '2026-11-02', // fără „taxe ANAF”, SPV fără semnătură
-  '/servicii/cazier-auto-online/': '2026-09-29',
+  '/servicii/cazier-judiciar-online/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/cazier-fiscal-online/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/cazier-auto-online/': '2026-12-07', // pagină informativă, fără comandă
   '/servicii/rovinieta-online/': '2026-09-09',
-  '/servicii/eliberare-certificat-de-nastere/': '2026-11-02', // taxa de timbru abrogată (Legea 1/2017); „Preț final”
-  '/servicii/eliberare-certificat-de-casatorie/': '2026-11-02',
-  '/servicii/eliberare-certificat-de-celibat/': '2026-11-02',
+  '/servicii/eliberare-certificat-de-nastere/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/eliberare-certificat-de-casatorie/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/eliberare-certificat-de-celibat/': '2026-12-07', // pagină informativă, fără comandă
   '/servicii/extras-de-carte-funciara/': '2026-10-06',
   '/servicii/identificare-imobil/': '2026-09-25',
   '/servicii/extras-plan-cadastral/': '2026-09-09',
   '/servicii/certificat-constatator-online/': '2026-10-06',
-  '/servicii/certificat-de-integritate-comportamentala/': '2026-11-02', // fără „taxă IGPR”
-  '/servicii/extras-multilingv-certificat-nastere/': '2026-11-02', // orice primărie (HG 255/2024)
-  '/servicii/extras-multilingv-certificat-casatorie/': '2026-11-02',
+  '/servicii/certificat-de-integritate-comportamentala/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/extras-multilingv-certificat-nastere/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/extras-multilingv-certificat-casatorie/': '2026-12-07', // pagină informativă, fără comandă
   '/servicii/certificat-urbanism-informare/': '2026-09-09',
   '/servicii/certificat-sarcini/': '2026-09-09',
   '/servicii/copie-carte-funciara/': '2026-09-09',
@@ -107,8 +107,8 @@ export const PATH_LAST_MODIFIED: Record<string, string> = {
   '/servicii/actualizare-adresa-cf/': '2026-09-09',
   '/servicii/identificare-imobile-proprietar/': '2026-09-25',
   '/servicii/certificat-detineri-imobile/': '2026-09-09',
-  '/servicii/cazier-judiciar-online/persoana-fizica/': '2026-11-02',
-  '/servicii/cazier-judiciar-online/persoana-juridica/': '2026-11-02',
+  '/servicii/cazier-judiciar-online/persoana-fizica/': '2026-12-07', // pagină informativă, fără comandă
+  '/servicii/cazier-judiciar-online/persoana-juridica/': '2026-12-07', // pagină informativă, fără comandă
   '/calculator/calculator-impozit-auto/': '2026-06-22',
   '/calculator/salariu/': '2026-09-09',
   '/calculator/amenda-circulatie/': '2026-06-22',
@@ -147,7 +147,7 @@ export const PATH_LAST_MODIFIED: Record<string, string> = {
   '/calculator/pensie-invaliditate/': '2026-06-22',
   '/calculator/jugar-stanjen-in-mp/': '2026-09-09',
   '/calculator/cat-pot-construi/': '2026-09-09',
-  '/calculator/valabilitate-documente/': '2026-09-09',
+  '/calculator/valabilitate-documente/': '2026-12-07',
   '/calculator/cost-cadastru-intabulare/': '2026-09-25',
   '/tools/verificare-rovinieta-online/': '2026-09-09',
   '/tools/verificare-firma-cui/': '2026-10-14',

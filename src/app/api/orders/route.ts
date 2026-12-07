@@ -1,3 +1,4 @@
+import { isServiceDiscontinued } from '@/lib/services/discontinued'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { z } from 'zod'
@@ -75,7 +76,7 @@ export async function POST(request: NextRequest) {
       .eq('is_active', true)
       .single()
 
-    if (serviceError || !service) {
+    if (serviceError || !service || isServiceDiscontinued(service.slug)) {
       return NextResponse.json(
         {
           success: false,

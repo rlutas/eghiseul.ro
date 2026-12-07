@@ -62,14 +62,14 @@ interface RelatedService {
 }
 
 const SVC = {
-  cazier: { slug: 'cazier-judiciar', href: '/servicii/cazier-judiciar-online/', label: 'Cazier judiciar online', desc: 'Eliberat rapid, 100% online — pentru angajare, licitații sau străinătate.' },
-  cazierAuto: { slug: 'cazier-auto', href: '/servicii/cazier-auto-online/', label: 'Cazier auto online', desc: 'Istoricul sancțiunilor rutiere, fără drum la poliție.' },
-  cazierFiscal: { slug: 'cazier-fiscal', href: '/servicii/cazier-fiscal-online/', label: 'Cazier fiscal online', desc: 'De la ANAF, necesar la înființare firmă sau licitații.' },
+  cazier: { slug: 'cazier-judiciar', href: '/servicii/cazier-judiciar-online/', label: 'Cazier judiciar: ghid', desc: 'Ce arată, cine îl eliberează și cât e valabil: pentru angajare, licitații sau străinătate.' },
+  cazierAuto: { slug: 'cazier-auto', href: '/servicii/cazier-auto-online/', label: 'Cazier auto: ghid', desc: 'Ce arată istoricul sancțiunilor rutiere și cum îl obții de la Poliție.' },
+  cazierFiscal: { slug: 'cazier-fiscal', href: '/servicii/cazier-fiscal-online/', label: 'Cazier fiscal: ghid', desc: 'Îl eliberează ANAF; cerut la înființare firmă sau licitații.' },
   extrasCF: { slug: 'extras-carte-funciara', href: '/servicii/extras-de-carte-funciara/', label: 'Extras de carte funciară online', desc: 'Automat, în câteva minute, 24/7 — fără cont ANCPI.' },
   constatator: { slug: 'certificat-constatator', href: '/servicii/certificat-constatator-online/', label: 'Certificat constatator online', desc: 'De la ONRC, doar cu CUI-ul firmei — eliberare instant, 24/7.' },
-  nastere: { slug: 'certificat-nastere', href: '/servicii/eliberare-certificat-de-nastere/', label: 'Certificat de naștere online', desc: 'Duplicat eliberat oficial, livrat oriunde.' },
-  casatorie: { slug: 'certificat-casatorie', href: '/servicii/eliberare-certificat-de-casatorie/', label: 'Certificat de căsătorie online', desc: 'Duplicat de la Starea Civilă — cerut la dosarul de pensie când numele diferă de cel din acte.' },
-  multilingvNastere: { slug: 'extras-multilingv-certificat-nastere', href: '/servicii/extras-multilingv-certificat-nastere/', label: 'Extras multilingv de naștere', desc: 'Fără traducere și fără apostilă în statele Convenției CIEC nr. 16, pentru dosare depuse în străinătate.' },
+  nastere: { slug: 'certificat-nastere', href: '/servicii/eliberare-certificat-de-nastere/', label: 'Certificat de naștere: ghid', desc: 'Cum ceri un duplicat de la starea civilă și ce acte îți trebuie.' },
+  casatorie: { slug: 'certificat-casatorie', href: '/servicii/eliberare-certificat-de-casatorie/', label: 'Certificat de căsătorie: ghid', desc: 'Duplicatul se cere de la starea civilă; cerut la dosarul de pensie când numele diferă de cel din acte.' },
+  multilingvNastere: { slug: 'extras-multilingv-certificat-nastere', href: '/servicii/extras-multilingv-certificat-nastere/', label: 'Extras multilingv de naștere: ghid', desc: 'Fără traducere și fără apostilă în statele Convenției CIEC nr. 16, pentru dosare depuse în străinătate.' },
   identificareImobil: { slug: 'identificare-imobil', href: '/servicii/identificare-imobil/', label: 'Identificare imobil', desc: 'Afli numărul de CF și cadastral când ai doar date vechi.' },
   copieCF: { slug: 'copie-carte-funciara', href: '/servicii/copie-carte-funciara/', label: 'Copie carte funciară', desc: 'Copia CF-ului vechi, cu istoricul înscrierilor.' },
   urbanism: { slug: 'certificat-urbanism-informare', href: '/servicii/certificat-urbanism-informare/', label: 'Certificat de urbanism pentru informare', desc: 'Afli ce se poate construi pe teren ÎNAINTE să cumperi — restricții, POT/CUT, interdicții.' },

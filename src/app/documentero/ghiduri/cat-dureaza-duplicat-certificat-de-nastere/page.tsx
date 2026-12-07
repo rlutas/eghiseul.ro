@@ -4,8 +4,7 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, FaqList, H2, InfoTable, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -15,9 +14,9 @@ const SLUG = 'cat-dureaza-duplicat-certificat-de-nastere';
 const PATH = `/ghiduri/${SLUG}/`;
 const TITLE = 'Cât durează duplicatul certificatului de naștere și se poate mai repede?';
 const DESCRIPTION =
-  'Legea dă două termene: pe loc sau până la 30 de zile. De ce depinde în care intri, ce primării au regim de urgență contra taxă și cât au durat, pe etape, comenzile noastre.';
+  'Legea dă două termene: pe loc sau până la 30 de zile. De ce depinde în care intri, ce primării au regim de urgență contra taxă și ce faci dacă au trecut 30 de zile.';
 const DATE_PUBLISHED = '2026-11-02';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 const IMAGE = '/images/documentero/avocat-ghiseu-stare-civila.webp';
 
 export const metadata = buildPageMetadata({
@@ -34,7 +33,6 @@ const TOC = [
   ['s2', 'De ce la unii durează o oră și la alții o lună'],
   ['s3', 'Calendarul, pe drumuri'],
   ['s4', 'Regimul de urgență'],
-  ['s5', 'Prin noi: unde se duc zilele'],
   ['s6', 'Dacă au trecut 30 de zile'],
   ['faq', 'Întrebări frecvente'],
   ['surse', 'Surse'],
@@ -57,8 +55,6 @@ const TOC = [
  *   https://primariatgfrumos.ro/wp-content/uploads/2023/01/Eliberare-la-cerere-a-certificatelor-de-nastere-1.pdf
  * - Orașul Târgu Ocna, HCL 137/23.12.2025, Anexa 3 lit. D: 40 lei, eliberare a doua zi,
  *   https://www.orasul-targuocna.ro/wp-content/uploads/2026/01/ANEXA-NR.3-Taxe-speciale-primarie.pdf
- * Cifrele noastre: PROCESSING_STATS (src/lib/documentero/content.ts), recalculate 02.11.2026 din orders +
- * order_history. Prețul și opțiunea de urgență: tabelele services / service_options (getServicePricing).
  */
 const FAQ = [
   {
@@ -103,22 +99,7 @@ function UL({ items }: { items: React.ReactNode[] }) {
   );
 }
 
-/** "19 zile" / "24 de zile": Romanian puts „de” after 20+ (and after 0 mod 100). */
-function zile(n: number): string {
-  const r = n % 100;
-  return `${n} ${r === 0 || r >= 20 ? 'de ' : ''}zile`;
-}
-
-/** 12.5 → "12,5"; 19 → "19". */
-function num(n: number): string {
-  return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
-}
-
-export default async function GhidCatDureazaPage() {
-  const p = await getServicePricing('certificat-nastere');
-  const urgent = p.options.find((o) => o.code === 'urgenta');
-  const stats = PROCESSING_STATS.byService['certificat-nastere'];
-  const ph = PROCESSING_STATS.phasesNastere;
+export default function GhidCatDureazaPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -150,9 +131,9 @@ export default async function GhidCatDureazaPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
-                <span className="text-[13px] text-d-muted">Publicat și actualizat {fmtDateRo(DATE_MODIFIED)}</span>
+                <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)} · actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
@@ -192,10 +173,9 @@ export default async function GhidCatDureazaPage() {
                 ['La ghișeu, regim de urgență', '3 ore până a doua zi', 'doar unde consiliul local a aprobat taxa'],
                 ['La consulat', 'programarea, apoi același termen', 'consulatele de carieră eliberează și ele certificate (art. 158)'],
                 ['Prin cineva cu procură', 'timpul procurii, apoi drumul de la ghișeu', 'din străinătate, procura are nevoie de apostilă și traducere'],
-                ['Prin documentero.ro', `jumătate în cel mult ${zile(stats.medianDays)}, 8 din 10 în cel mult ${zile(stats.p80Days)}`, 'de la plată până la livrare, cu curierul inclus'],
               ]}
             />
-            <P>Dacă poți merge tu, la o primărie fără coadă, cu un act deja validat, ghișeul e mai rapid decât orice serviciu. Spunem asta deschis. Un serviciu ca al nostru are rost când nu poți ajunge la ghișeu: ești în străinătate, ești internat, ai grijă de un copil mic, sau pur și simplu nu ai o zi liberă de pierdut. Pașii, dacă alegi procura, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
+            <P>Dacă poți merge tu, la o primărie fără coadă, cu un act deja validat, ghișeul e drumul cel mai rapid. Dacă nu poți ajunge la ghișeu (ești în străinătate, ești internat, ai grijă de un copil mic), depune în locul tău cineva cu procură sau un avocat cu împuternicire avocațială. Pașii, dacă alegi procura, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>.</P>
 
             <H id="s4">Regimul de urgență</H>
             <P>Urgența nu e prevăzută în legea stării civile. O introduce, sau nu, fiecare consiliu local, ca taxă locală. Certificatul în sine nu are taxă de stat; plătești doar viteza. Două exemple verificate în documentele publicate de primării:</P>
@@ -204,22 +184,6 @@ export default async function GhidCatDureazaPage() {
               <>Târgu Ocna (Bacău): 40 de lei pentru un nou certificat de stare civilă eliberat a doua zi după depunere, conform <Ext href="https://www.orasul-targuocna.ro/wp-content/uploads/2026/01/ANEXA-NR.3-Taxe-speciale-primarie.pdf">H.C.L. 137 din 23.12.2025, anexa 3</Ext>. Taxa nu se percepe la înlocuirea certificatelor de tip vechi.</>,
             ]} />
             <P>Cum afli dacă primăria ta are urgență: caută pe site-ul ei hotărârea anuală privind taxele locale, la capitolul „taxe speciale”, sau întreabă la ghișeul de stare civilă. Și ține minte că urgența grăbește tipărirea, nu validarea: dacă actul tău nu e încă în registrul electronic, cele 3 zile pentru validare rămân.</P>
-            <P>
-              {urgent
-                ? <>Prin noi, regimul de urgență costă {lei(urgent.price)} lei peste prețul duplicatului și îl alegi în formular.</>
-                : <>Noi nu vindem regim de urgență la duplicatul certificatului de naștere. Cererea se depune în regim obișnuit și nu promitem un termen pe care nu îl controlăm.</>}
-            </P>
-
-            <H id="s5">Prin noi: unde se duc zilele</H>
-            <P>Am luat cele {stats.done} comenzi de duplicat de naștere plătite de la {PROCESSING_STATS.since} și finalizate până la {fmtDateRo(PROCESSING_STATS.asOf)}, pe eghiseul.ro și documentero.ro, și le-am împărțit pe etape, după istoricul fiecărei comenzi:</P>
-            <UL items={[
-              <>Depunerea cererii la primărie: sub {ph.fileMaxDays} zi de la plată, la toate.</>,
-              <>De la depunere până când duplicatul pleacă spre tine (primăria îl eliberează, duplicatul e ridicat, scanat și predat curierului): între {ph.institutionMinDays} și {zile(ph.institutionMaxDays)}, cu mediana la {num(ph.institutionMedianDays)} zile.</>,
-              <>Restul e drumul la tine, în țară sau în străinătate, până la închiderea comenzii.</>,
-            ]} />
-            <P>Total: jumătate dintre comenzi au ajuns la client în cel mult {zile(stats.medianDays)} de la plată, 8 din 10 în cel mult {zile(stats.p80Days)}. Etapa care variază e cea de la primărie, exact unde intră actele vechi și verificările de mai sus. Sunt puține comenzi, deci luați cifrele ca ordin de mărime. Le recalculăm pe măsură ce cresc.</P>
-            <P>Ce primești pe parcurs: un mesaj la fiecare schimbare de stare și scanul pe email în ziua în care e ridicat duplicatul, înainte să plece originalul. Prețul e {lei(p.basePrice)} lei, preț final, cu TVA. Ce intră în el și ce opțiuni ai pentru străinătate e pe <A href="/certificat-de-nastere/">pagina duplicatului certificatului de naștere</A>. Dacă certificatul îți trebuie pentru o instituție dintr-un stat al Convenției CIEC nr. 16, verifică întâi dacă nu e suficient <A href="/extras-multilingv/">extrasul multilingv</A>; are același termen.</P>
-
             <H id="s6">Dacă au trecut 30 de zile</H>
             <P>Cererea ta are un număr. Normele cer ca fiecare cerere de certificat să fie înregistrată în registrul local de intrare-ieșire (art. 158 alin. 4). Cu numărul și data depunerii:</P>
             <UL items={[
@@ -240,7 +204,6 @@ export default async function GhidCatDureazaPage() {
               <li><Ext href="https://depabd.mai.gov.ro/">Direcția Generală pentru Evidența Persoanelor (DGEP)</Ext></li>
               <li><Ext href="https://primariatgfrumos.ro/wp-content/uploads/2023/01/Eliberare-la-cerere-a-certificatelor-de-nastere-1.pdf">Primăria Târgu Frumos: eliberarea la cerere a certificatelor de naștere</Ext></li>
               <li><Ext href="https://www.orasul-targuocna.ro/wp-content/uploads/2026/01/ANEXA-NR.3-Taxe-speciale-primarie.pdf">Orașul Târgu Ocna: H.C.L. 137/2025, anexa 3, taxe speciale 2026</Ext></li>
-              <li>Comenzile documentero.ro și eghiseul.ro, plătite de la {PROCESSING_STATS.since}, recalculate la {fmtDateRo(PROCESSING_STATS.asOf)}</li>
             </ul>
           </article>
 
@@ -252,12 +215,9 @@ export default async function GhidCatDureazaPage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Nu poți ajunge la ghișeu?</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și trimis prin curier</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
-              <span className="text-[13px] text-d-dark-muted">Jumătate din comenzi livrate în cel mult {zile(stats.medianDays)} de la plată.</span>
-              <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
-              <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Pe scurt</span>
+              <span className="text-[16px] font-bold leading-[1.35]">Pe loc dacă actul e validat electronic; altfel cel mult 30 de zile de la depunere.</span>
+              <Link href="/certificat-de-nastere/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre duplicatul certificatului de naștere</Link>
             </div>
           </aside>
         </Section>

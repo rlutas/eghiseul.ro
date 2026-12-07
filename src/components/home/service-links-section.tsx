@@ -12,20 +12,16 @@ import { formatLei, type PublicServiceFacts } from '@/lib/services/public-facts'
  * homepage is the brand hub; it points each topic to its page instead of
  * competing with it. Plain anchors, not a `<select>` (content-and-seo rule 5).
  *
- * Only services with a live dedicated page belong here. Rovinieta is left out
- * on purpose: it is an affiliate link, not our product.
+ * Only services with a live dedicated page that we still sell belong here.
+ * Rovinieta is left out on purpose: it is an affiliate link, not our product.
+ * The discontinued services (src/lib/services/discontinued.ts) are left out:
+ * their pages are informational guides, not services we obtain.
  */
 const SERVICE_LINKS: { slug: string; anchor: string; issuer: string }[] = [
-  { slug: 'cazier-judiciar', anchor: 'Cazier judiciar online', issuer: 'eliberat de Poliția Română' },
-  { slug: 'certificat-integritate', anchor: 'Certificat de integritate comportamentală', issuer: 'eliberat de Poliția Română' },
-  { slug: 'cazier-auto', anchor: 'Cazier auto online', issuer: 'eliberat de Poliția Română' },
-  { slug: 'cazier-fiscal', anchor: 'Cazier fiscal online', issuer: 'eliberat de ANAF' },
   { slug: 'extras-carte-funciara', anchor: 'Extras de carte funciară', issuer: 'eliberat de ANCPI (OCPI)' },
+  { slug: 'extras-plan-cadastral', anchor: 'Extras de plan cadastral', issuer: 'eliberat de ANCPI (OCPI)' },
+  { slug: 'identificare-imobil', anchor: 'Identificare imobil', issuer: 'pe baza evidențelor ANCPI (OCPI)' },
   { slug: 'certificat-constatator', anchor: 'Certificat constatator online', issuer: 'eliberat de Registrul Comerțului (ONRC)' },
-  { slug: 'certificat-nastere', anchor: 'Certificat de naștere', issuer: 'duplicat eliberat de starea civilă' },
-  { slug: 'certificat-casatorie', anchor: 'Certificat de căsătorie', issuer: 'duplicat eliberat de starea civilă' },
-  { slug: 'certificat-celibat', anchor: 'Certificat de celibat', issuer: 'eliberat de starea civilă' },
-  { slug: 'extras-multilingv-certificat-nastere', anchor: 'Extras multilingv de naștere', issuer: 'eliberat de starea civilă' },
 ];
 
 export function ServiceLinksSection({ facts }: { facts: PublicServiceFacts }) {

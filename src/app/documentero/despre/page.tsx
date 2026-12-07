@@ -4,18 +4,17 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, H2, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroBreadcrumb, documenteroOrganizationNode, documenteroWebsiteNode } from '@/lib/seo/documentero-schema';
-import { ORGANIZATION, SOCIAL_PROOF } from '@/lib/seo/constants';
 import { SITE_AUTHOR } from '@/lib/seo/author';
-import { BRANDS } from '@/lib/brand/brands';
-import { SUPPORT_HOURS_SHORT } from '@/config/contact';
+import { LEGAL_BASIS } from '@/lib/documentero/content';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
 const PATH = '/despre/';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
-  title: 'Despre noi: firma și cum lucrăm',
-  description: 'documentero.ro este brandul de stare civilă al eDigitalizare SRL (eghiseul.ro), Satu Mare. Completezi cererea online și semnezi împuternicirea pe telefon.',
+  title: 'Despre documentero.ro: ghid despre actele de stare civilă',
+  description:
+    'documentero.ro este un site informativ despre actele de stare civilă din România: duplicate, certificat de celibat, extrase multilingve. Ce găsești pe site și de unde vin informațiile.',
   path: PATH,
   noindex: !DOCUMENTERO_INDEXABLE,
 });
@@ -26,67 +25,51 @@ export default function DesprePage() {
     '@graph': [
       documenteroOrganizationNode(),
       documenteroWebsiteNode(),
-      documenteroBreadcrumb([{ name: 'Acasă', path: '/' }, { name: 'Despre noi', path: PATH }], PATH),
+      documenteroBreadcrumb([{ name: 'Acasă', path: '/' }, { name: 'Despre', path: PATH }], PATH),
     ],
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
-      <HeaderDocumentero />
+      <HeaderDocumentero active="/despre/" />
       <main id="main-content">
         <Section className="mt-12 grid items-center gap-10 lg:mt-20 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-6">
-            <Eyebrow>Despre noi</Eyebrow>
-            <h1 className="m-0 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">O firmă din Satu Mare și drumurile pe care nu le mai faci tu.</h1>
+            <Eyebrow>Despre site</Eyebrow>
+            <h1 className="m-0 text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">Un ghid despre actele de stare civilă, scris pe înțeles.</h1>
             <p className="m-0 text-[17px] leading-[1.6] text-d-muted sm:text-[18px]">
-              documentero.ro este brandul de stare civilă al {ORGANIZATION.legalName}, echipa din spatele{' '}
-              <a href={BRANDS.eghiseul.baseUrl} className="underline underline-offset-2">eghiseul.ro</a>. Din 2023 obținem acte de la instituțiile din România pentru oameni care nu pot sau nu vor să stea la ghișeu: peste {SOCIAL_PROOF.roundedDown} de recenzii pe Google, {SOCIAL_PROOF.ratingValue.toString().replace('.', ',')} din 5.
+              documentero.ro explică cum se obțin actele de stare civilă din România: cine le eliberează, cine le poate cere,
+              ce acte îți trebuie, cât durează și ce ți se cere când le folosești în altă țară. Nu este site al unei instituții
+              publice și nu eliberează acte.
             </p>
-            <div className="flex flex-wrap gap-6 pt-2">
-              {[
-                ['2023', 'anul de la care lucrăm'],
-                [`${SOCIAL_PROOF.ratingValue.toString().replace('.', ',')} / 5`, `peste ${SOCIAL_PROOF.roundedDown} de recenzii Google`],
-                // Real figure: paid civil-status orders on the new platform, DB count 20.09.2026 (44 since 07.07.2026). Update by hand.
-                ['40+', 'acte de stare civilă din iulie 2026'],
-              ].map(([a, b]) => (
-                <div key={a} className="flex flex-col gap-0.5"><span className="text-[30px] font-bold tracking-[-0.03em]">{a}</span><span className="text-[13px] text-d-muted">{b}</span></div>
-              ))}
-            </div>
           </div>
           <div className="lg:col-span-6">
-            {/* No team photo yet (Raul, 21.09): the real facts instead of a placeholder. */}
             <Card className="flex flex-col gap-4 rounded-3xl p-7 sm:p-8">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce obținem</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce găsești pe site</span>
               <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[16px]">
                 {[
-                  ['Duplicat certificat de naștere', '/certificat-de-nastere/'],
-                  ['Duplicat certificat de căsătorie, inclusiv cu mențiunea de divorț', '/certificat-de-casatorie/'],
-                  ['Certificat de celibat (adeverință privind statutul civil, Anexa 18)', '/certificat-de-celibat/'],
-                  ['Extras multilingv de naștere sau de căsătorie, pentru străinătate', '/extras-multilingv/'],
+                  ['Duplicatul certificatului de naștere', '/certificat-de-nastere/'],
+                  ['Duplicatul certificatului de căsătorie, inclusiv cu mențiunea de divorț', '/certificat-de-casatorie/'],
+                  ['Certificatul de celibat (adeverința privind statutul civil, Anexa 18)', '/certificat-de-celibat/'],
+                  ['Extrasul multilingv de naștere sau de căsătorie, pentru străinătate', '/extras-multilingv/'],
+                  ['Ghiduri pe situații: act pierdut, apostilă, procură din străinătate', '/ghiduri/'],
                 ].map(([t, h]) => (
                   <li key={h} className="border-t border-d-line pt-3 first:border-t-0 first:pt-0">
                     <Link href={h} className="font-semibold hover:text-d-acc">{t}</Link>
                   </li>
                 ))}
               </ul>
-              <span className="text-[14px] leading-[1.6] text-d-muted">Toate de la oficiile de stare civilă din România, cu împuternicire semnată pe telefon. Nu suntem instituție publică.</span>
             </Card>
           </div>
         </Section>
 
-        <Section className="mt-24 flex flex-col gap-3 lg:mt-32">
-          <Eyebrow>Cum se depune cererea</Eyebrow>
-          <H2 className="sm:text-[36px]">Cu împuternicire, semnată pe telefon</H2>
-          <p className="m-0 max-w-[760px] text-[16px] leading-[1.6] text-d-body">Cererea se depune la oficiul de stare civilă pe baza împuternicirii pe care o semnezi pe telefon, în formularul de comandă. Nu ai nevoie de notar și nici de programare.</p>
-        </Section>
-
         <Section className="mt-24 flex flex-col gap-7 lg:mt-32">
-          <H2 className="sm:text-[36px]">Cum lucrăm</H2>
+          <H2 className="sm:text-[36px]">De unde vin informațiile</H2>
           <div className="grid gap-5 md:grid-cols-3">
             {[
-              ['Spunem ce e realist', 'Termenul legal e 30 de zile. Nu promitem „3 zile” ca să vindem; te anunțăm la fiecare schimbare de stare.'],
-              ['Nu suntem instituție', 'Certificatul îl eliberează starea civilă. Îl poți cere și singur, gratuit, la ghișeu. La noi plătești cererea făcută corect, urmărirea ei și livrarea.'],
-              ['Datele tale stau la noi', 'Actul de identitate și semnătura se folosesc doar pentru cererea ta, se păstrează criptat și se șterg conform politicii de confidențialitate.'],
+              ['Legea și normele', `Regulile despre cine poate cere un act și unde se depune cererea vin din ${LEGAL_BASIS.long}.`],
+              ['Instituțiile', 'Actele de stare civilă le eliberează serviciile publice comunitare locale de evidență a persoanelor (S.P.C.L.E.P.), primăriile și, în străinătate, consulatele României.'],
+              ['Data actualizării', 'Fiecare pagină arată când a fost verificată ultima oară. Regulile se schimbă; instituția care eliberează actul are ultimul cuvânt.'],
             ].map(([t, d]) => (
               <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">
                 <span className="text-[19px] font-bold">{t}</span>
@@ -94,13 +77,6 @@ export default function DesprePage() {
               </Card>
             ))}
           </div>
-          <p className="m-0 max-w-[900px] text-[16px] leading-[1.7] text-d-body">
-            Ce obținem: <Link href="/certificat-de-nastere/" className="font-semibold underline underline-offset-2 hover:text-d-acc">duplicatul certificatului de naștere</Link>,{' '}
-            <Link href="/certificat-de-casatorie/" className="font-semibold underline underline-offset-2 hover:text-d-acc">duplicatul certificatului de căsătorie</Link>,{' '}
-            <Link href="/certificat-de-celibat/" className="font-semibold underline underline-offset-2 hover:text-d-acc">certificatul de celibat</Link> și{' '}
-            <Link href="/extras-multilingv/" className="font-semibold underline underline-offset-2 hover:text-d-acc">extrasele multilingve</Link> pentru străinătate. Procedurile, explicate pe înțeles, sunt în{' '}
-            <Link href="/ghiduri/" className="font-semibold underline underline-offset-2 hover:text-d-acc">ghiduri</Link>.
-          </p>
         </Section>
 
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -112,25 +88,12 @@ export default function DesprePage() {
             <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={96} height={96} className="h-24 w-24 rounded-full object-cover" />
             <div className="flex flex-col gap-1.5">
               <span className="text-[22px] font-bold tracking-[-0.02em]">{SITE_AUTHOR.name}</span>
-              <span className="text-[14px] text-d-muted">fondator eghiseul.ro și documentero.ro · {SITE_AUTHOR.credential}</span>
+              <span className="text-[14px] text-d-muted">{SITE_AUTHOR.credential}</span>
               <div className="flex gap-4 pt-1 text-[14px] font-semibold text-d-acc">
                 <a href={SITE_AUTHOR.url} className="hover:underline">pagina de autor</a>
                 {SITE_AUTHOR.linkedin && <a href={SITE_AUTHOR.linkedin} target="_blank" rel="noopener" className="hover:underline">LinkedIn</a>}
               </div>
             </div>
-          </Card>
-        </Section>
-
-        <Section className="mt-24 grid gap-5 lg:mt-32 md:grid-cols-2">
-          <Card className="flex flex-col gap-2.5 rounded-2xl p-7">
-            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Firma</span>
-            <span className="text-[20px] font-bold">{ORGANIZATION.legalName}</span>
-            <span className="text-[15px] leading-[1.6] text-d-muted">CUI {ORGANIZATION.cui} · Reg. Com. {ORGANIZATION.regCom}<br />Sediul social: {ORGANIZATION.address.street}, {ORGANIZATION.address.locality}, {ORGANIZATION.address.region}</span>
-          </Card>
-          <Card className="flex flex-col gap-2.5 rounded-2xl p-7">
-            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Biroul</span>
-            <span className="text-[20px] font-bold">{ORGANIZATION.office.locality}</span>
-            <span className="text-[15px] leading-[1.6] text-d-muted">{ORGANIZATION.office.street}, {ORGANIZATION.office.locality}<br />{SUPPORT_HOURS_SHORT} · {BRANDS.documentero.phoneDisplay} · <Link href="/contact/" className="underline">{BRANDS.documentero.contactEmail}</Link></span>
           </Card>
         </Section>
       </main>

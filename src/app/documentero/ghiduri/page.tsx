@@ -11,7 +11,7 @@ const PATH = '/ghiduri/';
 export const metadata = buildPageMetadata({
   brand: 'documentero',
   title: 'Ghiduri de stare civilă: naștere, căsătorie, celibat, diaspora',
-  description: 'Ce se întâmplă de fapt la ghișeul de stare civilă: duplicat, certificat pierdut, model vechi, apostilă, extras multilingv. Scrise de cei care depun dosarele.',
+  description: 'Ce se întâmplă de fapt la ghișeul de stare civilă: duplicat, certificat pierdut, model vechi, apostilă, extras multilingv, procură din străinătate.',
   path: PATH,
   noindex: !DOCUMENTERO_INDEXABLE,
 });
@@ -32,7 +32,7 @@ export default function GhiduriPage() {
             <Link href="/" className="hover:text-d-ink">Acasă</Link><span>/</span><span className="text-d-ink">Ghiduri</span>
           </nav>
           <h1 className="m-0 max-w-[900px] text-[36px] font-bold leading-[1.02] tracking-[-0.035em] sm:text-[56px]">
-            Ghiduri de stare civilă, scrise de oamenii care depun dosarele.
+            Ghiduri de stare civilă, pe situații reale.
           </h1>
           <p className="m-0 max-w-[680px] text-[17px] leading-[1.55] text-d-muted sm:text-[18px]">
             Fără copy-paste din legi. Ce se întâmplă de fapt la ghișeu, cât durează, ce te împiedică. Actualizate când se schimbă procedura.
@@ -54,26 +54,17 @@ export default function GhiduriPage() {
         <Section className="mt-20">
           <Card className="flex flex-col gap-3 p-7 lg:p-10">
             <p className="m-0 max-w-[900px] text-[17px] leading-[1.7] text-d-body">
-              Ghidurile explică procedura; actul îl obținem noi, dacă vrei. Pentru fiecare există o pagină cu prețul, actele necesare și termenul real:{' '}
+              Ghidurile explică procedura pe situații. Pentru fiecare act există și o pagină cu actele necesare, cine îl poate cere și termenul legal:{' '}
               <Link href="/certificat-de-nastere/" className="font-semibold underline underline-offset-2 hover:text-d-acc">duplicat certificat de naștere</Link>,{' '}
               <Link href="/certificat-de-casatorie/" className="font-semibold underline underline-offset-2 hover:text-d-acc">duplicat certificat de căsătorie</Link>,{' '}
               <Link href="/certificat-de-celibat/" className="font-semibold underline underline-offset-2 hover:text-d-acc">certificat de celibat</Link>{' '}
               și{' '}
-              <Link href="/extras-multilingv/" className="font-semibold underline underline-offset-2 hover:text-d-acc">extras multilingv de naștere sau de căsătorie</Link>. Cine suntem și cine depune cererile:{' '}
-              <Link href="/despre/" className="font-semibold underline underline-offset-2 hover:text-d-acc">despre noi</Link>.
+              <Link href="/extras-multilingv/" className="font-semibold underline underline-offset-2 hover:text-d-acc">extras multilingv de naștere sau de căsătorie</Link>. De unde vin informațiile:{' '}
+              <Link href="/despre/" className="font-semibold underline underline-offset-2 hover:text-d-acc">despre site</Link>.
             </p>
           </Card>
         </Section>
 
-        <Section className="mt-10">
-          <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-d-ink p-8 text-d-bg sm:p-10">
-            <div className="flex flex-col gap-2">
-              <span className="text-[26px] font-bold tracking-[-0.03em] sm:text-[28px]">Nu găsești cazul tău?</span>
-              <span className="text-[16px] text-d-dark-muted">Scrie-ne pe WhatsApp cu ce ți se cere și de unde. Răspundem în orele de program.</span>
-            </div>
-            <Link href="/contact/" className="inline-flex h-[52px] shrink-0 items-center rounded-xl bg-d-acc px-6 text-[16px] font-bold text-d-ink hover:opacity-90">Întreabă-ne</Link>
-          </div>
-        </Section>
       </main>
     </>
   );

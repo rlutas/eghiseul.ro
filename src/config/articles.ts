@@ -172,20 +172,20 @@ export const ARTICLES: ArticleMeta[] = [
     title: 'Schimbare Certificat de Naștere Vechi cu Unul Nou',
     excerpt: 'Când trebuie schimbat cu modelul actual, ce acte îți trebuie și cum obții duplicatul online.',
     category: 'Stare civilă',
-    image: '/og/services/certificat-nastere.png',
+    image: '/og/ghid-informativ.png',
   },
   {
     slug: 'acte-necesare-certificat-de-nastere',
     title: 'Certificatul de Naștere: Ghid Complet pe Situații',
     excerpt: 'Înregistrarea nou-născutului și ce se întâmplă după termen, exemplar nou după pierdere, copilul născut în străinătate și unde ți se cere certificatul. Cu articolele din Legea 119/1996 și HG 255/2024.',
     category: 'Stare civilă',
-    image: '/og/services/certificat-nastere.png',
+    image: '/og/ghid-informativ.png',
   },
   {
     slug: 'acte-necesare-casatorie',
     title: 'Acte Necesare Căsătorie: Dosarul, Termenele și Certificatul',
     excerpt: 'Dosarul de căsătorie (certificatul medical e valabil 30 de zile, nu 14), cum curg cele 10 zile de publicare, martorii, minorii, soțul străin. Plus duplicatul și transcrierea unei căsătorii din străinătate.',
     category: 'Stare civilă',
-    image: '/og/services/certificat-casatorie.png',
+    image: '/og/ghid-informativ.png',
   },
 ];

@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { CazierFiscalGuide } from '@/components/cazierfiscal/guide';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { cazierFiscalArticleGraph } from '@/lib/seo/cazierfiscal-schema';
-import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
-
-export const revalidate = 3600;
 
 const PATH = '/ghiduri/cazier-fiscal-din-strainatate/';
 const PUBLISHED = '2026-11-10';
-const UPDATED = '2026-11-11';
+const UPDATED = '2026-12-07';
 const TITLE = 'Cazier fiscal din străinătate: cum îl obții fără să vii în țară';
 const DESCRIPTION =
   'Ești plecat din România și îți trebuie cazierul fiscal? Variantele: SPV, împuternicit sau avocat. Ce faci cu valabilitatea de 30 de zile, traducerea și apostila.';
@@ -23,10 +20,7 @@ const SOURCES = [
   ['ANAF: înregistrarea în Spațiul Privat Virtual', 'https://www.anaf.ro/anaf/internet/ANAF/servicii_online/inregistrare_utilizatori'],
 ] as const;
 
-export default async function Page() {
-  const p = await getServicePricing('cazier-fiscal');
-  const traducere = optionPrice(p, 'traducere', 178.5);
-  const apostila = optionPrice(p, 'apostila_haga', 198);
+export default function Page() {
   const graph = cazierFiscalArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -45,7 +39,6 @@ export default async function Page() {
       updated={UPDATED}
       graph={graph}
       sources={SOURCES}
-      price={lei(p.basePrice)}
       summary={[
         <>Cu cont SPV, ceri cazierul fiscal online, de oriunde, gratuit.</>,
         <>Fără cont SPV, cererea o poate depune un împuternicit (OG 39/2015, art. 9 alin. 1), inclusiv un avocat cu împuternicire avocațială.</>,
@@ -61,7 +54,6 @@ export default async function Page() {
         ['esti-cetatean-strain', 'Ești cetățean străin?'],
       ]}
       readMinutes={3}
-      orderLead="Semnezi împuternicirea pe telefon, de oriunde ai fi. Cererea se depune la ANAF pe baza ei, tu primești certificatul scanat pe email, iar originalul ți-l trimitem prin curier, și în străinătate."
     >
       <h2 id="din-spv">Varianta 1: din SPV, dacă ai cont</h2>
       <p>
@@ -82,9 +74,8 @@ export default async function Page() {
         alin. 8).
       </p>
       <p>
-        La noi, semnezi pe telefon împuternicirea, cererea se depune pe baza ei, iar
-        certificatul ți-l trimitem scanat pe email și, dacă vrei, originalul prin curier. Costă {lei(p.basePrice)} lei
-        și durează 1–3 zile lucrătoare. Detalii pe <Link href="/">pagina de comandă a cazierului fiscal online</Link>.
+        Împuternicitul poate fi o rudă sau un prieten din țară, cu procură, ori un avocat. Toate variantele, pe scurt:{' '}
+        <Link href="/">cazier fiscal online</Link>.
       </p>
 
       <h2 id="valabilitate-30-zile">Atenție la cele 30 de zile</h2>
@@ -100,10 +91,6 @@ export default async function Page() {
         de la Haga se folosește pentru statele care au aderat la Convenția de la Haga; pe certificatul de cazier
         fiscal, care e act administrativ, o aplică Instituția Prefectului, pe originalul pe hârtie. Ce anume îți
         trebuie îți spune instituția care cere documentul; întreab-o înainte.
-      </p>
-      <p>
-        Le poți adăuga direct în comanda noastră: traducere autorizată, {lei(traducere)} lei, și apostila de la Haga,
-        {' '}{lei(apostila)} lei. Totalul îl vezi înainte de plată.
       </p>
 
       <h2 id="cazier-fiscal-in-engleza">Cazier fiscal în engleză</h2>
@@ -123,7 +110,7 @@ export default async function Page() {
       <p>
         Tot la Registrul Comerțului, certificatul nu se mai depune nici de către români: ONRC primește datele din
         cazierul fiscal direct de la ANAF, electronic (art. 8 alin. 2). Întreabă instituția care ți-l cere înainte
-        să comanzi.
+        să-l soliciți.
       </p>
     </CazierFiscalGuide>
   );

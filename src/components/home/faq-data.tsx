@@ -28,47 +28,25 @@ function inTerm(facts: PublicServiceFacts, slug: string): string {
 }
 
 export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqItem[] {
-  const cazierTerm = facts['cazier-judiciar']?.term;
-  const cazierUrgent = facts['cazier-judiciar']?.urgentTerm;
-  const cazierSentence = cazierTerm
-    ? `Cazierul judiciar online îl obținem în ${cazierTerm} de la plată${cazierUrgent ? `, sau în ${cazierUrgent} cu procesare urgentă` : ''}.`
-    : 'Termenul cazierului judiciar online e afișat pe pagina serviciului.';
+  // Discontinued services (src/lib/services/discontinued.ts) have no FAQ here:
+  // the homepage FAQ talks about what eGhișeul.ro obtains, and their pages
+  // carry their own informational FAQ.
   const cfTerm = facts['extras-carte-funciara']?.term;
   const constatatorTerm = facts['certificat-constatator']?.term;
   return [
   {
-    question: 'Cât durează obținerea unui cazier judiciar online?',
-    answer: (
-      <>
-        <p>{cazierTerm ? (
-          <><Link href="/servicii/cazier-judiciar-online/" className={A}><strong>Cazierul judiciar online</strong></Link> îl obținem în {cazierTerm} de la plată{cazierUrgent ? `, sau în ${cazierUrgent} cu procesare urgentă` : ''}.</>
-        ) : cazierSentence} Pașii:</p>
-        <ul>
-          <li>Completezi formularul online (2 minute)</li>
-          <li>Efectuezi plata securizată</li>
-          <li>Cererea se depune la ghișeul de cazier, iar poliția eliberează certificatul</li>
-          <li>Primești scanul pe email, iar originalul prin curier, dacă l-ai ales</li>
-        </ul>
-        <p>Livrăm în România și internațional, inclusiv în UE, SUA, Canada și alte țări.</p>
-      </>
-    ),
-    plain: `${cazierSentence} Completezi formularul online și plătești securizat; cererea se depune la ghișeul de cazier, iar poliția eliberează certificatul. Primești scanul pe email, iar originalul prin curier, dacă l-ai ales. Livrăm în România și internațional.`,
-  },
-  {
     question: 'Pot obține documente dacă sunt în străinătate?',
     answer: (
       <>
-        <p><strong>Da, absolut!</strong> Serviciile noastre sunt create special pentru românii din diaspora. Poți obține:</p>
+        <p><strong>Da.</strong> Formularul se completează online, de oriunde. Poți obține:</p>
         <ul>
-          <li>Cazier judiciar, cazier fiscal, cazier auto</li>
-          <li>Certificate de naștere, căsătorie, celibat</li>
-          <li><Link href="/servicii/extras-multilingv-certificat-nastere/" className={A}>Extras multilingv</Link> pentru acte de stare civilă</li>
-          <li>Extras carte funciară, certificat constatator</li>
+          <li><Link href="/servicii/extras-de-carte-funciara/" className={A}>Extras de carte funciară</Link>, extras de plan cadastral, identificare imobil</li>
+          <li><Link href="/servicii/certificat-constatator-online/" className={A}>Certificat constatator</Link> de la Registrul Comerțului</li>
         </ul>
-        <p>Documentele pe hârtie ajung prin curier internațional, iar extrasul de carte funciară și certificatul constatator vin pe email.</p>
+        <p>Extrasul de carte funciară și certificatul constatator vin pe email.</p>
       </>
     ),
-    plain: 'Da, serviciile noastre sunt create special pentru românii din diaspora. Poți obține cazier judiciar, cazier fiscal, cazier auto, certificate de naștere, căsătorie, celibat, extras carte funciară și certificat constatator. Documentele pe hârtie ajung prin curier internațional, iar extrasul de carte funciară și certificatul constatator vin pe email.',
+    plain: 'Da. Formularul se completează online, de oriunde. Poți obține extras de carte funciară, extras de plan cadastral, identificare imobil și certificat constatator de la Registrul Comerțului. Extrasul de carte funciară și certificatul constatator vin pe email.',
   },
   {
     question: 'Documentele obținute prin eGhișeul sunt valabile?',
@@ -76,14 +54,12 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
       <>
         <p><strong>Da.</strong> Documentele le eliberează instituțiile competente ale statului român:</p>
         <ul>
-          <li>Cazierul judiciar — de la Inspectoratul General al Poliției Române</li>
-          <li>Certificatele de stare civilă — de la primăriile competente</li>
-          <li>Cazierul fiscal — de la ANAF</li>
-          <li>Extrasul CF — de la ANCPI</li>
+          <li>Extrasul CF și extrasul de plan cadastral — de la ANCPI</li>
+          <li>Certificatul constatator — de la Registrul Comerțului (ONRC)</li>
         </ul>
       </>
     ),
-    plain: 'Da. Documentele le eliberează instituțiile competente ale statului român: cazierul judiciar de la Poliția Română, certificatele de stare civilă de la primării, cazierul fiscal de la ANAF, extrasul CF de la ANCPI.',
+    plain: 'Da. Documentele le eliberează instituțiile competente ale statului român: extrasul CF și extrasul de plan cadastral de la ANCPI, certificatul constatator de la Registrul Comerțului (ONRC).',
   },
   {
     question: 'Ce metode de plată acceptați?',
@@ -103,13 +79,11 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
     question: 'Cum funcționează livrarea documentelor?',
     answer: (
       <>
-        <p>Avem două tipuri de livrare, în funcție de document.</p>
-        <p><strong>Pe hârtie, prin curier:</strong> cazier judiciar, cazier fiscal, cazier auto, certificate de naștere/căsătorie/celibat, extras multilingv. La caziere primești și scanul pe email.</p>
         <p><strong>Pe email:</strong> extras de carte funciară{inTerm(facts, 'extras-carte-funciara')}, certificat constatator ONRC{inTerm(facts, 'certificat-constatator')}.</p>
         <p>Termenul fiecărui document e cel afișat pe pagina serviciului. Pentru livrările prin curier primești notificare și tracking.</p>
       </>
     ),
-    plain: `Avem două tipuri de livrare: pe hârtie, prin curier, pentru cazier judiciar, cazier fiscal, cazier auto și certificate de stare civilă; și pe email pentru extras de carte funciară${inTerm(facts, 'extras-carte-funciara')} și certificat constatator ONRC${inTerm(facts, 'certificat-constatator')}. Termenul fiecărui document e cel afișat pe pagina serviciului.`,
+    plain: `Pe email: extras de carte funciară${inTerm(facts, 'extras-carte-funciara')}, certificat constatator ONRC${inTerm(facts, 'certificat-constatator')}. Termenul fiecărui document e cel afișat pe pagina serviciului.`,
   },
   {
     question: 'Ce fac dacă am nevoie de traducere legalizată?',
@@ -127,51 +101,6 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
     plain: 'Oferim traducere legalizată în engleză, germană, franceză, spaniolă și alte limbi, plus apostilare pentru recunoaștere internațională și supralegalizare pentru țările care nu sunt parte la Convenția de la Haga.',
   },
   {
-    question: 'Cât timp este valabil certificatul de cazier judiciar?',
-    answer: (
-      <>
-        <p><strong>Certificatul de cazier judiciar</strong> este valabil <strong>6 luni</strong> de la data eliberării — valabilitatea standard pentru:</p>
-        <ul>
-          <li>Angajare în România sau străinătate</li>
-          <li>Emigrare sau obținere viză</li>
-          <li>Participare la licitații publice</li>
-          <li>Obținere permis port-armă sau alte autorizații</li>
-        </ul>
-        <p>Pentru scopuri specifice, verifică cerințele instituției solicitante — unele pot cere un document mai recent de 30 sau 90 de zile.</p>
-      </>
-    ),
-    plain: 'Certificatul de cazier judiciar este valabil 6 luni de la data eliberării — valabilitatea standard pentru angajare, emigrare, licitații publice sau obținere autorizații. Pentru scopuri specifice, verifică cerințele instituției solicitante.',
-  },
-  {
-    question: 'Este valabil cazierul judiciar românesc în străinătate?',
-    answer: (
-      <>
-        <p><strong>Da!</strong> Cazierul judiciar din România este recunoscut internațional:</p>
-        <ul>
-          <li><strong>În UE</strong> — recunoscut automat conform Regulamentului 2016/1191</li>
-          <li><strong>Țări membre Convenția de la Haga</strong> — cu apostilă</li>
-          <li><strong>Alte țări</strong> — cu supralegalizare și traducere autorizată</li>
-        </ul>
-        <p>Pentru documente destinate străinătății oferim și <Link href="/servicii/extras-multilingv-certificat-nastere/" className={A}>extras multilingv</Link>, care elimină nevoia de traducere în statele Convenției CIEC nr. 16 (între care Italia, Spania, Germania și Franța).</p>
-      </>
-    ),
-    plain: 'Da, cazierul judiciar din România este recunoscut internațional. În UE este recunoscut automat conform Regulamentului 2016/1191. Pentru țările membre Convenția de la Haga este necesar cu apostilă, iar pentru alte țări cu supralegalizare și traducere autorizată.',
-  },
-  {
-    question: 'Care este diferența dintre cazier judiciar și certificat de integritate?',
-    answer: (
-      <>
-        <p>Sunt două documente diferite, fiecare cu scopul său:</p>
-        <ul>
-          <li><strong><Link href="/servicii/cazier-judiciar-online/" className={A}>Cazierul judiciar</Link></strong> — atestă lipsa antecedentelor penale; necesar pentru angajare, emigrare, vize.</li>
-          <li><strong><Link href="/servicii/certificat-de-integritate-comportamentala/" className={A}>Certificatul de integritate comportamentală</Link></strong> — conține informații extinse, obligatoriu pentru lucrul cu minori, în educație, sănătate sau pază.</li>
-        </ul>
-        <p>Dacă nu ești sigur care document îți trebuie, contactează-ne și te ajutăm să alegi corect.</p>
-      </>
-    ),
-    plain: 'Cazierul judiciar atestă lipsa antecedentelor penale și este necesar pentru angajare, emigrare sau vize. Certificatul de integritate comportamentală conține informații extinse și este obligatoriu pentru lucrul cu minori, în educație, sănătate sau pază.',
-  },
-  {
     question: 'Ce este extrasul de carte funciară și când am nevoie de el?',
     answer: (
       <>
@@ -187,38 +116,6 @@ export function buildHomepageFaqItems(facts: PublicServiceFacts): HomepageFaqIte
       </>
     ),
     plain: `Extrasul de carte funciară este documentul de la ANCPI care arată situația juridică a unui imobil. Este necesar pentru vânzare sau cumpărare proprietate, credit ipotecar, verificare sarcini și ipoteci, moșteniri sau autorizații de construire.${cfTerm ? ` Îl primești în format digital pe email, în ${cfTerm}.` : ''}`,
-  },
-  {
-    question: 'Ce este cazierul fiscal și cine are nevoie de el?',
-    answer: (
-      <>
-        <p><strong><Link href="/servicii/cazier-fiscal-online/" className={A}>Cazierul fiscal</Link></strong> este emis de ANAF și arată dacă ai fapte sancționate de legile fiscale, contabile sau vamale înscrise pe numele tău. Datoriile la stat nu apar în el (pentru ele există certificatul de atestare fiscală). Este cerut pentru:</p>
-        <ul>
-          <li>Participare la licitații publice</li>
-          <li>Obținere licențe și autorizații</li>
-          <li>Înființare firmă sau numire administrator</li>
-          <li>Accesare fonduri europene</li>
-          <li>Contracte cu instituții publice</li>
-        </ul>
-        <p>Poate fi solicitat atât de persoane fizice, cât și de persoane juridice (firme).</p>
-      </>
-    ),
-    plain: 'Cazierul fiscal este emis de ANAF și arată dacă ai fapte sancționate de legile fiscale, contabile sau vamale înscrise pe numele tău; datoriile la stat nu apar în el. Este cerut pentru licitații publice, obținere licențe și autorizații, înființare firmă, accesare fonduri europene sau contracte cu instituții publice.',
-  },
-  {
-    question: 'Pentru ce am nevoie de certificat de celibat?',
-    answer: (
-      <>
-        <p><strong><Link href="/servicii/eliberare-certificat-de-celibat/" className={A}>Certificatul de celibat</Link></strong> (sau de capacitate matrimonială) atestă că ești liber de căsătorie. Este obligatoriu pentru:</p>
-        <ul>
-          <li>Căsătorie în străinătate</li>
-          <li>Căsătorie cu cetățean străin în România</li>
-          <li>Dovada stării civile pentru emigrare</li>
-        </ul>
-        <p>Se eliberează de primăria unde ai locul nașterii înregistrat. Îl poți obține rapid prin eGhișeul, cu livrare în România sau internațional.</p>
-      </>
-    ),
-    plain: 'Certificatul de celibat (capacitate matrimonială) atestă că ești liber de căsătorie. Este obligatoriu pentru căsătorie în străinătate, căsătorie cu cetățean străin în România sau ca dovadă a stării civile pentru emigrare.',
   },
   {
     question: 'Ce documente sunt necesare pentru a solicita documente online?',

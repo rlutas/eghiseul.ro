@@ -306,8 +306,8 @@ export default function VerificareRovinietaPage() {
             </h2>
             <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { href: '/servicii/cazier-auto-online/', label: 'Cazier auto online', desc: 'Istoricul sancțiunilor rutiere, fără drum la poliție.' },
-                { href: '/servicii/cazier-judiciar-online/', label: 'Cazier judiciar online', desc: 'Pentru angajare, permis sau străinătate — 100% online.' },
+                { href: '/servicii/cazier-auto-online/', label: 'Cazier auto', desc: 'Ce arată istoricul sancțiunilor rutiere și cine îl eliberează.' },
+                { href: '/servicii/cazier-judiciar-online/', label: 'Cazier judiciar', desc: 'Pentru angajare, permis sau străinătate: ce arată și cât e valabil.' },
                 { href: '/calculator/calculator-impozit-auto/', label: 'Calculator impozit auto', desc: 'Afli în câteva secunde cât plătești pe mașină în 2026.' },
               ].map((s) => (
                 <Link

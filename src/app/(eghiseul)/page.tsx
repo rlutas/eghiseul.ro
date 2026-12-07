@@ -12,6 +12,34 @@ import { FinalCTASection } from '@/components/home/final-cta-section';
 import { Footer } from '@/components/home/footer';
 import { buildHomepageGraph } from '@/lib/seo/homepage-schema';
 import { getPublicServiceFacts } from '@/lib/services/public-facts';
+import type { Metadata } from 'next';
+
+// The root layout's default description still lists caziere and stare civilă
+// (src/app/layout.tsx, shared). The homepage overrides description, OG and
+// Twitter with the services eGhișeul.ro still obtains; title and canonical
+// stay the layout's.
+const HOME_TITLE = 'eGhișeul.ro — Servicii de obținere a documentelor, fără ghișeu';
+const HOME_DESCRIPTION =
+  'Obținem extras de carte funciară, extras de plan cadastral și alte acte cadastrale, plus certificatul constatator ONRC, fără să mergi la ghișeu.';
+
+export const metadata: Metadata = {
+  description: HOME_DESCRIPTION,
+  openGraph: {
+    type: 'website',
+    locale: 'ro_RO',
+    url: 'https://eghiseul.ro/',
+    siteName: 'eGhiseul.ro',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: '/og/default.png', width: 1200, height: 630, alt: 'eGhiseul.ro — documente online' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ['/og/default.png'],
+  },
+};
 
 // Prețul și termenul vin din tabela `services` (aceeași sursă ca paginile de
 // serviciu); o schimbare din admin ajunge aici în cel mult o oră. Pagina rămâne
@@ -19,18 +47,10 @@ import { getPublicServiceFacts } from '@/lib/services/public-facts';
 export const revalidate = 3600;
 
 const HOMEPAGE_SERVICE_SLUGS = [
-  'cazier-judiciar',
-  'cazier-judiciar-persoana-juridica',
-  'cazier-fiscal',
-  'cazier-auto',
-  'certificat-integritate',
   'extras-carte-funciara',
+  'extras-plan-cadastral',
+  'identificare-imobil',
   'certificat-constatator',
-  'certificat-nastere',
-  'certificat-casatorie',
-  'certificat-celibat',
-  'extras-multilingv-certificat-nastere',
-  'extras-multilingv-certificat-casatorie',
 ];
 
 export default async function HomePage() {

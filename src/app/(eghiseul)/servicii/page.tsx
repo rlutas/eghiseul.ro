@@ -7,6 +7,7 @@ import type { Service } from '@/types/services';
 import { serviceUrl } from '@/lib/seo/constants';
 import { ServicesFilter } from '@/components/servicii/services-filter';
 import { ProfileReadinessBanner } from '@/components/servicii/profile-readiness-banner';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 // Cazier Judiciar PF/PJ are surfaced via the hub page, not as separate cards.
 const HIDDEN_FROM_INDEX = new Set([
@@ -17,14 +18,14 @@ const HIDDEN_FROM_INDEX = new Set([
 export const metadata: Metadata = {
   title: 'Servicii | Documente online pentru România',
   description:
-    'Catalogul complet al serviciilor eGhișeul.ro: cazier judiciar, cazier fiscal, certificat constatator, extras carte funciară, acte cadastrale, rovinietă și altele. 100% online.',
+    'Catalogul serviciilor eGhișeul.ro: extras de carte funciară, acte cadastrale, certificat constatator, rovinietă și altele. 100% online.',
   // `keywords` scos (09.09.2026): Google îl ignoră de ~15 ani, iar la noi era
   // IDENTIC pe 231 din 233 de pagini — inclusiv pe /gdpr/ și pe calculatoare.
   // Ca semnal nu valora nimic; ca amprentă era semnătura de generare la scară.
   openGraph: {
     title: 'Servicii | Documente online',
     description:
-      'Servicii digitale pentru documente din România: caziere, stare civilă, acte cadastrale, firme. Comandă online, livrare rapidă.',
+      'Servicii digitale pentru documente din România: carte funciară, acte cadastrale, firme. Comandă online, livrare rapidă.',
     type: 'website',
     url: 'https://eghiseul.ro/servicii',
     siteName: 'eGhiseul.ro',
@@ -54,8 +55,10 @@ async function getActiveServices(): Promise<Service[]> {
 }
 
 export default async function ServiciiPage() {
+  // Discontinued services (src/lib/services/discontinued.ts) keep their
+  // informational pages but are not in the catalogue, the count or the ItemList.
   const services = (await getActiveServices()).filter(
-    (s) => !HIDDEN_FROM_INDEX.has(s.slug)
+    (s) => !HIDDEN_FROM_INDEX.has(s.slug) && !isServiceDiscontinued(s.slug)
   );
 
   return (
@@ -114,7 +117,7 @@ export default async function ServiciiPage() {
               </h1>
 
               <p className="text-lg sm:text-xl text-white/85 leading-relaxed mb-8">
-                {services.length} de servicii digitale pentru documente din România — caziere, stare civilă, acte cadastrale și firme. Comandă online, semnezi electronic, primești documentul acasă.
+                {services.length} de servicii digitale pentru documente din România — carte funciară, acte cadastrale și firme. Comandă online, semnezi electronic, primești documentul acasă.
               </p>
 
               <div className="flex flex-wrap justify-center gap-4">
@@ -142,7 +145,7 @@ export default async function ServiciiPage() {
             {services.length === 0 ? (
               <div className="text-center py-16">
                 <p className="text-neutral-600 text-lg">
-                  Momentan nu avem servicii active. Te rugăm să revii în curând.
+                  Catalogul nu are servicii de afișat.
                 </p>
               </div>
             ) : (

@@ -58,7 +58,8 @@ export default async function OrderLayout({ children }: { children: React.ReactN
       {brand.id !== 'constatator' && <BlackFridayBar belowFixedHeader={!isSatellite} />}
       {children}
       {!isSatellite && <WhatsAppFloat />}
-      <CookieConsent />
+      {/* documentero and cazierfiscal are informational (12.2026): no analytics, no banner. */}
+      {brand.id !== 'documentero' && brand.id !== 'cazierfiscal' && <CookieConsent />}
     </>
   );
   return (

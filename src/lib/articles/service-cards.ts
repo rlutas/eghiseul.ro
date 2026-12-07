@@ -2,6 +2,7 @@ import { createPublicClient } from '@/lib/supabase/public';
 import { serviceUrl } from '@/lib/seo';
 import { getServiceSpecimen, type ServiceSpecimen } from '@/config/service-specimens';
 import { formatEstimatedDays, type Service } from '@/types/services';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 /**
  * Product cards for the "related services" band, the sticky bar and the
@@ -124,7 +125,8 @@ export async function getServiceCards(
     const row = bySlug.get(slug);
     // Inactive or unknown service: keep it as a plain link so the internal link survives.
     // Free or affiliate entries (price 0) are not our product: plain link.
-    if (!row || !(Number(row.base_price) > 0)) {
+    // Discontinued services (no new orders): plain link to the info page, no price/term.
+    if (!row || !(Number(row.base_price) > 0) || isServiceDiscontinued(slug)) {
       guides.unshift({ href: serviceUrl(slug), label: item.label, desc: item.desc });
       continue;
     }

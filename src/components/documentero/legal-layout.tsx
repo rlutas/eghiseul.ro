@@ -4,8 +4,8 @@ import { HeaderDocumentero } from './header';
 import { Eyebrow, Section } from './ui';
 
 /**
- * Shared frame for the documentero.ro legal pages (termeni, confidențialitate,
- * anulare, cookies): header lit on the page's path, a small breadcrumb, the
+ * Shared frame for the documentero.ro legal pages (confidențialitate,
+ * cookies): header lit on the page's path, a small breadcrumb, the
  * title with the last-updated date, then one prose column. Same obligations
  * as src/components/legal/legal-layout.tsx (eghiseul), documentero's look:
  * colors only from the `d-*` tokens, headings in ink, body in `d-body`,

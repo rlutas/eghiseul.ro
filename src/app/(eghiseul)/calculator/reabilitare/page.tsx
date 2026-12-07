@@ -29,7 +29,7 @@ export default function Page() {
       faqs={[
         { q: 'După cât timp se șterge cazierul judiciar?', a: 'Depinde de pedeapsă: reabilitarea de drept intervine după 3 ani (amendă, închisoare ≤ 2 ani, suspendare). Reabilitarea judecătorească: 4 ani (2-5 ani închisoare), 5 ani (5-10 ani) sau 7 ani (peste 10 ani), calculate de la executarea pedepsei.' },
         { q: 'Ce diferență e între reabilitarea de drept și cea judecătorească?', a: 'Reabilitarea de drept operează automat la împlinirea termenului, fără cerere. Reabilitarea judecătorească trebuie cerută la instanță și presupune îndeplinirea unor condiții (fără nouă infracțiune, plata cheltuielilor și a despăgubirilor).' },
-        { q: 'Ce se întâmplă după reabilitare?', a: 'Mențiunea condamnării nu mai apare în cazierul judiciar obișnuit (cel cerut de angajatori). Pentru a verifica situația ta actuală, poți obține cazierul judiciar online.' },
+        { q: 'Ce se întâmplă după reabilitare?', a: 'Mențiunea condamnării nu mai apare în cazierul judiciar obișnuit (cel cerut de angajatori). Pentru a verifica situația ta actuală, ceri un certificat de cazier judiciar nou.' },
         { q: 'De când începe să curgă termenul de reabilitare?', a: 'Termenul curge de la data executării pedepsei principale: data eliberării din închisoare, data achitării integrale a amenzii sau data împlinirii termenului de supraveghere la suspendare. Dacă pedeapsa a fost grațiată, termenul curge de la data grațierii. Nu se calculează de la data condamnării.' },
         { q: 'O nouă infracțiune oprește termenul de reabilitare?', a: 'Da. Pentru reabilitarea judecătorească, condamnatul nu trebuie să fi săvârșit o nouă infracțiune în interiorul termenului. O nouă condamnare întrerupe termenul, care reîncepe de la executarea celei de-a doua pedepse. Reabilitarea de drept nu mai intervine automat dacă apare o nouă condamnare în interval.' },
         { q: 'Reabilitarea șterge condamnarea din cazierul cerut de instituții?', a: 'Reabilitarea elimină mențiunea din cazierul judiciar obișnuit (cel cerut de angajatori sau pentru acte uzuale). Totuși, condamnarea rămâne în evidențele interne ale poliției și apare în cazierul extins solicitat de organele judiciare. Pentru documentul standard, după reabilitare cazierul apare curat.' },
@@ -50,8 +50,8 @@ export default function Page() {
       </ul>
       <p>
         Termenul curge, de regulă, de la data executării pedepsei principale (sau a achitării
-        amenzii). Pentru a verifica ce mențiuni există în prezent, poți obține{' '}
-        <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar online</Link>, fără drum la ghișeu.
+        amenzii). Pentru a verifica ce mențiuni există în prezent, ceri un certificat de{' '}
+        <Link href={serviceUrl('cazier-judiciar')}>cazier judiciar</Link> nou.
       </p>
       <h2>Tabelul termenelor de reabilitare (Cod Penal art. 165-167)</h2>
       <p>
@@ -108,12 +108,7 @@ export default function Page() {
       <p>
         Reabilitarea nu operează automat: la împlinirea termenului, persoana trebuie să introducă
         cerere la instanță, dovedind că a achitat cheltuielile de judecată și despăgubirile civile
-        și că nu a săvârșit o nouă infracțiune în interval. Ce acte se atașează cererii și cum
-        decurge procedura la instanță găsești în{' '}
-        <a href="https://cazierjudiciaronline.com/ghid-reabilitare-cazier">
-          ghidul complet despre reabilitare și ștergerea din cazier
-        </a>
-        .
+        și că nu a săvârșit o nouă infracțiune în interval.
       </p>
 
       <h2>Greșeli frecvente la calculul reabilitării</h2>
@@ -124,8 +119,8 @@ export default function Page() {
         <li><strong>Așteptarea ștergerii automate la reabilitarea judecătorească:</strong> aceasta NU intervine de drept; este nevoie de cerere și hotărâre a instanței.</li>
       </ul>
       <p>
-        După ce termenul s-a împlinit, verifică efectiv situația cerând{' '}
-        <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar online</Link>. Dacă pedeapsa a
+        După ce termenul s-a împlinit, verifică efectiv situația cerând un{' '}
+        <Link href={serviceUrl('cazier-judiciar')}>cazier judiciar</Link> nou. Dacă pedeapsa a
         fost o amendă, poți estima și{' '}
         <Link href="/calculator/amenda-circulatie/">valoarea unei amenzi</Link> cu un calculator
         dedicat.
@@ -172,8 +167,8 @@ export default function Page() {
         uzual la împlinirea celor 3 ani.
       </p>
       <p>
-        După ce termenul s-a împlinit, pasul practic este să verifici efectiv documentul: comandă{' '}
-        <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar online</Link> și confirmă că
+        După ce termenul s-a împlinit, pasul practic este să verifici efectiv documentul: cere un{' '}
+        <Link href={serviceUrl('cazier-judiciar')}>cazier judiciar</Link> nou și confirmă că
         mențiunea nu mai apare. Dacă pregătești o cerere în instanță, poți estima costul cu{' '}
         <Link href="/calculator/taxa-judiciara-de-timbru/">calculatorul taxei judiciare de timbru</Link>{' '}
         și poți urmări încadrarea în{' '}

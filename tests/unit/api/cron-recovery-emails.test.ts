@@ -1,5 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+// Discontinued-services gate is tested on its own; these fixtures predate it.
+vi.mock('@/lib/services/discontinued', () => ({
+  DISCONTINUED_SERVICE_SLUGS: new Set<string>(),
+  isServiceDiscontinued: () => false,
+  DISCONTINUED_SERVICE_MESSAGE: '',
+  WARMUP_CAMPAIGN_PAUSED: false,
+}));
+
 
 // Supabase fake — chain nou per from(), ca postgrest-js.
 type Row = Record<string, unknown>;

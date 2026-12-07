@@ -201,6 +201,51 @@ export function buildServicePageGraph(input: ServiceSchemaInput) {
   };
 }
 
+export interface InformationalPageInput {
+  /** Path under BASE_URL, with leading and trailing slash (e.g. '/servicii/cazier-auto-online/'). */
+  path: string;
+  name: string;
+  description: string;
+  /** What the page is about, e.g. 'Cazier fiscal'. Emitted as a plain Thing, not a Service. */
+  about: string;
+  breadcrumb: BreadcrumbItem[];
+  datePublished?: string; // ISO 8601
+  dateModified?: string; // ISO 8601
+}
+
+/**
+ * Informational guide page about a document we do NOT sell (the services in
+ * `src/lib/services/discontinued.ts`). No `Service`, no `provider`, no `Offer`:
+ * the page explains the document and how the institution issues it. The FAQ
+ * schema comes from `ServiceFAQ`, which emits its own FAQPage for the visible
+ * questions, so it is not repeated here.
+ */
+export function buildInformationalPageGraph(input: InformationalPageInput) {
+  const url = `${BASE_URL}${input.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(),
+      websiteNode(),
+      { ...breadcrumbNode(input.breadcrumb), '@id': `${url}#breadcrumb` },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: input.name,
+        description: input.description,
+        inLanguage: 'ro-RO',
+        isPartOf: { '@id': `${BASE_URL}/#website` },
+        publisher: { '@id': `${BASE_URL}/#organization` },
+        about: { '@type': 'Thing', name: input.about },
+        ...(input.datePublished ? { datePublished: input.datePublished } : {}),
+        ...(input.dateModified ? { dateModified: input.dateModified } : {}),
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+    ],
+  };
+}
+
 export interface ArticleSchemaInput {
   slug: string;
   headline: string;

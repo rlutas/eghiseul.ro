@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <LegalLayout title="Politica de Confidențialitate" updated="18 noiembrie 2026">
+      <LegalLayout title="Politica de Confidențialitate" updated="7 decembrie 2026">
         <p>
           <strong>eDigitalizare SRL</strong> (CUI RO49278701, Reg. Com. J2023001097301, sediul în Jud. Satu Mare,
           Com. Odoreu, Str. Salcâmilor nr. 2), operatorul platformei <strong>eGhișeul.ro</strong> — denumită în
@@ -116,7 +116,7 @@ export default function Page() {
         </ul>
         <h3>b) Colaboratori autorizați (persoane împuternicite)</h3>
         <ul>
-          <li><strong>Avocat partener</strong> — pentru reprezentarea în fața autorităților la documentele judiciare, fiscale și de stare civilă. Primește doar datele necesare întocmirii și depunerii cererii.</li>
+          <li><strong>Avocat</strong> — numai pentru comenzile de documente judiciare, fiscale și de stare civilă plasate înainte de 7 decembrie 2026, finalizate în baza contractelor deja încheiate. Aceste documente nu mai pot fi comandate prin site.</li>
           <li><strong>Topograf/specialist autorizat</strong> — pentru obținerea și pregătirea documentelor cadastrale (ANCPI/OCPI). Primește, prin portalul de colaborator, exclusiv datele comenzii cadastrale alocate lui (date imobil și de contact necesare), pe baza unui contract de prelucrare conform art. 28 GDPR.</li>
         </ul>
         <h3>c) Furnizori de servicii (persoane împuternicite)</h3>

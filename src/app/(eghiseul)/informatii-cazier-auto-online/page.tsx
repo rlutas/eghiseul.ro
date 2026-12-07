@@ -11,7 +11,7 @@ const DESCRIPTION =
 // Înainte aici scria '2024-01-01' — un placeholder identic pe 12 articole, adică
 // o dată inventată în schema. Dacă apare dovada datei reale de pe WP, se corectează.
 const DATE_PUBLISHED = '2026-06-16';
-const DATE_MODIFIED = '2026-09-09';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -32,10 +32,10 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="ianuarie 2024"
-      updatedLabel="9 septembrie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
-        { slug: 'cazier-auto', label: 'Cazier Auto Online', desc: 'Istoricul sancțiunilor rutiere, obținut de la Poliția Rutieră.' },
-        { slug: 'cazier-judiciar', label: 'Cazier Judiciar Online', desc: 'Documentul cerut la angajare, vize și dosare — livrat pe email.' },
+        { slug: 'cazier-auto', label: 'Cazier Auto', desc: 'Istoricul sancțiunilor rutiere, obținut de la Poliția Rutieră.' },
+        { slug: 'cazier-judiciar', label: 'Cazier Judiciar', desc: 'Documentul cerut la angajare, vize și dosare: ce arată și cine îl eliberează.' },
         { href: '/tools/verificare-rovinieta-online/', label: 'Verificare rovinietă', desc: 'Vezi gratuit dacă numărul tău are rovinietă activă.' },
       ]}
       faqs={[
@@ -137,11 +137,6 @@ export default function Page() {
         alin. (5) că o suspendare a dreptului de a conduce șterge toate punctele acumulate până
         atunci. De aici vine impresia că „totul se curăță în șase luni”. Nu se curăță: doar
         contorul de puncte se resetează, iar sancțiunea rămâne consemnată ani buni după aceea.
-        Un exemplu pas cu pas, cu datele la care expiră fiecare punct, e în{' '}
-        <a href="https://ecazier.ro/puncte-penalizare-cazier-auto">
-          ghidul despre verificarea punctelor de penalizare
-        </a>{' '}
-        de pe ecazier.ro.
       </p>
       <p>
         Unele mențiuni nu se șterg niciodată. Ordinul le enumeră: infracțiunile soldate cu decesul
@@ -186,8 +181,7 @@ export default function Page() {
       <p>
         În rest, documentul se cere prin practica angajatorului, nu prin obligație legală: firme de
         transport, companii care dau mașină de serviciu, flote care își asigură parcul. Tot aici
-        intră platformele de ridesharing; ce document cer concret la înscriere găsești în{' '}
-        <a href="https://ecazier.ro/cazier-auto-uber-bolt">ghidul pentru șoferii parteneri Uber și Bolt</a>.
+        intră platformele de ridesharing, care își publică singure actele cerute la înscriere.
         Pagina
         oficială a ARR pentru atestatele profesionale nu îl listează printre actele necesare, deci
         dacă cineva îți spune că „e obligatoriu pentru atestat”, cere-i să-ți arate unde scrie.
@@ -208,12 +202,9 @@ export default function Page() {
         IPJ din județul tău sau de la Brigada Rutieră, în București.
       </p>
       <p>
-        Varianta prin noi, la{' '}
-        <Link href={serviceUrl('cazier-auto')}>cazier auto online</Link>, are sens într-un singur set
-        de situații: nu ai cont și nu vrei drumul de confirmare a identității, ești plecat din țară,
-        sau ai nevoie de document în aceeași comandă cu alte acte. Nu emitem noi nimic, iar termenul
-        depinde de Poliție. Dacă ai deja cont pe ghiseul.ro, ia-l singur; durează câteva minute și nu
-        costă nimic.
+        Pe scurt, ce arată documentul și unde se cere găsești și pe pagina despre{' '}
+        <Link href={serviceUrl('cazier-auto')}>cazierul auto</Link>. Îl eliberează Poliția; dacă ai
+        deja cont pe ghiseul.ro, îl iei singur, în câteva minute și fără cost.
       </p>
 
       <h2>Cum îți menții evidența curată</h2>

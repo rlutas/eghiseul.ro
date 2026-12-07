@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { HeaderCazierFiscal } from './header';
-import { Arrow, Section } from '@/components/documentero/ui';
+import { Section } from '@/components/documentero/ui';
 import { fmtDateRo } from '@/lib/documentero/content';
-import { CAZIERFISCAL_GUIDES, CAZIERFISCAL_ORDER_HREF, cazierFiscalGuideVisible } from '@/config/cazierfiscal-nav';
+import { CAZIERFISCAL_GUIDES, cazierFiscalGuideVisible } from '@/config/cazierfiscal-nav';
 
 /**
  * In-body link to another guide. Renders plain text while the target is still
@@ -19,7 +19,7 @@ export function GuideLink({ href, children }: { href: string; children: ReactNod
  * Shell for a cazierfiscal.com guide: breadcrumb, H1, lead, date and reading
  * time, a "Pe scurt" box (answers, not teasers) with the table of contents,
  * the body (plain prose with h2/p/ul styled by the wrapper; each h2 carries the
- * `id` listed in `toc`), an order box and the official sources.
+ * `id` listed in `toc`), links to the other guides and the official sources.
  * Server component, no JS.
  */
 export function CazierFiscalGuide({
@@ -30,8 +30,6 @@ export function CazierFiscalGuide({
   updated,
   graph,
   sources,
-  orderLead,
-  price,
   summary,
   toc,
   readMinutes,
@@ -44,8 +42,6 @@ export function CazierFiscalGuide({
   updated: string;
   graph: object;
   sources: ReadonlyArray<readonly [string, string]>;
-  orderLead: string;
-  price: string;
   /** 3–5 self-contained answers, one sentence each. */
   summary: ReadonlyArray<ReactNode>;
   /** [h2 id, label] in body order. */
@@ -118,25 +114,15 @@ export function CazierFiscalGuide({
           {children}
         </Section>
 
-        <Section reveal={false} className="mt-14 max-w-[820px]">
-          <aside className="relative overflow-hidden rounded-[24px] bg-d-ink p-6 text-white sm:p-8">
-            <p className="m-0 text-[22px] font-bold tracking-[-0.02em] sm:text-[26px]">Nu ai SPV sau timp de ghișeu?</p>
-            <p className="m-0 mt-2 text-[16px] leading-[1.6] text-white/75">{orderLead}</p>
-            <Link href={CAZIERFISCAL_ORDER_HREF} className="mt-5 inline-flex h-12 items-center gap-2 rounded-xl bg-d-acc px-6 text-[16px] font-bold text-d-ink hover:opacity-90">
-              Comandă cazierul fiscal · {price} lei <Arrow />
-            </Link>
-          </aside>
-        </Section>
-
-        {/* Every guide links to every other guide and back to the money page
+        {/* Every guide links to every other guide and back to the home page
             (rule 5 in content-and-seo.md): new guides join automatically via
             CAZIERFISCAL_GUIDES. */}
-        <Section reveal={false} className="mt-12 max-w-[820px]">
+        <Section reveal={false} className="mt-14 max-w-[820px]">
           <p className="m-0 text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Citește și</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <Link href="/" className="flex flex-col gap-1 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
-              <span className="text-[16px] font-bold text-d-ink">Cazier fiscal online, fără SPV</span>
-              <span className="text-[14px] leading-[1.5] text-d-muted">Ce primești, cât costă și cum comanzi, fără cont SPV.</span>
+              <span className="text-[16px] font-bold text-d-ink">Cazier fiscal online: cum îl obții</span>
+              <span className="text-[14px] leading-[1.5] text-d-muted">Din SPV, de la ghișeul ANAF sau prin împuternicit; ce arată și cât e valabil.</span>
             </Link>
             {CAZIERFISCAL_GUIDES.filter((g) => g.href !== path).map((g) => (
               <Link key={g.href} href={g.href} className="flex flex-col gap-1 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
@@ -149,7 +135,7 @@ export function CazierFiscalGuide({
 
         <Section reveal={false} className="mt-12 max-w-[820px]">
           <div className="flex flex-col gap-3 border-t border-d-line pt-6">
-            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Surse oficiale</span>
+            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Surse</span>
             <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[14px] text-d-body">
               {sources.map(([label, href]) => (
                 <li key={href}>

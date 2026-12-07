@@ -222,9 +222,8 @@ export default function Page() {
         </li>
       </ul>
       <p>
-        Dacă ai nevoie și de certificate sau extrase oficiale legate de nașterea copilului, le poți
-        obține rapid prin{' '}
-        <Link href="/servicii/">serviciul de stare civilă</Link> de pe eGhișeul.ro.
+        Certificatul de naștere al copilului îl eliberează starea civilă; ce acte îți trebuie găsești în{' '}
+        <Link href="/acte-necesare-certificat-de-nastere/">ghidul despre certificatul de naștere</Link>.
       </p>
 
       <h2>Context legal</h2>

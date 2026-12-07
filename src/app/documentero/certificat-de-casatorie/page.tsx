@@ -1,22 +1,18 @@
 import Image from 'next/image';
 import { HeaderDocumentero } from '@/components/documentero/header';
 import { ServiceHero } from '@/components/documentero/service-hero';
-import { ReviewsDocumentero } from '@/components/documentero/reviews';
-import { Card, Check, Eyebrow, FaqList, H2, InfoTable, Prose, QuickAnswer, RelatedServices, Section, SeoBlock } from '@/components/documentero/ui';
+import { Card, Eyebrow, FaqList, H2, InfoTable, Prose, QuickAnswer, RelatedServices, Section, SeoBlock } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroServiceGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
-import { LEGAL_BASIS, PROCESSING_STATS } from '@/lib/documentero/content';
+import { LEGAL_BASIS } from '@/lib/documentero/content';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
-export const revalidate = 3600;
-
 const PATH = '/certificat-de-casatorie/';
-const TITLE = 'Certificat de Căsătorie Online: Duplicat, cu Mențiune de Divorț';
+const TITLE = 'Duplicat Certificat de Căsătorie, cu Mențiune de Divorț: Ghid';
 const DESCRIPTION =
-  'Duplicat certificat de căsătorie obținut de la starea civilă: pierdut, deteriorat, cu mențiunea de divorț sau pentru străinătate. Semnezi pe telefon, primești originalul prin curier.';
+  'Duplicat certificat de căsătorie: pierdut, deteriorat, cu mențiunea de divorț sau pentru străinătate. Cine îl poate cere, unde se depune cererea, ce apare pe el după divorț, termenul legal.';
 const DATE_PUBLISHED = '2026-09-19';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -42,14 +38,14 @@ const NOT_A_SUBSTITUTE = [
 ] as const;
 
 const FAQ = [
-  { q: 'Poate cere duplicatul doar unul dintre soți?', a: 'Da. Oricare dintre soți poate cere duplicatul și poate semna împuternicirea. Nu e nevoie de acordul celuilalt, nici după divorț.' },
+  { q: 'Poate cere duplicatul doar unul dintre soți?', a: 'Da. Oricare dintre soți poate cere duplicatul, personal sau printr-un împuternicit. Nu e nevoie de acordul celuilalt, nici după divorț.' },
   { q: 'Am divorțat. Îmi mai trebuie certificatul de căsătorie?', a: 'Pentru schimbarea numelui, pentru pensie sau pentru o nouă căsătorie în străinătate, da: duplicatul cu mențiunea de divorț dovedește și căsătoria, și desfacerea ei, pe un singur document.' },
-  { q: 'Divorțul a fost pronunțat în străinătate. Apare pe duplicat?', a: 'Doar după ce hotărârea străină e recunoscută în România și mențiunea e înscrisă pe actul de căsătorie. Până atunci duplicatul iese fără mențiune. Verificăm cu tine înainte de plată ca să nu comanzi degeaba.' },
-  { q: 'Cât durează?', a: `Termenul legal e de cel mult 30 de zile de la depunere. La comenzile noastre de duplicat de căsătorie din vara lui 2026, jumătate au ajuns la client în cel mult ${PROCESSING_STATS.byService['certificat-casatorie'].medianDays} zile de la plată, cu curier cu tot. Actele de căsătorie vechi, nescanate, se apropie de termenul maxim.` },
+  { q: 'Divorțul a fost pronunțat în străinătate. Apare pe duplicat?', a: 'Doar după ce hotărârea străină e recunoscută în România și mențiunea e înscrisă pe actul de căsătorie. Până atunci duplicatul iese fără mențiune.' },
+  { q: 'Cât durează?', a: 'Termenul legal e de cel mult 30 de zile de la depunere. Dacă actul e deja în registrul electronic, duplicatul se poate elibera pe loc sau în câteva zile; actele de căsătorie vechi, nescanate, se apropie de termenul maxim.' },
   { q: 'Ce se întâmplă cu certificatul vechi, dacă îl găsesc?', a: 'La eliberarea duplicatului, cel vechi își pierde valabilitatea. Dacă îl mai ai, se predă primăriei; dacă apare mai târziu, nu îl mai folosești.' },
-  { q: 'Cât costă la primărie?', a: 'Nimic sau o taxă locală mică. La noi plătești cererea completată online, urmărirea și livrarea, nu documentul.' },
-  { q: 'Pot comanda și certificatul de naștere în aceeași comandă?', a: 'Sunt două acte, două cereri, deci două comenzi. Le poți face una după alta, cu aceleași date; a doua durează un minut.' },
-  { q: 'Trebuie să merg la notar pentru împuternicire?', a: 'Nu. Împuternicirea se semnează electronic, direct în formular, fără drum la notar.' },
+  { q: 'Cât costă la primărie?', a: 'Nimic sau o taxă locală mică, stabilită de consiliul local.' },
+  { q: 'Pot cere și certificatul de naștere în același timp?', a: 'Da, dar sunt două acte, deci două cereri separate la starea civilă.' },
+  { q: 'Trebuie să merg la notar?', a: 'Nu, dacă depui cererea personal. Notarul intervine doar când trimiți pe altcineva cu procură; un avocat cu împuternicire avocațială poate depune cererea fără procură notarială.' },
 ];
 
 /*
@@ -71,25 +67,11 @@ const FAQ = [
  * Adeverința privind statutul civil (celibat) e în atribuțiile ofițerilor din S.P.C.L.E.P./primării (art. 12
  * lit. o); pentru consulate normele nu o spun la fel de clar, deci nu afirmăm.
  */
-export default async function CasatoriePage() {
-  const p = await getServicePricing('certificat-casatorie');
-  const ml = await getServicePricing('extras-multilingv-certificat-casatorie');
-  const extrasOpt = optionPrice(p, 'extras_multilingv', 398);
-  const apostila = optionPrice(p, 'apostila_haga', 198);
-  const traducere = optionPrice(p, 'traducere', 178.5);
-  const legalizare = optionPrice(p, 'legalizare', 99);
-  const stats = PROCESSING_STATS.byService['certificat-casatorie'];
-
+export default function CasatoriePage() {
   const graph = documenteroServiceGraph({
     path: PATH,
     name: 'Duplicat certificat de căsătorie',
     description: DESCRIPTION,
-    serviceType: 'Obținere acte de stare civilă',
-    offers: [
-      { name: 'Duplicat certificat de căsătorie', price: p.basePrice },
-      { name: 'Cu extras multilingv', price: p.basePrice + extrasOpt },
-      { name: 'Cu apostilă și traducere', price: p.basePrice + apostila + traducere },
-    ],
     datePublished: DATE_PUBLISHED,
     dateModified: DATE_MODIFIED,
     breadcrumb: [{ name: 'Acasă', path: '/' }, { name: 'Certificat de căsătorie', path: PATH }],
@@ -103,27 +85,24 @@ export default async function CasatoriePage() {
       <main id="main-content">
         <ServiceHero
           crumb="Certificat de căsătorie"
-          eyebrow="Duplicat certificat de căsătorie · semnezi pe telefon"
-          title="Certificatul de căsătorie, duplicat, fără drum la primăria unde v-ați căsătorit."
-          intro="Pierdut, deteriorat, cu mențiunea de divorț sau pentru străinătate: semnezi împuternicirea pe telefon, cererea se depune pe baza ei, iar tu primești originalul prin curier."
-          orderSlug="certificat-casatorie"
-          cta="Comandă duplicatul"
+          eyebrow="Duplicat certificat de căsătorie"
+          title="Duplicatul certificatului de căsătorie: unde îl ceri și ce apare pe el."
+          intro="Pierdut, deteriorat, cu mențiunea de divorț sau pentru străinătate: duplicatul se eliberează de starea civilă, pe baza actului de căsătorie din registru. Din 2024 nu mai e nevoie de drum la primăria unde v-ați căsătorit."
           secondary={{ label: 'Cu mențiunea de divorț', href: '#divort' }}
-          facts={[['≤ 30 de zile', 'termen legal de eliberare'], ['Oriunde în RO', 'se cere de la orice primărie din 2024'], ['Oricare dintre soți', 'poate semna împuternicirea']]}
+          facts={[['≤ 30 de zile', 'termen legal de eliberare'], ['Oriunde în RO', 'se cere de la orice primărie din 2024'], ['Oricare dintre soți', 'poate depune cererea']]}
           media={<Image src="/images/documentero/cuplu-certificat-casatorie.webp" alt="Cuplu la birou, verificând certificatul de căsătorie lângă laptop și pașaport" width={1370} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
-          priceLabel="Duplicat certificat de căsătorie"
-          price={p.basePrice}
-          options={[
-            { name: 'Extras multilingv de căsătorie', desc: 'în locul traducerii, în statele convenției', price: extrasOpt },
-            { name: 'Apostilă de la Haga', desc: 'Instituția Prefectului, pe original', price: apostila },
-            { name: 'Traducere autorizată', desc: 'după apostilare', price: traducere },
-            { name: 'Legalizare notarială', desc: 'copie legalizată, la cerere', price: legalizare },
+          howTitle="Cum obții duplicatul certificatului de căsătorie"
+          howSteps={[
+            'Mergi la orice S.P.C.L.E.P. sau primărie din țară; din străinătate, la consulatul României.',
+            'Depui cererea cu actul de identitate și datele căsătoriei (data, localitatea, numele soților înainte de căsătorie).',
+            'Poate cere oricare dintre soți, personal sau printr-un împuternicit (procură notarială, avocat).',
+            'Ridici duplicatul în cel mult 30 de zile, cu mențiunile înscrise pe act.',
           ]}
-          note="Prețul final se vede înainte de plată. Curierul se adaugă la ultimul pas."
+          note="Eliberarea nu are taxă de stat; unele primării cer o taxă locală."
         />
 
         <QuickAnswer updated={DATE_MODIFIED}>
-          Duplicatul certificatului de căsătorie se eliberează de oficiul de stare civilă pe baza actului de căsătorie din registru și poartă mențiunile ulterioare: divorțul înregistrat în România sau decesul unuia dintre soți. Din 2024 cererea se depune la orice primărie din țară. Poate cere oricare dintre soți, personal sau printr-un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}). Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală. Prin documentero.ro semnezi împuternicirea pe telefon, iar originalul vine prin curier. Prețul: {lei(p.basePrice)} lei, preț final.
+          Duplicatul certificatului de căsătorie se eliberează de oficiul de stare civilă pe baza actului de căsătorie din registru și poartă mențiunile ulterioare: divorțul înregistrat în România sau decesul unuia dintre soți. Din 2024 cererea se depune la orice primărie din țară. Poate cere oricare dintre soți, personal sau printr-un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}). Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală.
         </QuickAnswer>
 
         <Section id="divort" className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -148,7 +127,7 @@ export default async function CasatoriePage() {
             <Prose
               paras={[
                 'Certificatul de căsătorie nu se anulează la divorț. Actul de căsătorie rămâne în registru, iar pe el se înscrie o mențiune: „căsătoria a fost desfăcută prin…”, cu numărul hotărârii sau al certificatului de divorț. Orice duplicat eliberat după înscriere poartă mențiunea. De asta un duplicat proaspăt e, pentru multe instituții, dovada cea mai simplă că ai fost căsătorit și că nu mai ești.',
-                'Divorțul pronunțat în România ajunge în registru de la sine: instanța, notarul sau primăria care l-a constatat trimit comunicarea la starea civilă. Divorțul pronunțat în străinătate nu ajunge singur. Hotărârea străină trebuie recunoscută în România (pentru statele UE, de regulă prin înscrierea directă a mențiunii, în temeiul Regulamentului 2019/1111; pentru restul, printr-o procedură la tribunal), iar abia după înscriere duplicatul iese cu mențiune. Dacă ești în situația asta, ne spui în formular și verificăm înainte de plată; altfel primești un duplicat corect, dar fără mențiunea de care aveai nevoie.',
+                'Divorțul pronunțat în România ajunge în registru de la sine: instanța, notarul sau primăria care l-a constatat trimit comunicarea la starea civilă. Divorțul pronunțat în străinătate nu ajunge singur. Hotărârea străină trebuie recunoscută în România (pentru statele UE, de regulă prin înscrierea directă a mențiunii, în temeiul Regulamentului 2019/1111; pentru restul, printr-o procedură la tribunal), iar abia după înscriere duplicatul iese cu mențiune. Dacă ești în situația asta, verifică întâi înscrierea mențiunii; altfel primești un duplicat corect, dar fără mențiunea de care aveai nevoie.',
                 'Același lucru pentru decesul unuia dintre soți: mențiunea se înscrie pe actul de căsătorie și apare pe duplicat. Pentru pensia de urmaș sau pentru succesiune, casa de pensii și notarul cer de obicei exact acest duplicat, nu certificatul de deces singur.',
               ]}
             />
@@ -164,7 +143,7 @@ export default async function CasatoriePage() {
 
         <Section className="mt-24 flex flex-col gap-7 lg:mt-32">
           <div className="flex flex-col gap-3">
-            <Eyebrow>Ca să nu comanzi ce nu-ți trebuie</Eyebrow>
+            <Eyebrow>Ca să nu ceri ce nu-ți trebuie</Eyebrow>
             <H2 className="sm:text-[36px]">Ce nu înlocuiește duplicatul certificatului de căsătorie</H2>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -178,24 +157,24 @@ export default async function CasatoriePage() {
         </Section>
 
         <SeoBlock
-          title="Duplicat certificat de căsătorie online: cum funcționează"
+          title="Duplicat certificat de căsătorie: cum funcționează"
           intro={[
             'Duplicatul certificatului de căsătorie se eliberează pe baza actului de căsătorie din registrul primăriei unde s-a oficiat căsătoria. Din 2024 cererea se poate depune la orice primărie din țară, care eliberează duplicatul din registrul electronic de stare civilă; un act vechi, încă nedigitizat, îl încarcă întâi primăria care îl păstrează. Poate cere oricare dintre soți, personal sau prin avocat cu împuternicire avocațială, conform articolului 10 din Legea 119/1996 și Legii 51/1995. Pe duplicat apar mențiunile ulterioare: divorțul, dacă a fost înregistrat în România, sau decesul unuia dintre soți.',
-            'Noi lucrăm așa: completezi datele căsătoriei (data, localitatea, numele soțului sau soției înainte de căsătorie), încarci o poză a actului de identitate și semnezi împuternicirea pe telefon. Cererea se depune pe baza împuternicirii, iar duplicatul ți-l trimitem prin curier, cu scanul pe email în ziua ridicării. Dacă ai divorțat în străinătate și divorțul nu e recunoscut încă în România, îți spunem înainte să plătești că duplicatul va ieși fără mențiune.',
+            'La ghișeu ți se cer actul de identitate și datele căsătoriei: data, localitatea, numele soțului sau soției înainte de căsătorie. Eliberarea nu are taxă de stat; unele primării cer o taxă locală. Dacă ai divorțat în străinătate și divorțul nu e recunoscut încă în România, duplicatul va ieși fără mențiune.',
           ]}
           acte={['Act de identitate valabil al soțului care semnează', 'Data și localitatea căsătoriei', 'Numele soțului/soției înainte de căsătorie', 'Dacă e cazul: informații despre divorț (instanța, anul)']}
           rows={[
-            ['Unde depui', 'la orice primărie, cu programare', 'nicăieri; semnezi online împuternicirea'],
-            ['Cine cere', 'unul dintre soți, personal', 'unul dintre soți, prin împuternicire semnată pe telefon'],
-            ['Taxă', '0 lei sau taxă locală', `${lei(p.basePrice)} lei, tot inclus`],
-            ['Termen', 'legal, până la 30 de zile', 'același termen; status la fiecare pas'],
-            ['Mențiune de divorț', 'apare dacă e înregistrat în RO', 'verificăm înainte de plată'],
-            ['Pentru statele convenției', 'extras multilingv, drum separat', 'îl adaugi în aceeași comandă'],
+            ['Unde depui', 'la orice primărie sau S.P.C.L.E.P. din țară, de multe ori cu programare'],
+            ['Cine cere', 'oricare dintre soți, personal sau printr-un împuternicit'],
+            ['Taxă', '0 lei taxă de stat; unele primării cer o taxă locală'],
+            ['Termen', 'legal, până la 30 de zile'],
+            ['Mențiune de divorț', 'apare dacă divorțul e înregistrat în România'],
+            ['Pentru statele convenției', 'extrasul multilingv, cerut separat'],
           ]}
           diasporaTitle="Căsătorie încheiată în România, viață în străinătate"
           diaspora={[
-            'Cel mai frecvent caz: cuplu căsătorit în România, stabilit în Italia, Spania sau Germania, care are nevoie de certificatul de căsătorie pentru rezidența partenerului, pentru schimbarea numelui în actele străine sau pentru pensia de urmaș. Consulatele de carieră ale României eliberează și ele duplicatul, din registrul electronic, după o programare. Prin documentero.ro nu ai nevoie de programare: cererea intră direct la o primărie din țară.',
-            `Pentru instituțiile din statele Convenției CIEC nr. 16 (Italia, Spania, Germania, Franța și altele), extrasul multilingv de căsătorie înlocuiește traducerea și apostila. Îl poți adăuga în aceeași comandă, ${lei(extrasOpt)} lei, și pleacă în același plic; separat costă ${lei(ml.basePrice)} lei. Pentru Regatul Unit, Irlanda sau SUA rămâne duplicatul cu traducere și, unde e nevoie, apostilă, pe care le facem noi în ordinea corectă.`,
+            'Cel mai frecvent caz: cuplu căsătorit în România, stabilit în Italia, Spania sau Germania, care are nevoie de certificatul de căsătorie pentru rezidența partenerului, pentru schimbarea numelui în actele străine sau pentru pensia de urmaș. Consulatele de carieră ale României eliberează și ele duplicatul, din registrul electronic, după o programare. Alternativa este un împuternicit în țară, cu procură notarială sau un avocat cu împuternicire avocațială.',
+            'Pentru instituțiile din statele Convenției CIEC nr. 16 (Italia, Spania, Germania, Franța și altele), extrasul multilingv de căsătorie înlocuiește traducerea și apostila. Pentru Regatul Unit, Irlanda sau SUA rămâne duplicatul cu traducere și, unde e nevoie, apostilă, în ordinea corectă: întâi apostila pe original, apoi traducerea.',
           ]}
           guides={[
             { title: 'Apostila pe acte de stare civilă: când e nevoie și când nu', desc: 'În UE nu; în afara UE, pe original.', href: '/ghiduri/apostila-acte-stare-civila/' },
@@ -210,43 +189,28 @@ export default async function CasatoriePage() {
             <H2 className="sm:text-[36px]">Duplicat, extras multilingv sau apostilă? Depinde cine ți-l cere.</H2>
           </div>
           <InfoTable
-            head={['Ai nevoie de el pentru', 'Ce ți se cere de obicei', 'Ce comanzi']}
+            head={['Ai nevoie de el pentru', 'Ce ți se cere de obicei', 'Ce ceri la starea civilă']}
             rows={[
               ['Schimbarea numelui în buletin, la bancă, la angajator', 'certificatul de căsătorie actual', 'duplicatul'],
               ['Rezidența soțului sau soției într-un stat al convenției', 'act de căsătorie acceptat fără traducere', 'extrasul multilingv, singur sau cu duplicatul'],
               ['Schimbarea numelui în actele străine (stat al convenției)', 'act de căsătorie cu numele purtat după căsătorie', 'extrasul multilingv'],
               ['O nouă căsătorie, după divorț, în străinătate', 'dovada căsătoriei anterioare și a divorțului', 'duplicatul cu mențiunea de divorț, plus certificatul de celibat'],
               ['Pensie de urmaș, succesiune', 'certificatul cu mențiunea de deces', 'duplicatul'],
-              ['Viză, cetățenie în afara UE', 'certificat apostilat și tradus', 'duplicatul cu apostilă și traducere'],
+              ['Viză, cetățenie în afara UE', 'certificat apostilat și tradus', 'duplicatul, apoi apostilă și traducere'],
             ]}
           />
         </Section>
 
-        <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-7">
-            <Eyebrow>Termenul real</Eyebrow>
-            <H2 className="sm:text-[36px]">Cât durează, de fapt?</H2>
+        <Section className="mt-24 flex flex-col gap-4 lg:mt-32">
+          <Eyebrow>Termenul real</Eyebrow>
+          <H2 className="sm:text-[36px]">Cât durează, de fapt?</H2>
+          <div className="max-w-[820px]">
             <Prose
               paras={[
-                'Termenul legal e „cel mult 30 de zile”. Actele de căsătorie sunt, în medie, mai vechi decât cele de naștere pentru care ni se cere duplicat, și mai des nescanate. Asta se vede în cifre.',
-                `Din comenzile de duplicat de căsătorie plătite de la ${PROCESSING_STATS.since}, ${stats.done} au fost finalizate până la ${PROCESSING_STATS.asOf.split('-').reverse().join('.')}: jumătate în cel mult ${stats.medianDays} zile de la plată, 8 din 10 în cel mult ${stats.p80Days} zile, cu curier cu tot. Puține comenzi, deci luați cifrele ca ordin de mărime; le actualizăm pe măsură ce cresc.`,
+                'Termenul legal e „cel mult 30 de zile”. Actele de căsătorie vechi sunt mai des nescanate decât cele recente, iar un act din registrul de hârtie trebuie încărcat întâi de primăria care îl păstrează. Un act deja scanat se poate elibera pe loc sau în câteva zile.',
               ]}
             />
           </div>
-          <Card className="flex flex-col gap-4 self-start p-6 lg:col-span-4 lg:col-start-9">
-            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
-              {[
-                'Cererea completată online și împuternicirea semnată pe telefon',
-                'Verificarea, înainte de plată, dacă mențiunea de divorț va apărea',
-                'Scanul pe email în ziua ridicării, originalul prin curier',
-                'Banii înapoi dacă primăria refuză și nu se poate rezolva',
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
-              ))}
-            </ul>
-            <span className="text-[13px] text-d-muted">Certificatul în sine e gratuit la ghișeu. La noi plătești cererea, urmărirea și livrarea.</span>
-          </Card>
         </Section>
 
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -257,9 +221,8 @@ export default async function CasatoriePage() {
           <div className="lg:col-span-8"><FaqList items={FAQ} /></div>
         </Section>
 
-        <ReviewsDocumentero match={/căsătorie/i} title="Ce spun clienții despre actele de căsătorie" />
-
         <RelatedServices
+          title="Citește și"
           items={[
             ['Extras multilingv de căsătorie', 'Aceleași date, acceptate fără traducere și apostilă în 23 de state.', '/extras-multilingv/#casatorie'],
             ['Certificat de celibat', 'După divorț, pentru o nouă căsătorie în străinătate ți se cer amândouă.', '/certificat-de-celibat/'],

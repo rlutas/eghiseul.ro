@@ -17,6 +17,7 @@ import { parseInterests, sortByInterest } from '@/lib/account/service-interests'
 import { serviceRequirements, serviceReadiness } from '@/lib/account/service-readiness'
 import { createPublicClient } from '@/lib/supabase/public'
 import type { AccountServiceRow } from '@/components/account/ServicesTab'
+import { isServiceDiscontinued } from '@/lib/services/discontinued'
 import type { Database } from '@/types/supabase'
 import {
   Mail,
@@ -196,7 +197,7 @@ export default async function AccountPage() {
   const sortedServiceRows = sortByInterest(byPopularity, serviceInterests)
 
   const accountServices: AccountServiceRow[] = sortedServiceRows
-    .filter((row) => !HIDDEN_SLUGS.has(row.slug))
+    .filter((row) => !HIDDEN_SLUGS.has(row.slug) && !isServiceDiscontinued(row.slug))
     .map((row) => {
       const readiness = serviceReadiness(serviceRequirements(row.verification_config), accountData)
       return {

@@ -5,9 +5,9 @@ import { ArticleLayout } from '@/components/articole/article-layout';
 const SLUG = 'schimbare-certificat-de-nastere-vechi';
 const TITLE = 'Schimbare Certificat de Naștere Vechi cu Unul Nou: Ghid Complet';
 const DESCRIPTION =
-  "Schimbă certificatul de naștere vechi sau deteriorat cu modelul actual: ce acte îți trebuie, cât durează și cum obții duplicatul online.";
+  "Schimbă certificatul de naștere vechi sau deteriorat cu modelul actual: ce acte îți trebuie, cât durează și de unde ceri duplicatul.";
 const DATE_PUBLISHED = '2026-06-19';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -31,12 +31,12 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="19 iunie 2026"
-      updatedLabel="19 iunie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
         {
           slug: 'certificat-nastere',
-          label: 'Certificat de Naștere Online',
-          desc: 'Schimbă certificatul vechi cu un duplicat nou, online, fără drum la Starea Civilă.',
+          label: 'Certificat de Naștere',
+          desc: 'Cine poate cere duplicatul și de unde se eliberează.',
         },
       ]}
       faqs={[
@@ -46,15 +46,15 @@ export default function Page() {
         },
         {
           q: 'Cum schimb un certificat de naștere vechi cu unul nou?',
-          a: 'Soliciți un duplicat la oricare serviciu de stare civilă sau primărie din țară, nu doar la cea care are registrul nașterii (HG 255/2024 art. 158). Duplicatul este emis pe modelul actual, în baza actului de naștere existent în registre. Prin eGhișeul.ro îl comanzi online: cererea se depune pe bază de împuternicire, iar noul certificat îl primești prin curier.',
+          a: 'Soliciți un duplicat la oricare serviciu de stare civilă sau primărie din țară, nu doar la cea care are registrul nașterii (HG 255/2024 art. 158). Duplicatul este emis pe modelul actual, în baza actului de naștere existent în registre. Îl poate cere titularul, o persoană cu procură specială sau un avocat cu împuternicire avocațială.',
         },
         {
           q: 'Trebuie să predau certificatul vechi?',
-          a: 'În general, la eliberarea duplicatului poți preda exemplarul vechi sau deteriorat, dar procedura diferă de la o primărie la alta. Noi îți comunicăm exact cerințele Stării Civile competente.',
+          a: 'În general, la eliberarea duplicatului poți preda exemplarul vechi sau deteriorat, dar procedura diferă de la o primărie la alta. Întreabă la ghișeul de stare civilă unde depui cererea.',
         },
         {
           q: 'Pot schimba certificatul vechi dacă locuiesc în altă localitate sau în străinătate?',
-          a: 'Da. Din 2024 cererea se poate depune la orice primărie din țară, nu doar la cea a localității de naștere (HG 255/2024 art. 158), și oricum nu trebuie să te deplasezi. Cererea se depune pe bază de împuternicire, iar documentul îl primești prin curier oriunde te afli.',
+          a: 'Da. Din 2024 cererea se poate depune la orice primărie din țară, nu doar la cea a localității de naștere (HG 255/2024 art. 158). Din străinătate, cererea o poate depune în țară o persoană cu procură specială sau un avocat cu împuternicire avocațială.',
         },
       ]}
     >
@@ -88,38 +88,37 @@ export default function Page() {
 
       <h2>Acte necesare pentru schimbarea certificatului de naștere vechi</h2>
       <ul>
-        <li><strong>cerere tip</strong> pentru eliberarea duplicatului (o completăm noi pentru serviciul online);</li>
+        <li><strong>cerere tip</strong> pentru eliberarea duplicatului, completată la ghișeu;</li>
         <li><strong>act de identitate valabil</strong> al titularului sau al solicitantului;</li>
         <li><strong>certificatul vechi</strong>, dacă mai există (uneori se predă la eliberare);</li>
         <li><strong>împuternicire</strong>, când cererea este depusă de altcineva în numele tău;</li>
         <li>dovada taxei de stare civilă, acolo unde se percepe (de regulă mică sau zero).</li>
       </ul>
       <p>
-        Cerințele pot varia ușor de la o primărie la alta. Prin eGhișeul.ro pregătim documentația
-        corectă pentru Starea Civilă competentă, ca să nu fie nevoie să afli singur lista fiecărui
-        ghișeu.
+        Cerințele pot varia ușor de la o primărie la alta, așa că merită să suni înainte la ghișeul de
+        stare civilă unde depui cererea.
       </p>
 
       <h2>Cât durează și cât costă</h2>
       <p>
         La ghișeu, duplicatul se eliberează de regulă în aceeași zi sau în câteva zile lucrătoare.
         Nu se plătește <strong>taxă de timbru</strong> (abrogată din februarie 2017); unele primării cer
-        doar o taxă locală pentru eliberarea urgentă. Prin eGhișeul.ro, costul afișat e final și acoperă
-        întocmirea și depunerea cererii prin împuternicire și livrarea prin curier — vezi prețul curent pe pagina de{' '}
-        <Link href={nastereUrl}>certificat de naștere online</Link>.
+        doar o taxă locală pentru eliberarea urgentă. Pe scurt, despre document și cine îl poate cere,
+        în ghidul despre{' '}
+        <Link href={nastereUrl}>certificatul de naștere</Link>.
       </p>
 
-      <h2>Cum schimbi certificatul vechi online, prin eGhișeul.ro</h2>
+      <h2>Cum schimbi certificatul vechi, pas cu pas</h2>
       <ul>
-        <li>completezi datele titularului în formularul online (2–3 minute);</li>
-        <li>semnezi împuternicirea în aplicație și achiți cu cardul;</li>
-        <li>cererea se depune la Starea Civilă pe baza împuternicirii (din 2024 se poate depune la orice primărie, HG 255/2024 art. 158);</li>
-        <li>primești duplicatul pe modelul nou, prin curier, cu tracking pe email.</li>
+        <li>alegi orice primărie sau serviciu de stare civilă din țară (HG 255/2024 art. 158);</li>
+        <li>depui cererea personal, cu actul de identitate, sau prin cineva cu procură specială ori un avocat cu împuternicire avocațială;</li>
+        <li>predai certificatul vechi, dacă ghișeul îl cere;</li>
+        <li>primești duplicatul pe modelul nou, de regulă în aceeași zi sau în câteva zile lucrătoare.</li>
       </ul>
       <p>
-        Este aceeași soluție validă și pentru românii din <strong>diaspora</strong>, care nu trebuie
-        să se întoarcă în țară doar pentru un document. Detalii și cost pe pagina de{' '}
-        <Link href={nastereUrl}>eliberare certificat de naștere online</Link>.
+        Românii din <strong>diaspora</strong> nu trebuie să se întoarcă în țară doar pentru un
+        document: cererea o poate depune un împuternicit. Detalii despre document în ghidul despre{' '}
+        <Link href={nastereUrl}>eliberarea certificatului de naștere</Link>.
       </p>
 
       <h2>Certificatele de naștere vechi, completate de mână</h2>
@@ -136,11 +135,9 @@ export default function Page() {
       <h2>Concluzie</h2>
       <p>
         Un certificat de naștere vechi rămâne valabil, dar îl poți înlocui oricând cu un{' '}
-        <strong>duplicat pe modelul actual</strong>, cu acte puține și costuri mici. Cel mai comod
-        este <Link href={nastereUrl}>online, prin eGhișeul.ro</Link>, fără drum la ghișeu și fără
-        cozi. Pentru actele de stare civilă avem și un site dedicat, cu aceeași echipă, unde găsești și situațiile în care duplicatul nu e ce îți trebuie (transcriere,
-        rectificare):{' '}
-        <a href="https://documentero.ro/certificat-de-nastere/">documentero.ro</a>.
+        <strong>duplicat pe modelul actual</strong>, cu acte puține și costuri mici, de la orice
+        primărie din țară. Pentru transcriere sau rectificare, procedura e alta și o afli de la
+        serviciul de stare civilă.
       </p>
     </ArticleLayout>
   );

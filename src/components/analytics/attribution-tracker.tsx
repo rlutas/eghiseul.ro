@@ -3,6 +3,10 @@
 import { Suspense, useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { captureAttribution } from '@/lib/analytics/attribution';
+import { brandFromHost } from '@/lib/brand/brands';
+
+/** Informational brands (no ordering) store nothing in the browser. */
+const NO_TRACKING_BRANDS = new Set(['documentero', 'cazierfiscal']);
 
 /**
  * Capturează sursa traficului la fiecare navigare.
@@ -15,6 +19,7 @@ function Tracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    if (NO_TRACKING_BRANDS.has(brandFromHost(window.location.host).id)) return;
     captureAttribution();
   }, [pathname, searchParams]);
 

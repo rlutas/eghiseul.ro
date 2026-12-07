@@ -32,6 +32,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { sendEmail } from '@/lib/email/resend';
 import { buildRecoveryStep1, buildRecoveryStep2 } from '@/lib/email/templates/abandoned-recovery-sequence';
@@ -140,6 +141,11 @@ export async function POST(request: NextRequest) {
     const serviceName = (order.services?.name ?? 'documentul') as string;
     const serviceSlug = (order.services?.slug ?? null) as string | null;
     const estimatedDaysDisplay = (order.services?.processing_config?.estimated_days_display ?? null) as string | null;
+    // No reminders for services that no longer take orders.
+    if (isServiceDiscontinued(serviceSlug)) {
+      results.push({ orderId: order.id, step, status: 'skipped', reason: 'service discontinued' });
+      continue;
+    }
     const orderNumber = order.friendly_order_id ?? order.order_number ?? '';
     // The ORDER's brand (orders.platform): resume link, header and sender follow it.
     const brand = brandForOrder(order);

@@ -10,6 +10,7 @@
  * plată și te aduce înapoi pe pagina ei din admin.
  */
 
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -50,7 +51,7 @@ export default function NewPhoneOrderPage() {
         try {
           const res = await fetch('/api/admin/settings/services');
           const json = await res.json();
-          if (json.success) setServices((json.data as Service[]).filter((s) => s.is_active));
+          if (json.success) setServices((json.data as Service[]).filter((s) => s.is_active && !isServiceDiscontinued(s.slug)));
         } finally {
           setLoading(false);
         }

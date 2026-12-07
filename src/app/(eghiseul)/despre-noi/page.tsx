@@ -106,9 +106,9 @@ export default function DespreNoiPage() {
                 <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-4">
                   <FileCheck2 className="w-6 h-6 text-primary-600" aria-hidden="true" />
                 </div>
-                <p className="text-base font-bold text-secondary-900 mb-1">31 de servicii</p>
+                <p className="text-base font-bold text-secondary-900 mb-1">Catalogul de servicii</p>
                 <p className="text-sm text-neutral-600 leading-relaxed">
-                  caziere, stare civilă, ONRC, cadastru
+                  carte funciară, cadastru, ONRC
                 </p>
               </Link>
 
@@ -133,7 +133,7 @@ export default function DespreNoiPage() {
                 {ORGANIZATION.regCom}). Biroul e în Satu Mare, pe {ORGANIZATION.office.street}.
               </p>
               <p>
-                Facem un singur lucru: obținem documente oficiale pentru persoane fizice și firme, ca
+                Facem un singur lucru: obținem documente de la instituții pentru persoane fizice și firme, ca
                 oamenii să nu piardă zile pe drumuri și la cozi. Activitatea e coordonată de{' '}
                 <Link href={SITE_AUTHOR.path} className="text-primary-600 font-medium hover:underline">
                   {SITE_AUTHOR.name}
@@ -156,10 +156,10 @@ export default function DespreNoiPage() {
                 <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center mb-4">
                   <Scale className="w-6 h-6 text-primary-600" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-secondary-900 mb-2">Caziere și acte de stare civilă</h3>
+                <h3 className="text-lg font-bold text-secondary-900 mb-2">Pe baza împuternicirii tale</h3>
                 <p className="text-sm text-neutral-700 leading-relaxed">
-                  Pentru caziere, certificat de integritate și actele de stare civilă, cererea se
-                  depune pe baza <strong>împuternicirii</strong> pe care o semnezi online, în formular.
+                  Acolo unde cererea se depune în numele tău, se depune pe baza{' '}
+                  <strong>împuternicirii</strong> pe care o semnezi online, în formular.
                   Documentele semnate le primești pe email odată cu comanda.
                 </p>
               </div>

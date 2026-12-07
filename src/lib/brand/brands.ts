@@ -21,6 +21,7 @@
  */
 
 import type { RegistryPlatform } from '@/lib/registry/client';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 export type BrandId = 'eghiseul' | 'documentero' | 'cazierfiscal' | 'constatator';
 
@@ -136,7 +137,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     emailHeaderBg: '#0F2A22',
     emailCtaBg: '#2FBF8F',
     emailCtaFg: '#0F2A22',
-    ogDefault: '/og/documentero-2026-12.png',
+    ogDefault: '/og/documentero-2026-12-info.png',
     serviceSlugs: DOCUMENTERO_SERVICE_SLUGS,
     registryPlatform: 'documentero',
     legalBaseUrl: 'https://documentero.ro',
@@ -161,7 +162,7 @@ export const BRANDS: Record<BrandId, Brand> = {
     emailHeaderBg: '#2A1438',
     emailCtaBg: '#FF8A5B',
     emailCtaFg: '#2A1438',
-    ogDefault: '/og/cazierfiscal-2026-12.png',
+    ogDefault: '/og/cazierfiscal-2026-12-info.png',
     serviceSlugs: CAZIERFISCAL_SERVICE_SLUGS,
     // Same company, same lawyer, same Stripe as eghiseul: the Barou numbers
     // are allocated on the eghiseul platform, so the central registry needs
@@ -270,6 +271,8 @@ export function brandFromHost(host: string | null | undefined): Brand {
 /** Whether this brand sells the service (eghiseul sells everything). */
 export function brandSellsService(brand: Brand, serviceSlug: string | null | undefined): boolean {
   if (!serviceSlug) return false;
+  // Discontinued services are sold by no brand (see src/lib/services/discontinued.ts).
+  if (isServiceDiscontinued(serviceSlug)) return false;
   if (brand.serviceSlugs === null) return true;
   return brand.serviceSlugs.includes(serviceSlug);
 }

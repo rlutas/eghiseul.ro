@@ -1,7 +1,5 @@
 import Link from 'next/link';
-import { SUPPORT_HOURS_SHORT } from '@/config/contact';
 import { CAZIERFISCAL_GUIDES } from '@/config/cazierfiscal-nav';
-import { CookieSettingsLink } from '@/components/consent/cookie-settings-link';
 import { CazierFiscalLogo } from './logo';
 
 
@@ -19,10 +17,10 @@ function Col({ title, items }: { title: string; items: ReadonlyArray<{ label: st
 }
 
 /**
- * cazierfiscal.com footer: ANPC badges (SAL + EU consumer redress), the
- * non-affiliation disclosure (ANAF) and a link to the company data in the
- * T&C. Unlike the eghiseul/documentero footers it carries no company line
- * and no consumer phone line (decision Raul, 11.11.2026).
+ * cazierfiscal.com footer. Informational guide since 07.12.2026: no ordering,
+ * so no company data, no ANPC badges and no contact channel; guide links,
+ * privacy + cookies and a one-line note on who issues the certificate.
+ * Also rendered on the shared order routes for this host (BrandFooter).
  */
 export function FooterCazierFiscal() {
   return (
@@ -32,64 +30,30 @@ export function FooterCazierFiscal() {
           <div className="flex flex-col gap-4 md:col-span-5">
             <CazierFiscalLogo size={19} />
             <p className="m-0 max-w-[360px] text-[14px] leading-relaxed text-d-muted">
-              Cazier fiscal pentru persoane fizice, comandat online, fără cont SPV și fără drum la ANAF.
-            </p>
-            <p className="m-0 text-[14px] text-d-muted">
-              <a href="/contact/" className="hover:text-d-ink">
-                Formular de contact
-              </a>{' '}
-              · {SUPPORT_HOURS_SHORT}
+              Ghid informativ despre cazierul fiscal pentru persoane fizice: ce arată, cât e valabil și cum îl ceri.
             </p>
           </div>
           <div className="md:col-span-4">
             <Col
               title="Cazier fiscal"
               items={[
-                { label: 'Comandă cazierul fiscal', href: '/comanda/cazier-fiscal/' },
                 { label: 'Toate ghidurile', href: '/ghiduri/' },
                 ...CAZIERFISCAL_GUIDES.map((g) => ({ label: g.label, href: g.href })),
               ]}
             />
           </div>
           <div className="flex flex-col gap-2.5 text-[14px] md:col-span-3">
-            <span className="font-bold">Companie</span>
-            <Link href="/despre/" className="text-d-muted hover:text-d-ink">Despre noi</Link>
-            <Link href="/contact/" className="text-d-muted hover:text-d-ink">Contact</Link>
-            <Link href="/termeni-si-conditii/" className="text-d-muted hover:text-d-ink">Termeni și condiții</Link>
+            <span className="font-bold">Despre site</span>
+            <Link href="/despre/" className="text-d-muted hover:text-d-ink">Despre</Link>
             <Link href="/politica-de-confidentialitate/" className="text-d-muted hover:text-d-ink">Confidențialitate</Link>
-            <Link href="/politica-de-anulare/" className="text-d-muted hover:text-d-ink">Politica de anulare</Link>
-            <Link href="/politica-cookies/" className="text-d-muted hover:text-d-ink">Politica de cookie-uri</Link>
-            <CookieSettingsLink className="text-left text-d-muted hover:text-d-ink" />
           </div>
         </div>
 
-        {/* Bottom bar: ANPC badges + disclosure. Company data (name, CUI, address)
-            lives in /termeni-si-conditii/ and /contact/, not here (Raul, 11.11.2026):
-            the footer repeats on every page and is the strongest visual tie to
-            the other brands of the same company. */}
         <div className="mt-10 border-t border-d-line pt-6">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <span className="text-[12px] leading-relaxed text-d-muted">
-              © {new Date().getFullYear()} cazierfiscal.com ·{' '}
-              <Link href="/termeni-si-conditii/" className="hover:text-d-ink">Datele firmei</Link>
-            </span>
-            <div className="flex shrink-0 items-center gap-3">
-              <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="nofollow noopener" aria-label="ANPC — Soluționarea Alternativă a Litigiilor">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/footer/anpc-sal.svg" alt="ANPC SAL — Soluționarea Alternativă a Litigiilor" width={250} height={50} className="h-9 w-auto rounded" loading="lazy" />
-              </a>
-              {/* The EU ODR platform is closed; the EU consumer-redress page is the working destination (see the eghiseul footer). */}
-              <a href="https://consumer-redress.ec.europa.eu/" target="_blank" rel="nofollow noopener" aria-label="Soluționarea litigiilor de consum în UE">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/footer/anpc-sol.svg" alt="ANPC SOL — Soluționarea Online a Litigiilor" width={250} height={50} className="h-9 w-auto rounded" loading="lazy" />
-              </a>
-            </div>
-          </div>
-          <p className="m-0 mt-5 text-[12px] leading-relaxed text-d-muted">
-            cazierfiscal.com este un serviciu privat de asistență și intermediere. Nu suntem
-            instituție de stat și nu suntem afiliați ANAF sau altei autorități. Certificatul de cazier fiscal îl eliberează
-            exclusiv ANAF și poate fi obținut și direct, gratuit, la ghișeu sau din SPV; tariful nostru acoperă asistența
-            și livrarea.
+          <span className="text-[12px] leading-relaxed text-d-muted">© {new Date().getFullYear()} cazierfiscal.com</span>
+          <p className="m-0 mt-3 text-[12px] leading-relaxed text-d-muted">
+            Ghid informativ despre cazierul fiscal. cazierfiscal.com nu este instituție de stat și nu are legătură cu
+            ANAF. Certificatul de cazier fiscal îl eliberează ANAF, gratuit, la ghișeu sau din SPV.
           </p>
         </div>
       </div>

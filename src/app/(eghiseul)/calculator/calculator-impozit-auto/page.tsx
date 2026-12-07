@@ -162,8 +162,7 @@ export default function Page() {
         Impozitul auto se declară și se achită la Direcția de Taxe și Impozite Locale din localitatea de
         domiciliu. La cumpărarea sau vânzarea unei mașini ai nevoie de documente actualizate, iar pentru
         anumite formalități (înmatriculare, transcriere, dosare la instituții) îți poate fi solicitat un{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link>, pe care îl poți obține
-        online fără deplasare. Dacă vrei să estimezi și alte costuri, poți folosi{' '}
+        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link>, eliberat de Poliție. Dacă vrei să estimezi și alte costuri, poți folosi{' '}
         <Link href="/calculator/calculator-procente/">calculatorul de procente</Link> pentru a verifica
         rapid cota adițională aplicată de primărie.
       </p>

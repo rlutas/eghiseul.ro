@@ -8,7 +8,7 @@ const TITLE = 'SMS Fals cu Amendă de la „Ministerul Transporturilor”: fraud
 const DESCRIPTION =
   'DNSC avertizează: SMS-uri false cu amenzi de circulație trimit șoferii pe ghiiseul.cc, o clonă a platformei Ghișeul.ro care fură datele cardului. Cum recunoști mesajul, ce faci dacă ai introdus cardul și cum verifici o amendă reală.';
 const DATE_PUBLISHED = '2026-07-15';
-const DATE_MODIFIED = '2026-08-28';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -29,7 +29,7 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="15 iulie 2026"
-      updatedLabel="28 august 2026"
+      updatedLabel="7 decembrie 2026"
       imageAlt="Avertisment oficial DNSC: mesaj fals care impersonează Ghișeul.ro pentru a fura datele cardului bancar; telefon cu SMS-ul fraudulos despre încălcarea regulilor de circulație"
       relatedServices={[
         {
@@ -39,8 +39,8 @@ export default function Page() {
         },
         {
           slug: 'cazier-auto',
-          label: 'Cazier auto online',
-          desc: 'Istoricul real al sancțiunilor tale rutiere, de la Poliție.',
+          label: 'Cazier auto',
+          desc: 'Istoricul real al sancțiunilor tale rutiere, eliberat de Poliție.',
         },
         {
           href: '/tools/verificare-rovinieta-online/',
@@ -67,7 +67,7 @@ export default function Page() {
         },
         {
           q: 'Care e diferența dintre Ghișeul.ro și eGhișeul.ro?',
-          a: 'Ghișeul.ro este platforma oficială a statului pentru plata taxelor și amenzilor. eGhișeul.ro (noi) este un serviciu privat de asistență pentru obținerea documentelor (cazier, extras CF, certificate). Nu procesăm amenzi și NU trimitem niciodată SMS-uri cu linkuri de plată. Escrocii au clonat platforma statului pe domeniul fals ghiiseul.cc.',
+          a: 'Ghișeul.ro este platforma oficială a statului pentru plata taxelor și amenzilor. eGhișeul.ro (noi) este un site privat, fără legătură cu statul, care intermediază documente precum extrasul de carte funciară sau certificatul constatator. Nu procesăm amenzi și NU trimitem niciodată SMS-uri cu linkuri de plată. Escrocii au clonat platforma statului pe domeniul fals ghiiseul.cc.',
         },
         {
           q: 'Plata redusă a amenzii în 15 zile există cu adevărat?',
@@ -154,8 +154,8 @@ export default function Page() {
       <p>
         Pentru că numele se aseamănă, o spunem direct: Ghișeul.ro este platforma
         oficială a statului pentru plata taxelor și amenzilor. eGhișeul.ro, site-ul
-        pe care ești acum, este un serviciu privat de asistență pentru obținerea documentelor
-        (cazier judiciar și auto, extras de carte funciară, certificate de stare civilă).{' '}
+        pe care ești acum, este un site privat, fără legătură cu statul, care intermediază documente
+        precum extrasul de carte funciară sau certificatul constatator.{' '}
         Nu procesăm amenzi și nu trimitem niciodată SMS-uri cu linkuri de plată.{' '}
         Orice comunicare de la noi vine pe emailul cu care ai plasat o comandă, referitor la acea
         comandă.

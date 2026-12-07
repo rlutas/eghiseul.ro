@@ -81,8 +81,8 @@ export function WhyUsSection() {
               Expertiză și încredere în obținerea documentelor
             </h2>
             <p className="text-base lg:text-[17px] leading-relaxed text-neutral-600 mb-8">
-              Din 2023, ajutăm românii din țară și din diaspora să obțină online <strong className="text-secondary-900">cazierul
-              judiciar</strong>, a <strong className="text-secondary-900">certificatelor de stare civilă</strong> și a altor documente,
+              Din 2023, ajutăm românii din țară și din diaspora să obțină online <strong className="text-secondary-900">extrasul
+              de carte funciară</strong>, <strong className="text-secondary-900">certificatul constatator</strong> și alte documente,
               fără deplasări la ghișee.
             </p>
 

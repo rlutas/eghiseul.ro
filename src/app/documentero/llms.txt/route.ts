@@ -13,19 +13,16 @@ export function GET(): Response {
   const lines = [
     '# documentero.ro',
     '',
-    '> Serviciu privat din România (eDigitalizare SRL, Satu Mare) care obține online acte de stare civilă: duplicat certificat de naștere, duplicat certificat de căsătorie, adeverință privind statutul civil (certificat de celibat) și extrase multilingve (Convenția CIEC nr. 16). Clientul completează formularul și semnează împuternicirea pe telefon; cererea se depune la starea civilă pe bază de împuternicire; originalul ajunge prin curier, în România sau în străinătate. Nu suntem instituție publică; actele le eliberează oficiile de stare civilă.',
+    '> Site informativ despre actele de stare civilă din România: duplicatul certificatului de naștere, duplicatul certificatului de căsătorie, adeverința privind statutul civil (certificatul de celibat) și extrasele multilingve (Convenția CIEC nr. 16). Explică cine poate cere actul, ce acte sunt necesare, termenele legale și cum se folosește actul în străinătate. Nu este site al unei instituții publice; actele le eliberează serviciile de stare civilă (S.P.C.L.E.P., primării) și, în străinătate, consulatele României.',
     '',
-    '## Servicii',
+    '## Acte de stare civilă',
     ...services,
     '',
     '## Ghiduri',
     ...guides,
     '',
     '## Despre',
-    `- [Despre noi](${base}/despre/): firma, cum lucrăm`,
-    `- [Contact](${base}/contact/)`,
-    `- [Termeni și condiții](${base}/termeni-si-conditii/)`,
-    `- [Politica de anulare](${base}/politica-de-anulare/)`,
+    `- [Despre site](${base}/despre/): ce găsești pe documentero.ro și de unde vin informațiile`,
     '',
   ];
   return new Response(lines.join('\n'), {

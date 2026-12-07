@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { CazierFiscalGuide, GuideLink } from '@/components/cazierfiscal/guide';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { cazierFiscalArticleGraph } from '@/lib/seo/cazierfiscal-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
-
-export const revalidate = 3600;
 
 const PATH = '/ghiduri/valabilitate-cazier-fiscal/';
 const PUBLISHED = '2026-11-25';
-const UPDATED = '2026-11-25';
+const UPDATED = '2026-12-07';
 const TITLE = 'Cazier fiscal: cât e valabil, ce conține și când se șterge';
 const DESCRIPTION =
   'Certificatul de cazier fiscal e valabil 30 de zile și doar pentru scopul din cerere. Ce fapte se înscriu, ce nu se înscrie și după cât timp ies din evidență, cu articolele din OG 39/2015.';
@@ -27,8 +24,7 @@ const SOURCES = [
   ['Codul de procedură fiscală, Legea nr. 207/2015 (legislatie.just.ro)', 'https://legislatie.just.ro/Public/DetaliiDocument/170007'],
 ] as const;
 
-export default async function Page() {
-  const p = await getServicePricing('cazier-fiscal');
+export default function Page() {
   const graph = cazierFiscalArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -47,7 +43,6 @@ export default async function Page() {
       updated={UPDATED}
       graph={graph}
       sources={SOURCES}
-      price={lei(p.basePrice)}
       summary={[
         <>Certificatul e valabil 30 de zile de la emitere și numai pentru scopul trecut pe el (OG 39/2015, art. 9 alin. 7).</>,
         <>În cazier ajung amenzile și condamnările pe legi fiscale, contabile, vamale și de disciplină financiară, plus câteva situații ale firmelor. Avertismentul nu ajunge (art. 4).</>,
@@ -62,7 +57,6 @@ export default async function Page() {
         ['daca-e-o-greseala', 'Dacă în cazier e o greșeală'],
       ]}
       readMinutes={5}
-      orderLead="Dacă îți trebuie un certificat nou pentru un dosar, îl poți comanda online: semnezi împuternicirea pe telefon, iar cererea se depune pe baza ei. Certificatul vine pe email. Gratuit îl iei tot de la ANAF, din SPV sau de la ghișeu."
     >
       <h2 id="cat-e-valabil">Cât e valabil certificatul</h2>
       <p>
@@ -166,8 +160,8 @@ export default async function Page() {
         contencios administrativ și fiscal, în 30 de zile (art. 11). Contestația merge și când greșeala nu e a ANAF.
       </p>
       <p>
-        Vrei doar certificatul, fără bătăi de cap? Îl poți cere singur, <Link href="/ghiduri/cazier-fiscal-din-spv/">din SPV</Link>,
-        sau îl comanzi online: <Link href="/">cazier fiscal online, fără SPV</Link>, {lei(p.basePrice)} lei.
+        Vrei doar certificatul? Îl poți cere singur, <Link href="/ghiduri/cazier-fiscal-din-spv/">din SPV</Link>, de la
+        ghișeul ANAF sau printr-un împuternicit: <Link href="/">cazier fiscal online</Link>.
       </p>
     </CazierFiscalGuide>
   );

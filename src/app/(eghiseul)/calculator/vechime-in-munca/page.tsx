@@ -153,8 +153,7 @@ export default function Page() {
         <li><strong>Suprapunerea perioadelor:</strong> dacă ai avut două contracte simultan, timpul se numără o singură dată pentru vechime.</li>
       </ul>
       <p>
-        Dacă pregătești un dosar administrativ care cere și un certificat de integritate, poți obține
-        rapid online{' '}
+        Dacă pregătești un dosar administrativ care cere și un certificat de integritate, vezi și ce arată{' '}
         <Link href="/servicii/cazier-judiciar-online/">cazierul judiciar</Link>. Pentru alte estimări
         utile, vezi și calculatorul de{' '}
         <Link href="/calculator/zile-concediu-odihna/">zile de concediu de odihnă</Link> sau cel de{' '}

@@ -8,7 +8,7 @@ const DESCRIPTION =
   'Cine trebuie să prezinte cazierul judiciar și certificatul de integritate comportamentală la angajarea în ' +
   'învățământ, cât sunt valabile, dacă se depun din nou la fiecare 6 luni și cum le obții — gratuit sau online.';
 const DATE_PUBLISHED = '2026-07-29';
-const DATE_MODIFIED = '2026-07-29';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -29,18 +29,18 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="29 iulie 2026"
-      updatedLabel="29 iulie 2026"
+      updatedLabel="7 decembrie 2026"
       imageAlt="Cazier judiciar și certificat de integritate comportamentală pentru cadre didactice"
       relatedServices={[
         {
           slug: 'certificat-integritate',
           label: 'Certificat de Integritate Comportamentală',
-          desc: 'Obține certificatul online, fără drum la ghișeu.',
+          desc: 'Ce arată, cine îl eliberează și cât e valabil.',
         },
         {
           slug: 'cazier-judiciar',
-          label: 'Cazier Judiciar Online',
-          desc: 'Document IGPR, livrat rapid pe email.',
+          label: 'Cazier Judiciar',
+          desc: 'Documentul eliberat de Poliția Română, valabil 6 luni.',
         },
         {
           href: '/servicii/cazier-judiciar-online/',
@@ -72,7 +72,7 @@ export default function Page() {
         },
         {
           q: 'Cum le obțin rapid dacă nu ajung la ghișeu?',
-          a: 'Prin eGhișeul.ro completezi o singură cerere online pentru ambele documente, încarci actul de identitate și un selfie, iar noi ne ocupăm de tot. Primești documentele pe email și WhatsApp, iar la nevoie adăugăm traducere legalizată sau apostilă de la Haga.',
+          a: 'Online și gratuit, prin HUB MAI (și ghiseul.ro pentru cazier), dacă ai cont validat. Altfel, cererea se depune la ghișeul de poliție, personal sau prin împuternicit; pentru străinătate se adaugă de regulă traducerea legalizată și apostila de la Haga.',
         },
       ]}
     >
@@ -190,24 +190,14 @@ export default function Page() {
         identificare video, o singură dată) și răbdare în perioada de vârf, când platformele răspund greu.
       </p>
 
-      <h2>Cum le obții prin eGhișeul, fără drumuri</h2>
+      <h2>Dacă nu ajungi la ghișeu</h2>
       <p>
-        Dacă nu ai cont validat, ești plecat din țară, lucrezi în altă localitate decât cea de domiciliu sau pur
-        și simplu nu ai timp de ghișee în săptămânile dinaintea școlii, le poți comanda pe amândouă online, dintr-o
-        singură cerere:
-      </p>
-      <ol>
-        <li>
-          completezi <Link href={serviceUrl('certificat-integritate')}>formularul pentru certificatul de
-          integritate</Link> pe eGhișeul.ro — durează câteva minute, iar cazierul îl bifezi în aceeași cerere;
-        </li>
-        <li>încarci actul de identitate și un selfie pentru verificarea identității;</li>
-        <li>semnezi împuternicirea electronic, direct în formular;</li>
-        <li>primești documentele pe email și WhatsApp, iar la cerere și în original, prin curier.</li>
-      </ol>
-      <p>
-        Pentru posturi în străinătate sau la școli internaționale, adăugăm la aceeași comandă traducerea
-        legalizată și apostila de la Haga.
+        Dacă nu ai cont validat, ești plecat din țară sau lucrezi în altă localitate decât cea de domiciliu,
+        cererea se poate depune și prin împuternicit (pentru cazier, cu procură notarială sau prin avocat). Actele
+        cerute și valabilitatea sunt în ghidul despre{' '}
+        <Link href={serviceUrl('certificat-integritate')}>certificatul de integritate comportamentală</Link>.
+        Pentru posturi în străinătate sau la școli internaționale, documentele au nevoie de regulă de traducere
+        legalizată și de apostila de la Haga.
       </p>
 
       <h2>Greșelile care blochează dosarele în septembrie</h2>

@@ -8,7 +8,7 @@ const DESCRIPTION =
   'Culorile, filigranul și codul unic de pe noile certificate de naștere, căsătorie, divorț și deces, ' +
   'plus schimbarea care contează cu adevărat după SIIEASC: le poți cere de la orice primărie din țară.';
 const DATE_PUBLISHED = '2025-01-01';
-const DATE_MODIFIED = '2026-09-09';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -29,10 +29,10 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="ianuarie 2025"
-      updatedLabel="9 septembrie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
-        { slug: 'certificat-nastere', label: 'Certificat de Naștere', desc: 'Duplicat de la starea civilă, livrat prin curier.' },
-        { slug: 'certificat-casatorie', label: 'Certificat de Căsătorie', desc: 'Duplicat obținut de la starea civilă, livrat oriunde.' },
+        { slug: 'certificat-nastere', label: 'Certificat de Naștere', desc: 'Cum se cere duplicatul de la starea civilă.' },
+        { slug: 'certificat-casatorie', label: 'Certificat de Căsătorie', desc: 'Cine îl poate cere și de unde se eliberează.' },
       ]}
       faqs={[
         {
@@ -221,21 +221,13 @@ export default function Page() {
       <p>
         Legea 119/1996 permite eliberarea certificatului către trei categorii: titularul, persoana
         împuternicită prin <strong>procură specială autentificată</strong> și avocatul care are{' '}
-        <strong>împuternicire avocațială</strong>. Diferențele practice dintre o procură la notarul străin, una
-        la consulat și împuternicirea avocațială sunt în{' '}
-        <a href="https://documentero.ro/ghiduri/procura-din-strainatate-notar-consulat-avocat/">
-          ghidul despre procura din străinătate
-        </a>
-        .
+        <strong>împuternicire avocațială</strong>.
       </p>
       <p>
-        Prin{' '}
-        <Link href={serviceUrl('certificat-nastere')}>serviciul de certificat de naștere</Link> și
-        prin cel de{' '}
-        <Link href={serviceUrl('certificat-casatorie')}>certificat de căsătorie</Link>, cererea se
-        depune la starea civilă în baza împuternicirii pe care o semnezi online, iar documentul, emis de
-        instituție, ajunge la adresa ta, în țară sau afară. Noi nu emitem nimic și nu putem grăbi
-        un act care nu se găsește; ce plătești e demersul și transportul.
+        Ce acte îți trebuie și cine poate depune cererea găsești în ghidurile despre{' '}
+        <Link href={serviceUrl('certificat-nastere')}>certificatul de naștere</Link> și despre{' '}
+        <Link href={serviceUrl('certificat-casatorie')}>certificatul de căsătorie</Link>. În ambele
+        cazuri, documentul îl eliberează starea civilă, care îl livrează la adresa indicată în cerere.
       </p>
       <p>
         Dacă ești în România și ai o dimineață liberă, mergi la ghișeu. De când poți alege orice

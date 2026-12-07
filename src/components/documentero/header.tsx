@@ -2,8 +2,6 @@ import Link from 'next/link';
 import {
   DOCUMENTERO_NAV,
   DOCUMENTERO_SERVICES_MENU,
-  DOCUMENTERO_TRACK_HREF,
-  documenteroOrderHref,
   type DocumenteroServiceIcon,
 } from '@/config/documentero-nav';
 import { DocumenteroLogo } from './logo';
@@ -15,12 +13,11 @@ import { DocumenteroLogo } from './logo';
  * (src/app/(order)/layout.tsx). Design: docs/documentero/design.md.
  *
  * - `active` is the public path of the current page (e.g. `/certificat-de-nastere/`);
- *   a service page lights up "Servicii".
- * - "Servicii" opens a mega menu (hover / keyboard focus-within) with all five
- *   services: icon, hint, link to the page and a "Comandă" button straight to
- *   the wizard. Ghiduri, Despre, Contact are plain links.
- * - No "Contul meu": documentero sells without an account. The right-hand
- *   link is order tracking, the same `/comanda/status/` page as on eghiseul.
+ *   a document page lights up "Acte".
+ * - "Acte" opens a mega menu (hover / keyboard focus-within) with the five
+ *   document pages: icon, hint, link. Ghiduri and Despre are plain links.
+ * - documentero.ro is an informational site (12.2026): no order, tracking
+ *   or contact links.
  * - Under 1024px: a <details> menu — works without JavaScript.
  */
 export function HeaderDocumentero({ active }: { active?: string }) {
@@ -31,7 +28,7 @@ export function HeaderDocumentero({ active }: { active?: string }) {
     <header className="sticky top-0 z-40 border-b border-d-line bg-d-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-[1312px] items-center justify-between gap-3 px-3 sm:gap-6 sm:px-6 lg:px-8">
         <Link href="/" aria-label="documentero.ro — Acasă" className="shrink-0 transition-opacity hover:opacity-85">
-          {/* Smaller lockup under 640px so logo + CTA + burger fit a 360px phone */}
+          {/* Smaller lockup under 640px */}
           <span className="sm:hidden"><DocumenteroLogo size={18} /></span>
           <span className="hidden sm:inline"><DocumenteroLogo size={22} /></span>
         </Link>
@@ -55,20 +52,6 @@ export function HeaderDocumentero({ active }: { active?: string }) {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <Link
-            href={DOCUMENTERO_TRACK_HREF}
-            className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-[10px] px-3 text-[15px] font-medium text-d-ink transition-colors hover:bg-d-soft/60 sm:inline-flex"
-          >
-            <TrackIcon />
-            Urmărește comanda
-          </Link>
-          <Link
-            href="/#acte"
-            className="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-d-ink px-3.5 text-[15px] font-bold text-d-bg transition-[transform,opacity] duration-200 hover:-translate-y-px hover:opacity-90 sm:px-5"
-          >
-            <span className="sm:hidden">Comandă</span>
-            <span className="hidden sm:inline">Comandă online</span>
-          </Link>
           <MobileMenu active={path} />
         </div>
       </div>
@@ -104,25 +87,19 @@ function MegaMenu({ label, href, current }: { label: string; href: string; curre
                     <span className="truncate text-[13px] text-d-muted">{s.hint}</span>
                   </span>
                 </Link>
-                <Link
-                  href={documenteroOrderHref(s.orderSlug)}
-                  className="inline-flex h-9 shrink-0 items-center rounded-lg border border-d-line bg-d-card px-3 text-[13px] font-bold text-d-ink transition-colors hover:border-d-acc hover:bg-d-acc"
-                >
-                  Comandă
-                </Link>
               </div>
             ))}
             <Link
               href="/#acte"
               className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-d-line p-3 text-[14px] font-semibold text-d-muted transition-colors hover:border-d-acc hover:text-d-ink"
             >
-              Toate actele, cu prețuri și termene
+              Toate actele de stare civilă
               <Arrow />
             </Link>
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-d-line px-3 pt-3 text-[13px] text-d-muted">
-            <span>Semnezi împuternicirea pe telefon. Curier oriunde.</span>
-            <Link href="/despre/" className="font-semibold text-d-ink hover:text-d-acc">Cine suntem</Link>
+            <span>Ghid despre actele de stare civilă din România.</span>
+            <Link href="/ghiduri/" className="font-semibold text-d-ink hover:text-d-acc">Ghiduri</Link>
           </div>
         </div>
       </div>
@@ -144,7 +121,7 @@ function MobileMenu({ active }: { active: string }) {
         aria-label="Meniu principal"
         className="absolute right-0 top-[calc(100%+10px)] z-50 flex w-[min(92vw,380px)] flex-col gap-1 rounded-2xl border border-d-line bg-d-card p-2 shadow-[0_24px_48px_rgba(15,42,34,0.14)]"
       >
-        <span className="px-3 pb-1 pt-2 text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Servicii</span>
+        <span className="px-3 pb-1 pt-2 text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Acte</span>
         {DOCUMENTERO_SERVICES_MENU.map((s) => {
           const current = s.href.split('#')[0] === active;
           return (
@@ -152,9 +129,6 @@ function MobileMenu({ active }: { active: string }) {
               <Link href={s.href} aria-current={current ? 'page' : undefined} className="flex flex-1 items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-d-ink hover:bg-d-soft/60">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-d-soft text-d-ink"><ServiceIcon kind={s.icon} size={18} /></span>
                 {s.label}
-              </Link>
-              <Link href={documenteroOrderHref(s.orderSlug)} className="mr-2 rounded-lg bg-d-acc px-2.5 py-1.5 text-[12px] font-bold text-d-ink">
-                Comandă
               </Link>
             </div>
           );
@@ -170,19 +144,12 @@ function MobileMenu({ active }: { active: string }) {
             {i.label}
           </Link>
         ))}
-        <Link
-          href={DOCUMENTERO_TRACK_HREF}
-          className="mt-1 flex items-center gap-2 rounded-xl border-t border-d-line px-3 py-3 text-[15px] font-semibold text-d-ink hover:bg-d-soft/60"
-        >
-          <TrackIcon />
-          Urmărește comanda
-        </Link>
       </nav>
     </details>
   );
 }
 
-/** Line icons for the five services — one per document type, drawn in the brand ink. */
+/** Line icons for the five document pages — one per document type, drawn in the brand ink. */
 function ServiceIcon({ kind, size = 20 }: { kind: DocumenteroServiceIcon; size?: number }) {
   const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true };
   switch (kind) {
@@ -232,15 +199,6 @@ function Arrow() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function TrackIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 8 12 3 3 8v8l9 5 9-5z" />
-      <path d="M3 8l9 5 9-5M12 13v8" />
     </svg>
   );
 }

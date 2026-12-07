@@ -9,13 +9,8 @@ import { AI_ASSISTANT_FETCHERS, AI_CRAWLERS } from '@/lib/seo/ai-bots';
 const DISALLOW = ['/admin/', '/api/', '/comanda/', '/auth/', '/account/', '/orders/', '/completare/', '/reincarca-poza/'];
 
 export function GET(): Response {
-  // Same groups as eghiseul's robots.ts: every AI crawler explicitly allowed;
-  // assistant fetchers may open the first order step (still noindex).
-  const assistantDisallow = DISALLOW.filter((p) => p !== '/comanda/').concat([
-    '/comanda/checkout/',
-    '/comanda/success/',
-    '/comanda/status/',
-  ]);
+  // Same groups as eghiseul's robots.ts: every AI crawler explicitly allowed.
+  // Informational site (07.12.2026): no order step is open to anyone.
   const group = (agents: string[], disallow: string[]) => [
     ...agents.map((a) => `User-agent: ${a}`),
     'Allow: /',
@@ -25,7 +20,7 @@ export function GET(): Response {
   const lines = [
     ...group(['*'], DISALLOW),
     ...group([...AI_CRAWLERS], DISALLOW),
-    ...group([...AI_ASSISTANT_FETCHERS], assistantDisallow),
+    ...group([...AI_ASSISTANT_FETCHERS], DISALLOW),
     `Sitemap: ${BRANDS.cazierfiscal.baseUrl}/sitemap.xml`,
     '',
   ];

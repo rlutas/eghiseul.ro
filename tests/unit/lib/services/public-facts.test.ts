@@ -36,7 +36,6 @@ describe('toPublicServiceFact', () => {
 
 describe('homepage FAQ terms', () => {
   const facts: PublicServiceFacts = {
-    'cazier-judiciar': toPublicServiceFact(row('cazier-judiciar', '198', '3-5 zile lucrătoare', '1-2 zile lucrătoare')),
     'extras-carte-funciara': toPublicServiceFact(row('extras-carte-funciara', '89', '2 zile lucrătoare')),
     'certificat-constatator': toPublicServiceFact(row('certificat-constatator', '89', 'câteva minute (24/7)')),
   };
@@ -44,10 +43,15 @@ describe('homepage FAQ terms', () => {
   it('takes every term from the services row, no hardcoded 24-48 / instant', () => {
     const text = toFaqSchemaPairs(buildHomepageFaqItems(facts)).map((f) => f.answer).join('\n');
     expect(text).not.toMatch(/24-48|24–48|instant/i);
-    expect(text).toContain('3-5 zile lucrătoare');
-    expect(text).toContain('1-2 zile lucrătoare');
     expect(text).toContain('extras de carte funciară în 2 zile lucrătoare');
     expect(text).toContain('certificat constatator ONRC în câteva minute (24/7)');
+  });
+
+  it('does not present discontinued services (cazier, stare civilă) as offered', () => {
+    const text = toFaqSchemaPairs(buildHomepageFaqItems(facts))
+      .map((f) => `${f.question} ${f.answer}`)
+      .join('\n');
+    expect(text).not.toMatch(/cazier|na[sș]tere|c[aă]s[aă]torie|celibat|integritate|multilingv/i);
   });
 
   it('leaves the term out when the DB lookup failed, instead of guessing', () => {

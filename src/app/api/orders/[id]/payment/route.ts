@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { isServiceDiscontinued, DISCONTINUED_SERVICE_MESSAGE } from '@/lib/services/discontinued';
 import { appBaseForOrder, stripeBrandingForOrder } from '@/lib/brand/for-order'
 import { createClient } from '@/lib/supabase/server'
 import { createClient as createServiceClient } from '@supabase/supabase-js'
@@ -153,6 +154,14 @@ export async function POST(request: NextRequest, { params }: RouteParams) {
           }
         },
         { status: 400 }
+      )
+    }
+
+    // Discontinued services accept no new payments.
+    if (isServiceDiscontinued(order.services?.slug)) {
+      return NextResponse.json(
+        { success: false, error: { code: 'SERVICE_DISCONTINUED', message: DISCONTINUED_SERVICE_MESSAGE } },
+        { status: 410 }
       )
     }
 

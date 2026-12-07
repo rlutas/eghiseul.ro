@@ -2,29 +2,30 @@
  * Copy shared by more than one documentero page (FAQ on the home, the guide
  * list). Page-specific copy stays in the page. Written to the rules in
  * docs/documentero/continut-si-seo.md: short sentences, second person, what
- * happens at the counter, prices at the counter next to ours.
+ * happens at the counter. documentero.ro is informational (12.2026): no copy
+ * here may sell, quote our prices or speak about our orders.
  */
 
 export const HOME_FAQ = [
   {
-    q: 'Cât durează?',
-    a: 'Legal, până la 30 de zile de la depunere. În practică, multe primării eliberează în câteva zile. Adaugă curierul: 1–2 zile în România, 3–7 în străinătate.',
+    q: 'Cât durează eliberarea unui act de stare civilă?',
+    a: 'Legal, până la 30 de zile de la depunerea cererii. Dacă actul e deja în registrul electronic, multe primării îl eliberează pe loc sau în câteva zile; actele vechi, nescanate, durează mai mult.',
   },
   {
-    q: 'Trebuie să merg la notar pentru împuternicire?',
-    a: 'Nu. Împuternicirea se semnează electronic, direct în formular, fără drum la notar.',
+    q: 'Unde se depune cererea pentru un duplicat?',
+    a: 'Din 2024, la orice S.P.C.L.E.P. sau primărie din țară, indiferent unde a fost înregistrat actul (H.G. 255/2024). Din străinătate, la misiunile diplomatice și oficiile consulare ale României.',
   },
   {
-    q: 'Pot cere duplicatul pentru altcineva?',
-    a: 'Pentru copilul tău minor, da. Pentru un adult, doar el poate semna împuternicirea, chiar dacă plătești tu.',
+    q: 'Poate cere altcineva actul în locul meu?',
+    a: 'Părintele pentru copilul minor, da. Pentru un adult, cererea o poate depune o persoană cu procură notarială sau un avocat cu împuternicire avocațială.',
   },
   {
-    q: 'Ce se întâmplă dacă primăria refuză?',
-    a: 'Te sunăm, îți explicăm motivul și, dacă nu se poate rezolva, returnăm banii conform politicii de anulare.',
+    q: 'Cât costă un duplicat la primărie?',
+    a: 'Nimic sau o taxă locală de câțiva lei, stabilită de consiliul local.',
   },
   {
-    q: 'Sunteți instituție de stat?',
-    a: 'Nu. documentero.ro este un serviciu privat al eDigitalizare SRL. Certificatul îl eliberează exclusiv oficiul de stare civilă; noi te ajutăm cu cererea, completată online, și cu livrarea actului.',
+    q: 'documentero.ro este site al unei instituții?',
+    a: 'Nu. documentero.ro este un site informativ. Actele de stare civilă le eliberează exclusiv serviciile de stare civilă (S.P.C.L.E.P., primării) și, în străinătate, consulatele României.',
   },
 ];
 
@@ -38,7 +39,8 @@ export const LEGAL_BASIS = {
 } as const;
 
 /**
- * Our own delivery figures: paid civil-status orders on this platform,
+ * NOT rendered on the documentero pages since they became informational
+ * (12.2026). Kept for the record. Delivery figures: paid civil-status orders on this platform,
  * 07.07.2026 → asOf, days from payment to completion (courier included).
  * Median and 80th percentile (percentile_cont, rounded); the sample is small
  * and says so on the page. Recompute by hand when the numbers move (query in
@@ -84,12 +86,12 @@ export interface GuideMeta {
 export const GUIDES: GuideMeta[] = [
   { slug: 'certificat-de-nastere-pierdut', title: 'Certificat de naștere pierdut: ce faci în 2026', desc: 'Fără declarație la poliție, fără drum la primăria natală. Pașii, actele, termenul real.', category: 'Naștere', minutes: 7, published: true },
   { slug: 'acte-necesare-duplicat-certificat-de-nastere', title: 'Acte necesare pentru duplicatul certificatului de naștere (2026)', desc: 'Lista scurtă, pe cazuri: pentru tine, pentru copil, prin împuternicit, din străinătate. Plus sectoarele din București.', category: 'Naștere', minutes: 6, published: true },
-  { slug: 'cat-dureaza-duplicat-certificat-de-nastere', title: 'Cât durează duplicatul certificatului de naștere și se poate mai repede?', desc: 'Pe loc sau până la 30 de zile: de ce depinde, ce primării au urgență și cât au durat comenzile noastre, pe etape.', category: 'Naștere', minutes: 7, published: true },
+  { slug: 'cat-dureaza-duplicat-certificat-de-nastere', title: 'Cât durează duplicatul certificatului de naștere și se poate mai repede?', desc: 'Pe loc sau până la 30 de zile: de ce depinde, ce primării au urgență și pe ce etape se duc zilele.', category: 'Naștere', minutes: 7, published: true },
   { slug: 'certificat-de-nastere-vechi-tipizat', title: 'Certificat de naștere vechi (model tipizat): mai e valabil în 2026?', desc: 'Da, H.G. 255/2024 o spune expres. Când trebuie totuși schimbat și de unde ceri modelul nou.', category: 'Naștere', minutes: 7, published: true },
   { slug: 'procura-din-strainatate-notar-consulat-avocat', title: 'Procură din străinătate pentru acte de stare civilă: notar, consulat sau avocat', desc: 'Trei căi ca să ceară cineva în locul tău: ce costă, cât durează, ce poate merge prost.', category: 'Diaspora', minutes: 7, published: true },
   { slug: 'transcriere-certificat-de-nastere-strainatate', title: 'Transcrierea certificatului de naștere emis în străinătate', desc: 'Copil născut în Italia sau Spania: cum intră în registrele din România.', category: 'Diaspora', minutes: 8, published: false },
   { slug: 'apostila-acte-stare-civila', title: 'Apostila de la Haga pe acte de stare civilă: când e nevoie și când nu', desc: 'În UE nu mai e nevoie; în afara UE o pune Prefectura pe original și Camera Notarilor pe traducere. Ordinea pașilor, cât costă.', category: 'Diaspora', minutes: 9, published: true },
-  { slug: 'valabilitate-certificat-de-celibat', title: 'Cât e valabil certificatul de celibat: 6 luni sau 90 de zile?', desc: 'Formularul nu are termen; îl pune statul care îl primește. Ce cer cinci țări și când să-l comanzi.', category: 'Celibat', minutes: 7, published: true },
+  { slug: 'valabilitate-certificat-de-celibat', title: 'Cât e valabil certificatul de celibat: 6 luni sau 90 de zile?', desc: 'Formularul nu are termen; îl pune statul care îl primește. Ce cer cinci țări și când să-l ceri.', category: 'Celibat', minutes: 7, published: true },
   { slug: 'acte-casatorie-in-strainatate', title: 'Acte pentru căsătoria în străinătate, pe țări', desc: 'Italia, Spania, Germania, Franța, UK: ce cer fiecare de la un cetățean român.', category: 'Celibat', minutes: 10, published: false },
   { slug: 'duplicat-certificat-de-casatorie-divort', title: 'Duplicat certificat de căsătorie cu mențiunea de divorț', desc: 'Când ai nevoie de el și de ce nu e același lucru cu sentința.', category: 'Căsătorie', minutes: 5, published: false },
 ];

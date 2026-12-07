@@ -9,8 +9,8 @@ const DESCRIPTION =
   'de publicare, martorii, minorii, soțul străin și dovada de la ambasadă. Plus certificatul nou, duplicatul și ' +
   'transcrierea unei căsătorii din străinătate, cu articolele din Codul civil, Legea 119/1996 și HG 255/2024.';
 const DATE_PUBLISHED = '2026-06-22';
-const DATE_MODIFIED = '2026-09-09';
-const OGIMAGE = '/og/services/certificat-casatorie.png';
+const DATE_MODIFIED = '2026-12-07';
+const OGIMAGE = '/og/ghid-informativ.png';
 
 export const revalidate = 86400;
 
@@ -32,12 +32,12 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="22 iunie 2026"
-      updatedLabel="9 septembrie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
         {
           slug: 'certificat-casatorie',
           label: 'Certificat de Căsătorie',
-          desc: 'Exemplar nou de la starea civilă, livrat prin curier.',
+          desc: 'Cine îl poate cere și de unde se eliberează un exemplar nou.',
         },
         {
           slug: 'certificat-celibat',
@@ -260,11 +260,11 @@ export default function Page() {
         legalizează după un original pe care trebuie să îl ai.
       </p>
       <p>
-        Pe bază de împuternicire, pe care o semnezi online, funcționează{' '}
-        <Link href={serviceUrl('certificat-casatorie')}>serviciul nostru de certificat de căsătorie</Link>
-        : cererea se depune la starea civilă, care eliberează documentul, iar el ajunge la adresa ta, în țară
-        sau în străinătate. Ce plătești e demersul și transportul; dacă ești în România și ai un
-        ghișeu aproape, mergi personal.
+        Cine poate cere duplicatul, de unde și ce acte îți trebuie am adunat în{' '}
+        <Link href={serviceUrl('certificat-casatorie')}>ghidul despre certificatul de căsătorie</Link>
+        . Cererea se depune la starea civilă, care eliberează documentul; dacă ești în România și ai un
+        ghișeu aproape, mergi personal; altfel îl poate cere o persoană cu procură specială sau un
+        avocat cu împuternicire avocațială.
       </p>
 
       <h2>Căsătoria încheiată în străinătate</h2>
@@ -311,15 +311,11 @@ export default function Page() {
       <p>
         Pentru o căsătorie încheiată în România, cetățeanul român nu depune certificat de celibat;
         lipsa unei căsătorii anterioare rezultă din evidențele de stare civilă. Documentul e cerut
-        românilor de autoritățile din străinătate, ca dovadă că nu sunt deja căsătoriți, și îl
-        obținem prin{' '}
-        <Link href={serviceUrl('certificat-celibat')}>serviciul de certificat de celibat</Link>.
-        Adeverința nu are termen scris pe ea; ce vechime acceptă Germania, Italia, Spania sau Franța
-        am adunat într-un{' '}
-        <a href="https://documentero.ro/ghiduri/valabilitate-certificat-de-celibat/">
-          ghid despre valabilitatea certificatului de celibat
-        </a>
-        . Pentru drumul invers, un dosar românesc depus într-un stat al Convenției de la Viena,{' '}
+        românilor de autoritățile din străinătate, ca dovadă că nu sunt deja căsătoriți; cum se cere
+        am explicat în{' '}
+        <Link href={serviceUrl('certificat-celibat')}>ghidul despre certificatul de celibat</Link>.
+        Adeverința nu are termen scris pe ea; vechimea acceptată o stabilește autoritatea străină
+        care o cere. Pentru drumul invers, un dosar românesc depus într-un stat al Convenției de la Viena,{' '}
         <Link href={serviceUrl('extras-multilingv-certificat-casatorie')}>
           extrasul multilingv al actului de căsătorie
         </Link>{' '}

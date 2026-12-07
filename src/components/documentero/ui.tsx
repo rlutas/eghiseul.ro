@@ -150,32 +150,6 @@ export function ActeList({ items }: { items: string[] }) {
   );
 }
 
-/** "La ghișeu, singur / Prin documentero.ro" — honest comparison. */
-export function CompareTable({ rows }: { rows: Array<[string, string, string]> }) {
-  return (
-    <Card className="pb-1.5 pt-5">
-      <div className="hidden grid-cols-[1.4fr_1fr_1fr] px-5 pb-3 text-[13px] font-bold uppercase tracking-[0.06em] text-d-muted sm:grid">
-        <span />
-        <span>La ghișeu, singur</span>
-        <span className="text-d-acc">Prin documentero.ro</span>
-      </div>
-      {rows.map(([a, b, c]) => (
-        <div key={a} className="grid grid-cols-1 gap-1 border-t border-d-line px-5 py-3.5 text-[15px] sm:grid-cols-[1.4fr_1fr_1fr] sm:gap-0">
-          <span className="font-semibold">{a}</span>
-          <span className="text-d-muted">
-            <span className="sm:hidden">La ghișeu: </span>
-            {b}
-          </span>
-          <span>
-            <span className="sm:hidden">Prin noi: </span>
-            {c}
-          </span>
-        </div>
-      ))}
-    </Card>
-  );
-}
-
 export function Initials({ text, tone = 0, size = 44 }: { text: string; tone?: 0 | 1 | 2; size?: number }) {
   const bg = ['bg-d-soft', 'bg-[#CFEDE0]', 'bg-[#BFE6D3]'][tone];
   return (
@@ -324,7 +298,11 @@ export function InfoTable({ head, rows }: { head: string[]; rows: string[][] }) 
   );
 }
 
-/** The long content block shared by the service pages (intro + acte + table + diaspora + guides). */
+/**
+ * The long content block shared by the document pages (intro + acte + the
+ * counter facts + diaspora + guides). Informational only (12.2026): no
+ * comparison with an ordering service, no prices.
+ */
 export function SeoBlock({
   title,
   intro,
@@ -337,11 +315,12 @@ export function SeoBlock({
   title: string;
   intro: string[];
   acte: string[];
-  rows: Array<[string, string, string]>;
+  /** [aspect, what happens at the counter / consulate] */
+  rows: Array<[string, string]>;
   diasporaTitle: string;
   diaspora: string[];
-  /** A guide without `href` is in the writing queue: rendered as text, never linked to the index. */
-  guides: Array<{ title: string; desc: string; href?: string }>;
+  /** Only published guides; unpublished ones are not shown. */
+  guides: Array<{ title: string; desc: string; href: string }>;
 }) {
   return (
     <>
@@ -353,16 +332,11 @@ export function SeoBlock({
         <Card className="flex flex-col gap-3.5 self-start p-6 lg:col-span-4 lg:col-start-9">
           <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Acte necesare</span>
           <ActeList items={acte} />
-          <span className="text-[13px] text-d-muted">Nu ai nevoie de programare și nici de certificatul vechi.</span>
         </Card>
       </Section>
       <Section className="mt-20 flex flex-col gap-5 lg:mt-28">
-        <H2 className="sm:text-[32px]">La ghișeu sau prin noi: ce diferă</H2>
-        <CompareTable rows={rows} />
-        <p className="m-0 text-[14px] text-d-muted">
-          Îl poți obține și singur, gratuit sau cu o taxă locală de câțiva lei. La noi plătești cererea completată
-          online, urmărirea ei și livrarea actului.
-        </p>
+        <H2 className="sm:text-[32px]">Pe scurt: procedura la ghișeu</H2>
+        <InfoTable head={['', 'Ce trebuie să știi']} rows={rows} />
       </Section>
       <Section className="mt-20 grid gap-6 lg:mt-28 lg:grid-cols-12">
         <div className="flex flex-col gap-3 lg:col-span-4">
@@ -373,24 +347,19 @@ export function SeoBlock({
           <Prose paras={diaspora} />
         </div>
       </Section>
-      <Section className="mt-20 flex flex-col gap-4 lg:mt-28">
-        <H2 className="sm:text-[28px]">Ghiduri pe subiect</H2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {guides.map((g) =>
-            g.href ? (
+      {guides.length > 0 && (
+        <Section className="mt-20 flex flex-col gap-4 lg:mt-28">
+          <H2 className="sm:text-[28px]">Ghiduri pe subiect</H2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {guides.map((g) => (
               <Link key={g.title} href={g.href} className="flex flex-col gap-1.5 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
                 <span className="text-[16px] font-bold leading-[1.3]">{g.title}</span>
                 <span className="text-[13px] text-d-muted">{g.desc}</span>
               </Link>
-            ) : (
-              <div key={g.title} className="flex flex-col gap-1.5 rounded-2xl border border-dashed border-d-line p-5 opacity-80">
-                <span className="text-[16px] font-bold leading-[1.3]">{g.title}</span>
-                <span className="text-[13px] text-d-muted">{g.desc} · în lucru</span>
-              </div>
-            ),
-          )}
-        </div>
-      </Section>
+            ))}
+          </div>
+        </Section>
+      )}
     </>
   );
 }

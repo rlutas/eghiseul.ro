@@ -3,7 +3,6 @@ import { Bricolage_Grotesque } from 'next/font/google';
 import { FooterCazierFiscal } from '@/components/cazierfiscal/footer';
 import { RevealObserver } from '@/components/documentero/reveal';
 import { BrandProvider } from '@/lib/brand/client';
-import { CookieConsent } from '@/components/consent/cookie-consent';
 import { BRANDS } from '@/lib/brand/brands';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
 
@@ -53,7 +52,6 @@ export default function CazierFiscalLayout({ children }: { children: React.React
         {children}
         <FooterCazierFiscal />
         <RevealObserver />
-        <CookieConsent />
       </div>
     </BrandProvider>
   );

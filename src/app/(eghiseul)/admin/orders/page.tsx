@@ -282,7 +282,7 @@ export default function AdminOrdersPage() {
 
   // Load service options once for the dropdown.
   useEffect(() => {
-    fetch('/api/services')
+    fetch('/api/services?all=1')
       .then((r) => r.json())
       .then((d) => {
         // /api/services wraps the list: { success, data: { services: [...] } }.

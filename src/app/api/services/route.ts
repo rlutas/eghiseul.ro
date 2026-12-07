@@ -1,3 +1,4 @@
+import { isServiceDiscontinued } from '@/lib/services/discontinued'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
@@ -65,7 +66,9 @@ export async function GET(request: NextRequest) {
     }
 
     // Transform to API response format
-    const transformedServices = services?.map(service => ({
+    // Discontinued services are not offered; `?all=1` (admin order filters) keeps them.
+    const includeAll = request.nextUrl.searchParams.get('all') === '1'
+    const transformedServices = services?.filter(s => includeAll || !isServiceDiscontinued(s.slug)).map(service => ({
       id: service.id,
       slug: service.slug,
       code: service.code,

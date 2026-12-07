@@ -4,6 +4,7 @@
  
  | Data | Ce s-a livrat | Detalii |
  |---|---|---|
+| 2026-12-07 | ✅ **Catalog restrâns: caziere și stare civilă nu mai primesc comenzi** — `DISCONTINUED_SERVICE_SLUGS`, gărzi 410 pe draft/submit/payment/bank-transfer, `brandSellsService` refuză slugurile oprite, cron-uri de marketing filtrate, warm-up oprit; paginile rămân informative; documentero și cazierfiscal fără comandă și fără date de firmă | [2026-12-07-catalog-servicii-restrans.md](2026-12-07-catalog-servicii-restrans.md) |
 | 2026-12-04 | ✅ **Texte neutre pe paginile de cazier și stare civilă** — eghiseul, documentero, cazierfiscal: procedura descrisă ca „depunere pe bază de împuternicire”, fără insigne/fraze de tip „avocat colaborator”; T&C, confidențialitate, contracte neschimbate | [2026-12-04-texte-pagini-servicii.md](2026-12-04-texte-pagini-servicii.md) |
 | 2026-12-03 | ✅ **Decont avocată noiembrie + cost fix 500 lei/lună la topograf** — `AVOCAT_SETTLEMENTS` 2026-11 (transfer 678,53; retur + dispută TFVDH pe partea cabinetului); `FIXED_MONTHLY_COST` din 2026-11 în decontul topografului (noiembrie 655,37/parte) | [2026-12-03-decont-avocat-noiembrie.md](2026-12-03-decont-avocat-noiembrie.md) |
 | 2026-12-03 | ✅ **Disputele bancare explicate în Decontări** — `DISPUTE_NOTES` (pe charge sau txn), notă pe disputa E-260711-TFVDH (retur + chargeback) și pe taxa de contestare din 16.10 | [2026-12-03-dispute-note-contabil.md](2026-12-03-dispute-note-contabil.md) |

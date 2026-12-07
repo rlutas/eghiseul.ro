@@ -1,12 +1,13 @@
 /**
- * JSON-LD for documentero.ro. Same company (ORGANIZATION), other brand:
- * `Organization` node named documentero.ro with `parentOrganization` eghiseul.ro,
- * a `WebSite` node, and Service/Article graphs anchored on the
- * documentero base URL. No aggregateRating, no invented authors
- * (.claude/rules/content-and-seo.md §3).
+ * JSON-LD for documentero.ro, an informational site about civil-status
+ * documents (birth, marriage, celibacy certificates, multilingual extracts).
+ * The site sells nothing, so the graphs carry no company data (no legal name,
+ * tax id, address or phone) and no Service/Offer nodes: `Organization` named
+ * after the site, `WebSite`, `WebPage`/`Article`, breadcrumb and `FAQPage`
+ * only where the questions are visible. No aggregateRating, no invented
+ * authors (.claude/rules/content-and-seo.md §3).
  */
 import { BRANDS } from '@/lib/brand/brands';
-import { BASE_URL, ORGANIZATION } from './constants';
 import { authorNode, authorSchemaId, SITE_AUTHOR } from './author';
 
 const brand = BRANDS.documentero;
@@ -17,26 +18,8 @@ export function documenteroOrganizationNode() {
     '@type': 'Organization',
     '@id': `${BASE}/#organization`,
     name: brand.name,
-    legalName: ORGANIZATION.legalName,
     url: BASE,
     logo: `${BASE}${brand.ogDefault}`,
-    parentOrganization: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: ORGANIZATION.name, url: BASE_URL },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: ORGANIZATION.address.street,
-      addressLocality: ORGANIZATION.address.locality,
-      addressRegion: ORGANIZATION.address.region,
-      addressCountry: ORGANIZATION.address.country,
-    },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: ORGANIZATION.contactPoint.telephone,
-      email: brand.contactEmail,
-      contactType: 'customer service',
-      areaServed: 'RO',
-      availableLanguage: ['Romanian', 'English'],
-    },
-    sameAs: [BASE_URL, ...ORGANIZATION.sameAs],
   };
 }
 
@@ -63,8 +46,6 @@ export interface DocumenteroServiceInput {
   path: string;
   name: string;
   description: string;
-  serviceType: string;
-  offers: Array<{ name: string; price: number }>;
   datePublished: string;
   dateModified: string;
   breadcrumb: Array<{ name: string; path: string }>;
@@ -72,35 +53,15 @@ export interface DocumenteroServiceInput {
   faq?: Array<{ q: string; a: string }>;
 }
 
+/** Graph of a document page (birth certificate, extract…): WebPage + breadcrumb + FAQ, no Service/Offer. */
 export function documenteroServiceGraph(input: DocumenteroServiceInput) {
   const url = `${BASE}${input.path}`;
-  const prices = input.offers.map((o) => o.price);
   return {
     '@context': 'https://schema.org',
     '@graph': [
       documenteroOrganizationNode(),
       documenteroWebsiteNode(),
       documenteroBreadcrumb(input.breadcrumb, input.path),
-      {
-        '@type': 'Service',
-        '@id': `${url}#service`,
-        name: input.name,
-        description: input.description,
-        serviceType: input.serviceType,
-        url,
-        provider: { '@id': `${BASE}/#organization` },
-        areaServed: { '@type': 'Country', name: 'România' },
-        // Service + Offer only (02.11.2026): the Product node carried a false
-        // free-shipping detail and pulled the page into Merchant listings.
-        offers: {
-          '@type': 'AggregateOffer',
-          lowPrice: Math.min(...prices),
-          highPrice: Math.max(...prices),
-          priceCurrency: 'RON',
-          offerCount: input.offers.length,
-          url,
-        },
-      },
       {
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
@@ -111,8 +72,8 @@ export function documenteroServiceGraph(input: DocumenteroServiceInput) {
         datePublished: input.datePublished,
         dateModified: input.dateModified,
         isPartOf: { '@id': `${BASE}/#website` },
+        publisher: { '@id': `${BASE}/#organization` },
         breadcrumb: { '@id': `${url}#breadcrumb` },
-        about: { '@id': `${url}#service` },
       },
       ...(input.faq && input.faq.length > 0
         ? [
@@ -184,7 +145,7 @@ export function documenteroHomeGraph(faq: Array<{ q: string; a: string }>) {
         '@type': 'WebPage',
         '@id': `${BASE}/#webpage`,
         url: `${BASE}/`,
-        name: 'documentero.ro — acte de stare civilă comandate online, livrate acasă',
+        name: 'documentero.ro — ghid despre actele de stare civilă',
         inLanguage: 'ro-RO',
         isPartOf: { '@id': `${BASE}/#website` },
       },

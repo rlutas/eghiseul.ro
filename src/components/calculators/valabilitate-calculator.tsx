@@ -31,7 +31,7 @@ const RULES: DocRule[] = [
     days: 183,
     basis: 'Legea 290/2004 — valabilitate 6 luni de la eliberare',
     serviceHref: '/servicii/cazier-judiciar-online/',
-    serviceLabel: 'Comandă cazier judiciar nou',
+    serviceLabel: 'Cum obții un cazier judiciar nou',
   },
   {
     key: 'cazier-fiscal',
@@ -39,7 +39,7 @@ const RULES: DocRule[] = [
     days: 30,
     basis: 'OG 39/2015 — valabilitate 30 de zile de la eliberare',
     serviceHref: '/servicii/cazier-fiscal-online/',
-    serviceLabel: 'Comandă cazier fiscal nou',
+    serviceLabel: 'Cum obții un cazier fiscal nou',
   },
   {
     key: 'certificat-integritate',
@@ -47,7 +47,7 @@ const RULES: DocRule[] = [
     days: 183,
     basis: 'Legea 118/2019 — valabilitate 6 luni de la eliberare',
     serviceHref: '/servicii/certificat-de-integritate-comportamentala/',
-    serviceLabel: 'Comandă certificat de integritate nou',
+    serviceLabel: 'Cum obții un certificat de integritate nou',
   },
   {
     key: 'extras-cf-informare',
@@ -82,7 +82,7 @@ const RULES: DocRule[] = [
     basis: 'Fără termen legal — instituțiile acceptă de regulă documente de maximum 30 de zile',
     customary: true,
     serviceHref: '/servicii/cazier-auto-online/',
-    serviceLabel: 'Comandă cazier auto nou',
+    serviceLabel: 'Cum obții un cazier auto nou',
   },
 ];
 

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { serviceUrl } from '@/lib/seo';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 /**
  * Linkuri CRAWLABILE către serviciile înrudite dintr-o verticală.
@@ -23,7 +24,8 @@ export function RelatedServicesLinks({
   title?: string;
   intro?: string;
 }) {
-  const others = services.filter((s) => s.slug !== currentSlug);
+  // Discontinued services are not offered as „documente pe care ți le obținem”.
+  const others = services.filter((s) => s.slug !== currentSlug && !isServiceDiscontinued(s.slug));
   if (others.length === 0) return null;
 
   return (

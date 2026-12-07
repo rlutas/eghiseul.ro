@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { CazierFiscalGuide, GuideLink } from '@/components/cazierfiscal/guide';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { cazierFiscalArticleGraph } from '@/lib/seo/cazierfiscal-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
-
-export const revalidate = 3600;
 
 const PATH = '/ghiduri/cazier-fiscal-sau-certificat-fiscal/';
 const PUBLISHED = '2026-12-01';
-const UPDATED = '2026-12-01';
+const UPDATED = '2026-12-07';
 const TITLE = 'Cazier fiscal, certificat fiscal sau atestare fiscală: care îți trebuie';
 const DESCRIPTION =
   'Trei acte cu nume aproape la fel: cazierul fiscal (sancțiuni), certificatul de atestare fiscală de la ANAF (datorii) și certificatul fiscal de la primărie (taxe locale). Ce arată fiecare, cine îl dă, cât e valabil.';
@@ -26,8 +23,7 @@ const SOURCES = [
   ['Codul de procedură fiscală, Legea nr. 207/2015, art. 158–160 (legislatie.just.ro)', 'https://legislatie.just.ro/Public/DetaliiDocument/170007'],
 ] as const;
 
-export default async function Page() {
-  const p = await getServicePricing('cazier-fiscal');
+export default function Page() {
   const graph = cazierFiscalArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -46,7 +42,6 @@ export default async function Page() {
       updated={UPDATED}
       graph={graph}
       sources={SOURCES}
-      price={lei(p.basePrice)}
       summary={[
         <>Cazierul fiscal (ANAF): sancțiuni pe legi fiscale, contabile, vamale. Gratuit, valabil 30 de zile (OG 39/2015, art. 9).</>,
         <>Certificatul de atestare fiscală (ANAF): datorii la bugetul administrat de ANAF. Se emite în maximum 3 zile lucrătoare (Codul de procedură fiscală, art. 158).</>,
@@ -61,7 +56,6 @@ export default async function Page() {
         ['verificare-cazier-fiscal', 'Poți verifica cazierul fiscal al altcuiva?'],
       ]}
       readMinutes={5}
-      orderLead="Dacă ai nevoie de cazierul fiscal și nu ai SPV, îl poți comanda online: semnezi împuternicirea pe telefon, iar certificatul vine pe email. Atestarea fiscală și certificatul de la primărie nu le obținem noi."
     >
       <h2 id="pe-scurt-diferenta">Diferența, într-un tabel</h2>
       <div className="overflow-x-auto">
@@ -166,8 +160,8 @@ export default async function Page() {
       <p>
         Dacă vrei să știi cum stă un viitor asociat sau angajat, cere-i să-ți aducă certificatul. Pentru propriul tău
         cazier, singura „verificare” pe care o prevede legea e chiar certificatul. Îl ceri gratuit{' '}
-        <Link href="/ghiduri/cazier-fiscal-din-spv/">din SPV</Link> sau de la ghișeu, ori prin noi:{' '}
-        <Link href="/">cazier fiscal online</Link>, {lei(p.basePrice)} lei.
+        <Link href="/ghiduri/cazier-fiscal-din-spv/">din SPV</Link>, de la ghișeu sau printr-un împuternicit; variantele,
+        pe scurt: <Link href="/">cazier fiscal online</Link>.
       </p>
     </CazierFiscalGuide>
   );

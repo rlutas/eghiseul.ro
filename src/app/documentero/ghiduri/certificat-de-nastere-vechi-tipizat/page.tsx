@@ -4,7 +4,6 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, FaqList, H2, InfoTable, RelatedServices, Section, UpdatedLine } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { fmtDateRo, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
@@ -17,7 +16,7 @@ const TITLE = 'Certificat de naștere vechi (model tipizat): mai e valabil în 2
 const DESCRIPTION =
   'Da, legea din 2024 spune expres că certificatele vechi rămân valabile. Când trebuie totuși schimbat, ce aduce modelul nou, de unde îl ceri și cum procedezi dacă locuiești în străinătate.';
 const DATE_PUBLISHED = '2026-10-05';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 const IMAGE = '/images/documentero/certificat-pe-masa.webp';
 
 export const metadata = buildPageMetadata({
@@ -80,8 +79,7 @@ function Ext({ href, children }: { href: string; children: string }) {
   return <a href={href} rel="noopener noreferrer" target="_blank" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">{children}</a>;
 }
 
-export default async function GhidCertificatVechiPage() {
-  const p = await getServicePricing('certificat-nastere');
+export default function GhidCertificatVechiPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -112,7 +110,7 @@ export default async function GhidCertificatVechiPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
                 <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)}</span>
               </div>
@@ -166,7 +164,7 @@ export default async function GhidCertificatVechiPage() {
 
             <H id="s6">Dacă locuiești în străinătate</H>
             <P>Ai trei variante. Prima e consulatul: Normele pun misiunile diplomatice și oficiile consulare de carieră printre emitenții de certificate. Rămâne de văzut cât de repede găsești o programare acolo unde locuiești.</P>
-            <P>A doua e procura specială pentru cineva din țară, făcută la un notar local sau la consulat. Pașii, cu apostilă și traducere, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>. A treia e împuternicirea avocațială, pe temeiul {LEGAL_BASIS.short}. Online, fără drum, îl poți comanda prin serviciul nostru de <A href="/certificat-de-nastere/">duplicat certificat de naștere</A>: semnezi împuternicirea pe telefon, iar cererea se depune pe baza ei.</P>
+            <P>A doua e procura specială pentru cineva din țară, făcută la un notar local sau la consulat. Pașii, cu apostilă și traducere, sunt în <A href="/ghiduri/procura-din-strainatate-notar-consulat-avocat/">ghidul despre procura din străinătate</A>. A treia e împuternicirea avocațială, pe temeiul {LEGAL_BASIS.short}. Avocatul depune cererea pe baza ei, fără procură notarială. Despre act, pe scurt: <A href="/certificat-de-nastere/">duplicatul certificatului de naștere</A>.</P>
             <P>Înainte să alegi, întreabă instituția străină ce vrea de fapt. În Italia, Spania, Germania și celelalte state ale Convenției CIEC nr. 16 se poate să nu aibă nevoie de certificatul nou: <A href="/extras-multilingv/">extrasul multilingv</A> ține loc de certificat tradus. În restul UE, formularul standard multilingv din Regulamentul (UE) 2016/1191, atașat certificatului, înlocuiește traducerea. În afara UE, certificatul nou primește <A href="/ghiduri/apostila-acte-stare-civila/">apostila</A> de la Prefectură. Iar dacă certificatul nu mai e deloc de găsit, citește <A href="/ghiduri/certificat-de-nastere-pierdut/">ce faci cu un certificat de naștere pierdut</A>.</P>
 
             <H id="faq">Întrebări frecvente</H>
@@ -191,12 +189,10 @@ export default async function GhidCertificatVechiPage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Model nou, fără drum</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Certificatul nou, comandat online și trimis prin curier</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
-              <span className="text-[13px] text-d-dark-muted">La ghișeu: gratuit sau taxă locală, dacă mergi tu.</span>
-              <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
-              <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Pe scurt</span>
+              <span className="text-[16px] font-bold leading-[1.35]">Certificatul vechi rămâne valabil. Îl schimbi doar dacă e deteriorat, plastifiat sau ți se cere unul recent.</span>
+              <span className="text-[13px] text-d-dark-muted">La ghișeu: gratuit sau taxă locală.</span>
+              <Link href="/certificat-de-nastere/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre duplicatul certificatului de naștere</Link>
             </div>
           </aside>
         </Section>
@@ -204,7 +200,7 @@ export default async function GhidCertificatVechiPage() {
         <Section className="mt-16">
           <Card className="flex flex-col gap-2 p-6">
             <H2 className="sm:text-[24px]">Cine scrie aici</H2>
-            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un serviciu privat, nu o instituție publică și nu are legătură cu primăriile. Certificatul îl eliberează serviciul de stare civilă; prin noi îl comanzi online, pe bază de împuternicire. Poți să-l ceri și singur, la ghișeu, gratuit sau cu taxă locală.</p>
+            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un site informativ, nu o instituție publică și nu are legătură cu primăriile. Certificatul îl eliberează serviciul de stare civilă; îl ceri la ghișeu, gratuit sau cu taxă locală, personal sau printr-un împuternicit.</p>
           </Card>
         </Section>
 
@@ -213,7 +209,7 @@ export default async function GhidCertificatVechiPage() {
           items={[
             ['Certificat de naștere pierdut', 'Pașii, actele și termenul real când nu mai ai deloc certificatul.', '/ghiduri/certificat-de-nastere-pierdut/'],
             ['Acte necesare pentru duplicat', 'Lista pe cazuri: pentru tine, pentru copil, prin împuternicit.', '/ghiduri/acte-necesare-duplicat-certificat-de-nastere/'],
-            ['Duplicat certificat de naștere', 'Modelul nou, comandat online și livrat oriunde.', '/certificat-de-nastere/'],
+            ['Duplicat certificat de naștere', 'Ce este, cine îl poate cere și unde se depune cererea.', '/certificat-de-nastere/'],
           ]}
         />
       </main>

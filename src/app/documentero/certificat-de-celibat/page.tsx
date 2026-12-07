@@ -2,22 +2,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { HeaderDocumentero } from '@/components/documentero/header';
 import { ServiceHero } from '@/components/documentero/service-hero';
-import { ReviewsDocumentero } from '@/components/documentero/reviews';
-import { Card, Check, Eyebrow, FaqList, H2, InfoTable, Prose, QuickAnswer, RelatedServices, Section, SeoBlock } from '@/components/documentero/ui';
+import { Card, Eyebrow, FaqList, H2, InfoTable, Prose, QuickAnswer, RelatedServices, Section, SeoBlock } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroServiceGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei, optionPrice } from '@/lib/documentero/services';
-import { LEGAL_BASIS, PROCESSING_STATS } from '@/lib/documentero/content';
+import { LEGAL_BASIS } from '@/lib/documentero/content';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
-export const revalidate = 3600;
-
 const PATH = '/certificat-de-celibat/';
-const TITLE = 'Certificat de Celibat Online (Anexa 18), Fără Drum în Țară';
+const TITLE = 'Certificat de Celibat (Anexa 18): Ce Este, Unde Se Cere, Valabilitate';
 const DESCRIPTION =
-  'Certificat de celibat (adeverința privind statutul civil, Anexa 18, fosta Anexa 9) obținut de la starea civilă, fără să vii în țară. Pentru căsătorie, ședere sau notar în străinătate. Apostilă și traducere opționale.';
+  'Certificat de celibat (adeverința privind statutul civil, Anexa 18, fosta Anexa 9): cine îl eliberează, cum îl ceri din străinătate, cât e valabil, apostilă și traducere pentru căsătoria în altă țară.';
 const DATE_PUBLISHED = '2026-09-19';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -43,20 +39,20 @@ const NAMES = [
 ] as const;
 
 const ROUTES = [
-  ['Procură la notar, în străinătate', 'Notarul din țara unde stai face procura, apoi apostilă pe ea, apoi traducere în România. Cineva din familie merge cu ea la primărie. Trei drumuri, două taxe, și tot depinzi de un om din țară.'],
+  ['Procură la notar, în străinătate', 'Notarul din țara unde stai face procura, apoi apostilă pe ea, apoi traducere în România. Cineva din familie merge cu ea la starea civilă. Trei drumuri, două taxe, și depinzi de un om din țară.'],
   ['Procură la consulat', 'Programarea la consulat durează săptămâni în orașele mari. Procura e gratuită sau ieftină, dar tot trebuie cineva în România care să depună și să ridice.'],
-  ['Împuternicire semnată pe telefon (prin noi)', 'Semnezi pe telefon, fără notar și fără drum. Cererea se depune pe baza ei, iar actul ți-l trimitem. Nu ai nevoie de nimeni în țară.'],
+  ['Avocat cu împuternicire avocațială', 'Împuternicirea se încheie direct cu avocatul, fără notar. Avocatul depune cererea la starea civilă în numele tău (Legea 119/1996, art. 10; Legea 51/1995).'],
 ] as const;
 
 const FAQ = [
   { q: 'Certificat de celibat, Anexa 9 sau adeverință privind statutul civil?', a: 'Același document. Numele legal actual este „adeverință privind statutul civil”, Anexa 18 la Normele metodologice aprobate prin H.G. 255/2024; înainte de 2024 era Anexa 9. Instituțiile străine îi spun „certificat de celibat”, „certificate of no impediment” sau „nulla osta”.' },
-  { q: 'Îl pot cere de la consulat?', a: 'Întreabă consulatul înainte de programare. Normele de stare civilă dau explicit consulatelor de carieră eliberarea certificatelor și a extraselor multilingve, dar adeverința privind statutul civil o pun în sarcina serviciilor de stare civilă din țară. Prin noi, cererea se depune direct la un serviciu de stare civilă din România.' },
+  { q: 'Îl pot cere de la consulat?', a: 'Întreabă consulatul înainte de programare. Normele de stare civilă dau explicit consulatelor de carieră eliberarea certificatelor și a extraselor multilingve, dar adeverința privind statutul civil o pun în sarcina serviciilor de stare civilă din țară. Sigur merge printr-un împuternicit care depune cererea la un serviciu de stare civilă din România.' },
   { q: 'Am fost căsătorit și am divorțat. Îl pot obține?', a: 'Da. Documentul arată starea civilă actuală, cu mențiunea divorțului. Pentru unele state ai nevoie și de certificatul de căsătorie cu mențiunea de divorț.' },
-  { q: 'Cât e valabil certificatul de celibat?', a: 'Formularul din Anexa 18 nu are termen de valabilitate: arată starea civilă la data eliberării. Termenul îl pune instituția care îl primește, de obicei 3 sau 6 luni de la data eliberării (Germania, de exemplu, 6 luni). Comandă-l când știi data depunerii, nu „ca să-l ai”. Detalii pe țări în ghidul despre valabilitatea certificatului de celibat.' },
-  { q: 'Cum știu ce cere statul unde mă căsătoresc?', a: 'Spune-ne țara în formular. Îți spunem dacă e nevoie de apostilă, de traducere sau de extras multilingv în locul certificatului de naștere.' },
-  { q: 'Cât costă certificatul de celibat la primărie?', a: 'Nimic, sau o taxă locală de câțiva lei. La noi costă mai mult fiindcă plătești cererea completată online, urmărirea și livrarea, nu documentul.' },
-  { q: 'Pot cere certificatul de celibat pentru logodnicul meu?', a: 'Nu. Împuternicirea o semnează doar titularul, chiar dacă plata o faci tu. Îi trimitem linkul comenzii și semnează de pe telefonul lui.' },
-  { q: 'Cât durează?', a: `Termenul legal e de cel mult 30 de zile de la depunere. La comenzile noastre din vara lui 2026, jumătate au ajuns la client în cel mult ${PROCESSING_STATS.byService['certificat-celibat'].medianDays} zile de la plată, cu curier cu tot. Apostila și traducerea, dacă le alegi, adaugă câteva zile.` },
+  { q: 'Cât e valabil certificatul de celibat?', a: 'Formularul din Anexa 18 nu are termen de valabilitate: arată starea civilă la data eliberării. Termenul îl pune instituția care îl primește, de obicei 3 sau 6 luni de la data eliberării (Germania, de exemplu, 6 luni). Cere-l când știi data depunerii, nu „ca să-l ai”. Detalii pe țări în ghidul despre valabilitatea certificatului de celibat.' },
+  { q: 'Cum știu ce cere statul unde mă căsătoresc?', a: 'Întreabă instituția care oficiază căsătoria: ea îți spune dacă e nevoie de apostilă, de traducere sau de extras multilingv în locul certificatului de naștere. Tabelul de mai sus arată ce cer de obicei cele mai frecvente state.' },
+  { q: 'Cât costă certificatul de celibat la primărie?', a: 'Nimic, sau o taxă locală de câțiva lei. Apostila și traducerea, dacă statul le cere, au costurile lor separate.' },
+  { q: 'Pot cere certificatul de celibat pentru logodnicul meu?', a: 'Nu fără o procură sau o împuternicire de la el. Adeverința se eliberează titularului sau celui pe care titularul l-a împuternicit.' },
+  { q: 'Cât durează?', a: 'Termenul legal e de cel mult 30 de zile de la depunere. Dacă actul de naștere e scanat, adeverința se eliberează repede; apostila și traducerea, dacă sunt cerute, adaugă câteva zile.' },
 ];
 
 /*
@@ -78,24 +74,11 @@ const FAQ = [
  * Adeverința privind statutul civil (celibat) e în atribuțiile ofițerilor din S.P.C.L.E.P./primării (art. 12
  * lit. o); pentru consulate normele nu o spun la fel de clar, deci nu afirmăm.
  */
-export default async function CelibatPage() {
-  const p = await getServicePricing('certificat-celibat');
-  const apostila = optionPrice(p, 'apostila_haga', 198);
-  const traducere = optionPrice(p, 'traducere', 178.5);
-  const legalizare = optionPrice(p, 'legalizare', 99);
-  const apostilaNotari = optionPrice(p, 'apostila_notari', 83.3);
-  const stats = PROCESSING_STATS.byService['certificat-celibat'];
-
+export default function CelibatPage() {
   const graph = documenteroServiceGraph({
     path: PATH,
     name: 'Certificat de celibat (adeverință privind statutul civil, Anexa 18)',
     description: DESCRIPTION,
-    serviceType: 'Obținere acte de stare civilă',
-    offers: [
-      { name: 'Certificat de celibat', price: p.basePrice },
-      { name: 'Apostilă de la Haga', price: p.basePrice + apostila },
-      { name: 'Apostilă + traducere autorizată', price: p.basePrice + apostila + traducere },
-    ],
     datePublished: DATE_PUBLISHED,
     dateModified: DATE_MODIFIED,
     breadcrumb: [{ name: 'Acasă', path: '/' }, { name: 'Certificat de celibat', path: PATH }],
@@ -110,27 +93,23 @@ export default async function CelibatPage() {
         <ServiceHero
           crumb="Certificat de celibat"
           eyebrow="Adeverință privind statutul civil · Anexa 18 (fosta Anexa 9)"
-          title="Certificat de celibat pentru căsătoria în străinătate, fără să vii în țară."
-          intro="În lege, documentul se numește „adeverință privind statutul civil” (Anexa 18, până în 2024 Anexa 9) și confirmă că nu ești căsătorit în România. Îl cere primăria, notarul sau consulatul din țara unde te căsătorești. Îl obții de la starea civilă fără să vii în țară și ți-l trimitem oriunde ești."
-          orderSlug="certificat-celibat"
-          cta="Comandă certificatul"
+          title="Certificatul de celibat pentru căsătoria în străinătate: ce este și cum îl obții."
+          intro="În lege, documentul se numește „adeverință privind statutul civil” (Anexa 18, până în 2024 Anexa 9) și confirmă că nu ești căsătorit în România. Îl cere primăria, notarul sau consulatul din țara unde te căsătorești. Îl eliberează serviciul de stare civilă din România."
           secondary={{ label: 'Cât e valabil', href: '#valabilitate' }}
           facts={[['fără termen', 'pe formularul românesc'], ['3–6 luni', 'cât de nou îl cer de obicei statele străine'], ['≤ 30 de zile', 'termen legal de eliberare']]}
           media={<Image src="/images/documentero/avocat-ghiseu-stare-civila.webp" alt="Cererea depusă la ghișeul de stare civilă" width={1264} height={848} className="h-full w-full object-cover" sizes="(min-width: 1024px) 760px, 100vw" />}
-          priceLabel="Certificat de celibat (Anexa 18)"
-          price={p.basePrice}
-          optionsTitle="Opțional, pentru străinătate"
-          options={[
-            { name: 'Apostilă de la Haga', desc: 'Instituția Prefectului, pe original', price: apostila },
-            { name: 'Traducere autorizată', desc: 'după apostilare, traducător autorizat', price: traducere },
-            { name: 'Legalizare notarială', desc: 'când statul cere copie legalizată', price: legalizare },
-            { name: 'Apostilă Notari', desc: 'Camera Notarilor, pentru traducere', price: apostilaNotari },
+          howTitle="Cum obții certificatul de celibat"
+          howSteps={[
+            'Depui cererea la orice serviciu de stare civilă (S.P.C.L.E.P.) din țară, cu actul de identitate valabil.',
+            'Din străinătate: prin procură notarială sau prin avocat cu împuternicire avocațială; întreabă și consulatul.',
+            'Primești adeverința în cel mult 30 de zile.',
+            'Dacă statul străin le cere: apostilă la Instituția Prefectului pe original, apoi traducere autorizată.',
           ]}
-          note="Opțiunile se aleg în formular; prețul final se vede înainte de plată. Curierul se adaugă la final."
+          note="Eliberarea nu are taxă de stat; unele primării cer o taxă locală de câțiva lei."
         />
 
         <QuickAnswer updated={DATE_MODIFIED}>
-          Certificatul de celibat este, în legea română, adeverința privind statutul civil (Anexa 18 la H.G. 255/2024, fosta Anexa 9). O eliberează serviciul de stare civilă, iar din 2024 cererea se poate depune la oricare din țară, nu doar la cel care păstrează actul tău de naștere. Confirmă că în registrele din România nu figurezi căsătorit. Cererea o poate depune titularul sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}); nu e nevoie să vii în țară. Formularul nu are termen de valabilitate; statul care îl primește îl vrea, de regulă, eliberat în ultimele 3 sau 6 luni. Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală. Prin documentero.ro costă {lei(p.basePrice)} lei, preț final, iar originalul îți vine prin curier, și în străinătate.
+          Certificatul de celibat este, în legea română, adeverința privind statutul civil (Anexa 18 la H.G. 255/2024, fosta Anexa 9). O eliberează serviciul de stare civilă, iar din 2024 cererea se poate depune la oricare din țară, nu doar la cel care păstrează actul tău de naștere. Confirmă că în registrele din România nu figurezi căsătorit. Cererea o poate depune titularul sau un avocat cu împuternicire avocațială ({LEGAL_BASIS.short}); nu e nevoie să vii în țară. Formularul nu are termen de valabilitate; statul care îl primește îl vrea, de regulă, eliberat în ultimele 3 sau 6 luni. Termen legal: cel mult 30 de zile. Taxa de stat: 0 lei sau o taxă locală.
         </QuickAnswer>
 
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -170,12 +149,12 @@ export default async function CelibatPage() {
             <H2 className="sm:text-[36px]">Fără termen pe hârtie. Termenul îl pune țara care îl primește.</H2>
             <Prose
               paras={[
-                'Formularul românesc (Anexa 18) nu are rubrică de valabilitate: atestă starea civilă la data eliberării. Instituțiile străine își aplică propria regulă, de obicei 3 sau 6 luni de la eliberare, socotite la data depunerii dosarului. Comandă-l când ai deja data depunerii, nu „ca să-l ai”.',
-                'Dacă statul cere apostilă, ea se aplică de Instituția Prefectului pe originalul adeverinței. Traducerea se face după apostilare, de un traducător autorizat. Le poți alege pe amândouă în comandă, ca să primești documentul gata de folosit.',
+                'Formularul românesc (Anexa 18) nu are rubrică de valabilitate: atestă starea civilă la data eliberării. Instituțiile străine își aplică propria regulă, de obicei 3 sau 6 luni de la eliberare, socotite la data depunerii dosarului. Cere-l când ai deja data depunerii, nu „ca să-l ai”.',
+                'Dacă statul cere apostilă, ea se aplică de Instituția Prefectului pe originalul adeverinței. Traducerea se face după apostilare, de un traducător autorizat.',
               ]}
             />
             <p className="m-0 text-[17px] leading-[1.7] text-d-body">
-              Ce termen aplică fiecare țară, de unde vin „6 luni” și „90 de zile” și cu cât timp înainte de dosar să comanzi:{' '}
+              Ce termen aplică fiecare țară, de unde vin „6 luni” și „90 de zile” și cu cât timp înainte de dosar să-l ceri:{' '}
               <Link href="/ghiduri/valabilitate-certificat-de-celibat/" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">cât e valabil certificatul de celibat</Link>.
             </p>
           </div>
@@ -192,7 +171,7 @@ export default async function CelibatPage() {
           <div className="flex flex-col gap-3">
             <Eyebrow>Pe țări</Eyebrow>
             <H2 className="sm:text-[36px]">Ce cere fiecare stat de la un cetățean român care se căsătorește acolo</H2>
-            <p className="m-0 max-w-[760px] text-[15px] leading-[1.6] text-d-muted">Din dosarele clienților noștri și din cerințele publicate de primăriile și oficiile respective. Cerințele se schimbă și diferă de la o comună la alta; confirmă cu instituția care te căsătorește înainte să comanzi opțiunile.</p>
+            <p className="m-0 max-w-[760px] text-[15px] leading-[1.6] text-d-muted">Din cerințele publicate de primăriile și oficiile respective. Cerințele se schimbă și diferă de la o comună la alta; confirmă cu instituția care te căsătorește.</p>
           </div>
           <InfoTable
             head={['Țara', 'Cum îi spun ei', 'Apostilă', 'Traducere', 'Cât de nou']}
@@ -211,11 +190,11 @@ export default async function CelibatPage() {
         <Section className="mt-24 flex flex-col gap-7 lg:mt-32">
           <div className="flex flex-col gap-3">
             <Eyebrow>Din străinătate, fără drum</Eyebrow>
-            <H2 className="sm:text-[36px]">Cum îl obții dacă nu ești în România: trei căi, una fără om în țară</H2>
+            <H2 className="sm:text-[36px]">Cum îl obții dacă nu ești în România: trei căi</H2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
-            {ROUTES.map(([t, d], i) => (
-              <Card key={t} className={`flex flex-col gap-2.5 rounded-2xl p-6 ${i === 2 ? 'border-[1.5px] border-d-acc bg-d-soft' : ''}`}>
+            {ROUTES.map(([t, d]) => (
+              <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">
                 <span className="text-[18px] font-bold">{t}</span>
                 <span className="text-[14px] leading-[1.55] text-d-muted">{d}</span>
               </Card>
@@ -223,77 +202,44 @@ export default async function CelibatPage() {
           </div>
         </Section>
 
-        <Section className="mt-24 flex flex-col gap-7 lg:mt-32">
-          <H2 className="sm:text-[32px]">Cum îl obținem pentru tine</H2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ['Completezi datele', '5 minute, de pe telefon. Poză act de identitate, semnătură în formular.'],
-              ['Cererea se depune', 'Pe baza împuternicirii semnate, la starea civilă competentă.'],
-              ['Apostilă și traducere', 'Doar dacă le-ai ales. Le facem noi, în ordinea corectă.'],
-              ['Curier la tine', 'Scan pe email imediat, originalul prin curier, în RO sau în lume.'],
-            ].map(([t, d], i) => (
-              <Card key={t} className="flex flex-col gap-2.5 rounded-2xl p-6">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-d-ink font-bold text-d-bg">{i + 1}</span>
-                <span className="text-[16px] font-bold">{t}</span>
-                <span className="text-[14px] leading-[1.5] text-d-muted">{d}</span>
-              </Card>
-            ))}
-          </div>
-        </Section>
-
         <SeoBlock
-          title="Certificat de celibat online: cum îl obții fără să vii în țară"
+          title="Certificat de celibat: cum îl obții, și din străinătate"
           intro={[
             'Certificatul de celibat nu există sub acest nume în legea română. Ce primești este adeverința privind statutul civil, formularul Anexa 18 din Normele metodologice de stare civilă aprobate prin H.G. 255/2024 (fosta Anexa 9), eliberată de serviciul de stare civilă; din 2024 cererea se poate depune la oricare din țară. Confirmă că în registrele din România nu figurezi căsătorit. Ambasadele și primăriile din alte țări îi spun certificat de celibat, „certificate of no impediment” sau „nulla osta”, și îl cer înainte de a oficia o căsătorie cu un cetățean român.',
-            'Legea 119/1996, articolul 10, permite ca cererea să fie depusă și de un avocat cu împuternicire avocațială, iar Legea 51/1995 dă împuternicirii avocațiale forța unei procuri. La noi: tu semnezi împuternicirea pe telefon, cererea se depune pe baza ei la starea civilă competentă, iar documentul ți-l trimitem. Nu trebuie să vii în țară și nu ai nevoie de programare la consulat.',
-            'Motivul cel mai des de refuz în străinătate nu e documentul, ci datele: data nașterii sau numele scrise altfel în pașaportul străin decât în actul de naștere românesc. Adeverința reproduce actul de naștere. Dacă știi de o diferență, spune-ne în formular; uneori soluția e un duplicat nou de naștere sau o rectificare, nu încă o adeverință.',
+            'Legea 119/1996, articolul 10, permite ca cererea să fie depusă și de un avocat cu împuternicire avocațială, iar Legea 51/1995 dă împuternicirii avocațiale forța unei procuri. Așa se poate cere adeverința fără să vii în țară; cealaltă cale este procura notarială, făcută la notar sau la consulat, pentru o persoană din România.',
+            'Motivul cel mai des de refuz în străinătate nu e documentul, ci datele: data nașterii sau numele scrise altfel în pașaportul străin decât în actul de naștere românesc. Adeverința reproduce actul de naștere. Dacă știi de o diferență, lămurește-o întâi; uneori soluția e un duplicat nou de naștere sau o rectificare, nu încă o adeverință.',
           ]}
-          acte={['Act de identitate valabil (buletin sau pașaport), poză față-verso', 'Datele nașterii: data, localitatea, numele părinților', 'Țara și scopul: căsătorie, ședere, notar', 'Semnătura ta, în formular']}
+          acte={['Act de identitate valabil (buletin sau pașaport)', 'Datele nașterii: data, localitatea, numele părinților', 'Țara și scopul: căsătorie, ședere, notar', 'Pentru un împuternicit: procura notarială sau împuternicirea avocațială']}
           rows={[
-            ['Unde depui', 'la orice serviciu de stare civilă, cu programare', 'nicăieri; semnezi online împuternicirea'],
-            ['Cine merge', 'tu, personal, sau cu procură notarială', 'nu tu; cererea se depune pe bază de împuternicire semnată pe telefon'],
-            ['Taxă', '0 lei sau taxă locală', `${lei(p.basePrice)} lei, tot inclus`],
-            ['Termen', 'legal, până la 30 de zile', 'același termen legal; te anunțăm la fiecare pas'],
-            ['Din străinătate', 'procură pentru cineva din țară sau întrebi consulatul', 'cererea se depune în România, curier internațional'],
-            ['Apostilă, traducere', 'alte două instituții, alte două drumuri', 'le facem noi, în ordinea corectă'],
+            ['Unde depui', 'la orice serviciu de stare civilă din țară, de multe ori cu programare'],
+            ['Cine merge', 'titularul, personal, sau un împuternicit (procură notarială, avocat)'],
+            ['Taxă', '0 lei taxă de stat; unele primării cer o taxă locală'],
+            ['Termen', 'legal, până la 30 de zile'],
+            ['Din străinătate', 'procură pentru cineva din țară, avocat cu împuternicire sau întrebi consulatul'],
+            ['Apostilă, traducere', 'Instituția Prefectului pe original, apoi traducător autorizat'],
           ]}
           diasporaTitle="Te căsătorești în Italia, Spania, Germania sau Regatul Unit"
           diaspora={[
             'În Italia, comuna cere „nulla osta” sau certificatul de celibat cu apostilă și traducere. În Spania, „certificado de soltería” intră în dosarul de „expediente matrimonial”, tot apostilat. Germania cere „Ehefähigkeitszeugnis”: aici starea civilă din România nu emite echivalentul exact, iar oficiul german acceptă de regulă adeverința cu apostilă plus certificatul de naștere. Regatul Unit lucrează cu „certificate of no impediment” și, după Brexit, cere apostilă și traducere autorizată.',
-            'Spune-ne țara în formular. Pentru fiecare, alegem împreună dacă ai nevoie de apostilă, de traducere sau de extras multilingv în locul certificatului de naștere. Termenul de 90 de zile pe care îl aplică multe state curge de la data eliberării, deci comandă când știi data depunerii dosarului.',
+            'Întreabă instituția care oficiază căsătoria dacă ai nevoie de apostilă, de traducere sau de extras multilingv în locul certificatului de naștere. Termenul de 90 de zile pe care îl aplică multe state curge de la data eliberării, deci cere adeverința când știi data depunerii dosarului.',
           ]}
           guides={[
             { title: 'Apostila pe acte de stare civilă: când e nevoie și când nu', desc: 'În UE nu; în afara UE, pe original.', href: '/ghiduri/apostila-acte-stare-civila/' },
-            { title: 'Cât e valabil certificatul de celibat', desc: 'Ce cer Germania, Franța, Spania, Italia, Regatul Unit și când să-l comanzi.', href: '/ghiduri/valabilitate-certificat-de-celibat/' },
+            { title: 'Cât e valabil certificatul de celibat', desc: 'Ce cer Germania, Franța, Spania, Italia, Regatul Unit și când să-l ceri.', href: '/ghiduri/valabilitate-certificat-de-celibat/' },
             { title: 'Procură din străinătate: notar, consulat sau avocat', desc: 'Trei căi ca să ceară cineva în locul tău.', href: '/ghiduri/procura-din-strainatate-notar-consulat-avocat/' },
           ]}
         />
 
-        <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
-          <div className="flex flex-col gap-4 lg:col-span-7">
-            <Eyebrow>Termenul real</Eyebrow>
-            <H2 className="sm:text-[36px]">Cât durează, de fapt?</H2>
+        <Section className="mt-24 flex flex-col gap-4 lg:mt-32">
+          <Eyebrow>Termenul real</Eyebrow>
+          <H2 className="sm:text-[36px]">Cât durează, de fapt?</H2>
+          <div className="max-w-[820px]">
             <Prose
               paras={[
-                'Adeverința se eliberează repede dacă actul tău de naștere e scanat: primăria verifică registrul și o semnează. Ce adaugă zile sunt apostila (Prefectura) și traducerea, fiecare cu drumul ei, pe care le facem noi în ordinea corectă.',
-                `Din comenzile de certificat de celibat plătite de la ${PROCESSING_STATS.since}, ${stats.done} au fost finalizate până la ${PROCESSING_STATS.asOf.split('-').reverse().join('.')}: jumătate în cel mult ${stats.medianDays} zile de la plată, 8 din 10 în cel mult ${stats.p80Days} zile, cu apostilă, traducere și curier cu tot, acolo unde au fost alese. Eșantion mic; îl actualizăm.`,
+                'Adeverința se eliberează repede dacă actul tău de naștere e scanat: primăria verifică registrul și o semnează. Ce adaugă zile sunt apostila (Prefectura) și traducerea, fiecare cu drumul ei, în ordinea corectă: întâi apostila pe original, apoi traducerea.',
               ]}
             />
           </div>
-          <Card className="flex flex-col gap-4 self-start p-6 lg:col-span-4 lg:col-start-9">
-            <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Ce plătești, de fapt</span>
-            <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-[15px]">
-              {[
-                'Cererea completată online și împuternicirea semnată pe telefon',
-                'Apostila și traducerea, dacă le alegi, făcute în ordinea corectă',
-                'Scanul pe email în ziua ridicării, originalul prin curier, oriunde',
-                'Banii înapoi dacă primăria refuză și nu se poate rezolva',
-              ].map((t) => (
-                <li key={t} className="flex items-start gap-2.5"><Check className="mt-0.5 shrink-0 text-d-acc" /><span>{t}</span></li>
-              ))}
-            </ul>
-            <span className="text-[13px] text-d-muted">Adeverința în sine e gratuită la ghișeu. La noi plătești cererea, urmărirea și livrarea.</span>
-          </Card>
         </Section>
 
         <Section className="mt-24 grid gap-8 lg:mt-32 lg:grid-cols-12">
@@ -304,9 +250,8 @@ export default async function CelibatPage() {
           <div className="lg:col-span-8"><FaqList items={FAQ} /></div>
         </Section>
 
-        <ReviewsDocumentero match={/celibat/i} title="Ce spun clienții despre certificatul de celibat" />
-
         <RelatedServices
+          title="Citește și"
           items={[
             ['Certificat de naștere, duplicat', 'Îl cer împreună cu celibatul aproape toate statele.', '/certificat-de-nastere/'],
             ['Extras multilingv de naștere', 'În statele Convenției CIEC nr. 16 ține loc de certificatul de naștere tradus.', '/extras-multilingv/'],

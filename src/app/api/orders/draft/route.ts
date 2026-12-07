@@ -5,6 +5,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { generateOrderId, validateOrderId } from '@/lib/order-id';
 import { brandFromRequest } from '@/lib/brand/server';
 import { canUpdateDraft } from '@/lib/orders/draft-access';
+import { isServiceDiscontinued, DISCONTINUED_SERVICE_MESSAGE } from '@/lib/services/discontinued';
 
 // Draft order data interface (minimal validation, flexible structure)
 interface DraftOrderData {
@@ -164,6 +165,24 @@ export async function POST(request: NextRequest) {
     }
 
     const data = validation.data;
+
+    // Discontinued services accept no new orders (drafts included).
+    {
+      const { data: svc } = await adminClient
+        .from('services')
+        .select('slug')
+        .eq('id', data.service_id)
+        .maybeSingle();
+      if (isServiceDiscontinued(svc?.slug)) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: { code: 'SERVICE_DISCONTINUED', message: DISCONTINUED_SERVICE_MESSAGE },
+          },
+          { status: 410 }
+        );
+      }
+    }
 
     // Generate friendly order ID
     const friendlyOrderId = data.friendly_order_id || generateOrderId();

@@ -4,8 +4,7 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -15,7 +14,7 @@ const PATH = '/ghiduri/certificat-de-nastere-pierdut/';
 const TITLE = 'Certificat de naștere pierdut: ce faci în 2026';
 const DESCRIPTION = 'Nu te duci la poliție, nu te duci neapărat în orașul natal și nu plătești taxă de stat. Unde se cere duplicatul, ce acte trebuie, cât durează de fapt, ce faci din străinătate.';
 const DATE_PUBLISHED = '2026-09-19';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -67,9 +66,7 @@ function A({ href, children }: { href: string; children: string }) {
  * Adeverința privind statutul civil (celibat) e în atribuțiile ofițerilor din S.P.C.L.E.P./primării (art. 12
  * lit. o); pentru consulate normele nu o spun la fel de clar, deci nu afirmăm.
  */
-export default async function GhidPierdutPage() {
-  const p = await getServicePricing('certificat-nastere');
-  const stats = PROCESSING_STATS.byService['certificat-nastere'];
+export default function GhidPierdutPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -100,7 +97,7 @@ export default async function GhidPierdutPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
                 <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
@@ -116,7 +113,7 @@ export default async function GhidPierdutPage() {
 
             <H id="s1">Ce NU trebuie să faci</H>
             <P>Nu e nevoie de declarație la poliție și nici de anunț în Monitorul Oficial. Certificatul pierdut nu se „anulează”: pur și simplu se eliberează un duplicat, iar cel vechi, dacă reapare, nu mai are valoare. Mulți pierd o zi la secția de poliție pentru o adeverință pe care primăria nu o cere. Excepția e furtul: dacă ți s-a furat portofelul cu buletin cu tot, la poliție te duci pentru buletin, nu pentru certificat.</P>
-            <P>Nu te duci nici la notar. Dacă vrei să ceară altcineva în locul tău, ai două variante: o procură notarială (drum, taxă, și tot trebuie cineva care să meargă la primărie) sau împuternicirea avocațială, pe care o semnezi electronic.</P>
+            <P>Nu te duci nici la notar. Dacă vrei să ceară altcineva în locul tău, ai două variante: o procură notarială (drum, taxă, și tot trebuie cineva care să meargă la primărie) sau împuternicirea avocațială, încheiată direct cu avocatul, fără notar.</P>
 
             <H id="s2">Unde se cere duplicatul</H>
             <P>Din 31 martie 2024, cererea se depune la orice primărie din România, nu doar la cea unde a fost înregistrată nașterea. Primăria unde depui eliberează duplicatul din registrul electronic de stare civilă, pe formularul actual, cu CNP. Dacă actul vechi nu e încă digitizat, primăria care îl păstrează îl încarcă întâi în sistem, în cel mult 3 zile. În București, fiecare sector are propriul oficiu de stare civilă, dar regula e aceeași: depui la oricare.</P>
@@ -124,20 +121,20 @@ export default async function GhidPierdutPage() {
 
             <H id="s3">Cine poate cere</H>
             <P>Titularul, cu actul de identitate valabil. Părintele sau tutorele, pentru copilul minor. Un avocat cu împuternicire avocațială, în temeiul {LEGAL_BASIS.longGen}. Sau orice persoană cu procură notarială specială. Un soț, un frate sau un prieten nu pot cere „așa”, fără împuternicire, chiar dacă au certificatul vechi în mână.</P>
-            <P>Pentru un părinte decedat, când ai nevoie de dovada nașterii lui la succesiune, nu se cere duplicat, ci un extras pentru uz oficial, pe care notarul îl solicită de regulă direct. Dacă ești în cazul ăsta, <A href="/contact/">scrie-ne</A> și îți spunem ce document e potrivit.</P>
+            <P>Pentru un părinte decedat, când ai nevoie de dovada nașterii lui la succesiune, nu se cere duplicat, ci un extras pentru uz oficial, pe care notarul îl solicită de regulă direct. Întreabă notarul care se ocupă de succesiune ce document îi trebuie.</P>
 
             <H id="s4">Actele necesare</H>
             <ul className="m-0 flex flex-col gap-1.5 pl-6 text-[17px] leading-[1.7] text-d-body sm:text-[18px]">
               <li>Actul de identitate al solicitantului, în termen de valabilitate (buletin sau pașaport)</li>
               <li>Datele nașterii: data, localitatea, numele părinților (le ai din buletin sau din pașaport)</li>
               <li>Pentru minor: actul de identitate al părintelui care depune; peste 14 ani, copilul semnează și el</li>
-              <li>Prin împuternicit: împuternicirea, generată automat în <A href="/certificat-de-nastere/">comanda noastră</A></li>
+              <li>Prin împuternicit: procura notarială sau împuternicirea avocațială</li>
             </ul>
             <P>Nu ai nevoie de certificatul vechi, de o copie a lui, de certificatul de căsătorie sau de vreo adeverință. Dacă buletinul ți-a expirat, ofițerul de stare civilă te verifică în evidența persoanelor și îți poate elibera totuși certificatul; dacă fizionomia ta nu mai corespunde cu poza din evidență, ți se cere întâi act de identitate nou (art. 158 alin. 5 din Normele metodologice).</P>
 
             <H id="s5">Cât durează, de fapt</H>
             <P>Termenul legal maxim este de 30 de zile de la depunere. Ce vezi tu, ca om care așteaptă, e undeva între: dacă actul e digitalizat, duplicatul iese în câteva zile; pentru acte vechi, nescanate, primăria de origine caută în registrul de hârtie și se apropie de termenul maxim.</P>
-            <P>Cifrele noastre: din comenzile de duplicat plătite de la {PROCESSING_STATS.since}, {stats.done} au fost finalizate până la {fmtDateRo(PROCESSING_STATS.asOf)}. Jumătate au ajuns la client în cel mult {stats.medianDays} zile de la plată, 8 din 10 în cel mult {stats.p80Days} zile, cu curier cu tot. E un eșantion mic și îl actualizăm pe măsură ce crește; nu promitem „3 zile” ca să vindem. Ce spune legea despre tipărirea pe loc, unde există regim de urgență și pe ce etape se duc zilele: <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
+            <P>Ce spune legea despre tipărirea pe loc, unde există regim de urgență și pe ce etape se duc zilele: <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
 
             <H id="s6">Cazuri particulare</H>
             <InfoTable
@@ -155,11 +152,11 @@ export default async function GhidPierdutPage() {
             />
 
             <H id="s7">Dacă ești în străinătate</H>
-            <P>Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, și ți-l pot trimite prin curier la adresa din străinătate. Termenul e cel din țară; în plus vine programarea la consulat. Prin documentero.ro, cererea intră direct la primărie, iar tu semnezi împuternicirea de pe telefon, de oriunde.</P>
-            <P>Înainte să comanzi, întreabă instituția străină ce vrea exact. În Italia, Spania, Germania, Franța și celelalte state ale Convenției CIEC nr. 16, de cele mai multe ori nu vrea certificatul, ci <A href="/extras-multilingv/">extrasul multilingv</A>, acceptat fără traducere și fără apostilă. În Regatul Unit, SUA sau Canada vrea certificatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere. Amândouă se pot adăuga în aceeași comandă.</P>
+            <P>Consulatele de carieră ale României eliberează și ele duplicatul, din același registru electronic, și ți-l pot trimite prin curier la adresa din străinătate. Termenul e cel din țară; în plus vine programarea la consulat. Cealaltă cale este un împuternicit în țară, cu procură notarială sau un avocat cu împuternicire avocațială.</P>
+            <P>Înainte să depui cererea, întreabă instituția străină ce vrea exact. În Italia, Spania, Germania, Franța și celelalte state ale Convenției CIEC nr. 16, de cele mai multe ori nu vrea certificatul, ci <A href="/extras-multilingv/">extrasul multilingv</A>, acceptat fără traducere și fără apostilă. În Regatul Unit, SUA sau Canada vrea certificatul cu <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> și traducere.</P>
 
             <H id="s8">Cât costă</H>
-            <P>La ghișeu, duplicatul este gratuit sau costă o taxă locală de câțiva lei, stabilită de consiliul local. Prin documentero.ro plătești {lei(p.basePrice)} lei, cu TVA: cererea completată online, împuternicirea, urmărirea dosarului, scanul pe email și pregătirea pentru curier. Curierul se plătește separat, la alegere, în România sau în străinătate. Dacă primăria refuză și nu se poate rezolva, primești banii înapoi.</P>
+            <P>La ghișeu, duplicatul este gratuit sau costă o taxă locală de câțiva lei, stabilită de consiliul local. Dacă trimiți pe altcineva în locul tău, la asta se adaugă costul procurii notariale sau onorariul avocatului.</P>
 
             <H id="s9">Ce faci cu duplicatul după ce îl ai</H>
             <P>Îl păstrezi ca pe original, fiindcă asta e: singurul certificat valabil de acum înainte. Nu îl plastifia. Fă-i o poză clară și ține-o în telefon; pentru cele mai multe formulare online ajunge scanul, iar originalul rămâne acasă. Dacă îl găsești pe cel vechi, nu îl mai folosi: instituțiile verifică numărul certificatului în sistem și îl văd ca înlocuit.</P>
@@ -174,11 +171,9 @@ export default async function GhidPierdutPage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicatul, comandat online și livrat acasă</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
-              <Link href="/comanda/certificat-nastere/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
-              <Link href="/certificat-de-nastere/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Pe scurt</span>
+              <span className="text-[16px] font-bold leading-[1.35]">Duplicatul se cere la orice primărie din țară, cu actul de identitate. Termen legal: cel mult 30 de zile.</span>
+              <Link href="/certificat-de-nastere/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre duplicatul certificatului de naștere</Link>
             </div>
           </aside>
         </Section>
@@ -193,8 +188,8 @@ export default async function GhidPierdutPage() {
               </Link>
             ))}
             <Link href="/certificat-de-nastere/" className="flex flex-col gap-2 rounded-2xl border border-d-line bg-d-card p-5 hover:border-d-acc">
-              <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-d-acc">Serviciu</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Duplicat certificat de naștere, livrat acasă</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.06em] text-d-acc">Act</span>
+              <span className="text-[18px] font-bold leading-[1.25]">Duplicat certificat de naștere</span>
             </Link>
           </div>
         </Section>

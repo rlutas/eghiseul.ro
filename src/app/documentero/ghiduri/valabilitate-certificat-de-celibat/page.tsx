@@ -4,8 +4,7 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, FaqList, H2, InfoTable, RelatedServices, Section, UpdatedLine } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
-import { fmtDateRo, PROCESSING_STATS } from '@/lib/documentero/content';
+import { fmtDateRo } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
 
@@ -15,9 +14,9 @@ const SLUG = 'valabilitate-certificat-de-celibat';
 const PATH = `/ghiduri/${SLUG}/`;
 const TITLE = 'Cât e valabil certificatul de celibat? Termenele cerute în Germania, Italia, Spania, Franța și UK';
 const DESCRIPTION =
-  'Formularul românesc nu are termen de valabilitate. Termenul îl pune instituția care îl primește. Ce cer Germania, Franța, Spania, Italia și Regatul Unit, în ce ordine faci apostila și traducerea și când să-l comanzi.';
+  'Formularul românesc nu are termen de valabilitate. Termenul îl pune instituția care îl primește. Ce cer Germania, Franța, Spania, Italia și Regatul Unit, în ce ordine faci apostila și traducerea și când să-l ceri.';
 const DATE_PUBLISHED = '2026-10-05';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 const IMAGE = '/images/documentero/cuplu-certificat-casatorie.webp';
 
 export const metadata = buildPageMetadata({
@@ -34,7 +33,7 @@ const TOC = [
   ['s2', 'De unde vin „6 luni” și „90 de zile”'],
   ['s3', 'Ce cer alte state'],
   ['s4', 'Apostilă și traducere: ordinea'],
-  ['s5', 'Când să-l comanzi'],
+  ['s5', 'Când să-l ceri'],
   ['s6', 'Divorț sau căsătorie neînscrise în România'],
   ['faq', 'Întrebări frecvente'],
   ['surse', 'Surse'],
@@ -80,9 +79,7 @@ function Ext({ href, children }: { href: string; children: string }) {
   return <a href={href} rel="noopener noreferrer" target="_blank" className="font-semibold text-d-ink underline underline-offset-2 hover:text-d-acc">{children}</a>;
 }
 
-export default async function GhidValabilitateCelibatPage() {
-  const p = await getServicePricing('certificat-celibat');
-  const stats = PROCESSING_STATS.byService['certificat-celibat'];
+export default function GhidValabilitateCelibatPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -113,7 +110,7 @@ export default async function GhidValabilitateCelibatPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
                 <span className="text-[13px] text-d-muted">Publicat {fmtDateRo(DATE_PUBLISHED)}</span>
               </div>
@@ -163,14 +160,14 @@ export default async function GhidValabilitateCelibatPage() {
             </ol>
             <P>Apostila și traducerea nu resetează termenul. Termenul curge de la data eliberării adeverinței, deci zilele pierdute cu ele se scad din fereastra ta. Detalii despre cine pune apostila și unde nu e nevoie de ea găsești în <A href="/ghiduri/apostila-acte-stare-civila/">ghidul despre apostila pe acte de stare civilă</A>.</P>
 
-            <H id="s5">Când să-l comanzi</H>
+            <H id="s5">Când să-l ceri</H>
             <P>Pleci de la data la care depui dosarul la oficiul străin, nu de la data nunții. Află termenul pe care îl aplică oficiul, apoi numără înapoi. Îți trebuie destule zile pentru eliberare, apostilă și traducere, dacă ai nevoie de ele, plus curier. În același timp, adeverința nu trebuie să ajungă prea veche până la depunere.</P>
-            <P>Termenul legal de eliberare e de până la 30 de zile. La comenzile noastre de certificat de celibat plătite de la {PROCESSING_STATS.since}, jumătate au ajuns la client în cel mult {stats.medianDays} zile de la plată și 8 din 10 în cel mult {stats.p80Days} zile, cu apostilă, traducere și curier acolo unde au fost alese. E un eșantion mic, de {stats.done} comenzi finalizate. Pentru o fereastră de 3 luni, comanda cu 4–6 săptămâni înainte de depunere lasă loc și pentru o întârziere, și pentru termen.</P>
-            <P>Nu-l comanda „ca să fie”, cu cinci-șase luni înainte, când data nunții nu e încă sigură. Dacă dosarul se amână, îl plătești a doua oară.</P>
+            <P>Termenul legal de eliberare e de până la 30 de zile, la care se adaugă apostila și traducerea, dacă le ceri. Pentru o fereastră de 3 luni, cererea depusă cu 4–6 săptămâni înainte de depunerea dosarului lasă loc și pentru o întârziere, și pentru termen.</P>
+            <P>Nu-l cere „ca să fie”, cu cinci-șase luni înainte, când data nunții nu e încă sigură. Dacă dosarul se amână, îl ceri a doua oară.</P>
 
             <H id="s6">Divorț sau căsătorie neînscrise în România</H>
             <P>Adeverința reflectă doar registrele românești. Dacă te-ai căsătorit sau ai divorțat în străinătate, ai obligația să ceri înscrierea mențiunii în registrele din România în 6 luni de la înregistrarea în străinătate (art. 135 din Norme). Dacă n-ai făcut-o, adeverința arată starea veche. Un divorț neînscris înseamnă „căsătorit” pe hârtie, iar oficiul străin oprește dosarul.</P>
-            <P>Verifică asta înainte să comanzi. Dacă ai fost căsătorit, unele state cer în plus <A href="/certificat-de-casatorie/">certificatul de căsătorie cu mențiunea de divorț</A>.</P>
+            <P>Verifică asta înainte să depui cererea. Dacă ai fost căsătorit, unele state cer în plus <A href="/certificat-de-casatorie/">certificatul de căsătorie cu mențiunea de divorț</A>.</P>
 
             <H id="faq">Întrebări frecvente</H>
             <FaqList items={FAQ} />
@@ -197,12 +194,10 @@ export default async function GhidValabilitateCelibatPage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără drum în țară</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Certificatul de celibat, comandat online, cu apostilă și traducere la alegere</span>
-              <span className="text-[26px] font-extrabold tracking-[-0.04em]">{lei(p.basePrice)} lei</span>
-              <span className="text-[13px] text-d-dark-muted">La ghișeu: gratuit sau taxă locală, dacă mergi tu.</span>
-              <Link href="/comanda/certificat-celibat/" className="inline-flex h-[46px] items-center justify-center rounded-[10px] bg-d-acc text-[15px] font-bold text-d-ink hover:opacity-90">Comandă</Link>
-              <Link href="/certificat-de-celibat/" className="text-center text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Detalii, acte, opțiuni</Link>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Pe scurt</span>
+              <span className="text-[16px] font-bold leading-[1.35]">Formularul nu are termen; statul care îl primește îl vrea, de regulă, eliberat în ultimele 3 sau 6 luni.</span>
+              <span className="text-[13px] text-d-dark-muted">La ghișeu: gratuit sau taxă locală.</span>
+              <Link href="/certificat-de-celibat/" className="text-[13px] text-d-dark-muted underline underline-offset-2 hover:text-d-bg">Despre certificatul de celibat</Link>
             </div>
           </aside>
         </Section>
@@ -210,14 +205,14 @@ export default async function GhidValabilitateCelibatPage() {
         <Section className="mt-16">
           <Card className="flex flex-col gap-2 p-6">
             <H2 className="sm:text-[24px]">Cine scrie aici</H2>
-            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un serviciu privat, nu o instituție publică și nu are legătură cu primăriile. Adeverința o eliberează serviciul de stare civilă; prin noi o comanzi online, pe bază de împuternicire. Poți să o ceri și singur, la ghișeu, gratuit sau cu taxă locală.</p>
+            <p className="m-0 text-[15px] leading-[1.6] text-d-muted">documentero.ro e un site informativ, nu o instituție publică și nu are legătură cu primăriile. Adeverința o eliberează serviciul de stare civilă; o ceri la ghișeu, gratuit sau cu taxă locală, personal sau printr-un împuternicit.</p>
           </Card>
         </Section>
 
         <RelatedServices
           title="Citește și"
           items={[
-            ['Certificat de celibat', 'Ce e, cine îl poate cere, cât costă și cum îl obținem din străinătate.', '/certificat-de-celibat/'],
+            ['Certificat de celibat', 'Ce e, cine îl poate cere și cum îl obții din străinătate.', '/certificat-de-celibat/'],
             ['Apostila pe acte de stare civilă', 'Unde nu mai e nevoie de ea și cine o pune pe original.', '/ghiduri/apostila-acte-stare-civila/'],
             ['Procură din străinătate', 'Notar, consulat sau avocat: trei căi ca să ceară cineva în locul tău.', '/ghiduri/procura-din-strainatate-notar-consulat-avocat/'],
           ]}

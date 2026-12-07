@@ -185,8 +185,8 @@ export default function Page() {
       <p>
         Vezi și <Link href="/calculator/taxa-judiciara-de-timbru/">calculatorul de taxă judiciară de timbru</Link>,{' '}
         <Link href="/calculator/reabilitare/">calculatorul de reabilitare</Link> sau, dacă ai nevoie de o decizie
-        judecătorească definitivă, serviciul de{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar online</Link>.
+        judecătorească definitivă, ghidul despre{' '}
+        <Link href="/servicii/cazier-judiciar-online/">cazierul judiciar</Link>.
       </p>
 
       <p className="text-sm text-neutral-500">

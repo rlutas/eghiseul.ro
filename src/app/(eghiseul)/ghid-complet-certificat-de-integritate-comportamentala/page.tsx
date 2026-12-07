@@ -11,7 +11,7 @@ const DESCRIPTION =
 // Înainte aici scria '2024-01-01' — un placeholder identic pe 12 articole, adică
 // o dată inventată în schema. Dacă apare dovada datei reale de pe WP, se corectează.
 const DATE_PUBLISHED = '2026-06-16';
-const DATE_MODIFIED = '2026-09-09';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -32,16 +32,16 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="ianuarie 2024"
-      updatedLabel="9 septembrie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
         {
           slug: 'certificat-integritate',
           label: 'Certificat de Integritate Comportamentală',
-          desc: 'Îl comanzi online, cu împuternicire semnată la distanță.',
+          desc: 'Ce arată, cine îl eliberează și cât e valabil.',
         },
         {
           slug: 'cazier-judiciar',
-          label: 'Cazier Judiciar Online',
+          label: 'Cazier Judiciar',
           desc: 'Documentul separat, cerut în același dosar de angajare.',
         },
       ]}
@@ -199,14 +199,13 @@ export default function Page() {
       </p>
       <p>
         A treia variantă e mandatul. Certificatul se poate obține prin avocat, în baza împuternicirii
-        avocațiale, sau prin altă persoană, cu procură notarială autentică. Prin{' '}
-        <Link href={serviceUrl('certificat-integritate')}>serviciul de certificat de integritate</Link>{' '}
-        te ajutăm cu partea online: semnezi împuternicirea, cererea se depune pe baza ei, iar certificatul
-        se ridică de la ghișeu; ce plătești e munca și livrarea, nu documentul. Are sens
-        dacă ești în străinătate, dacă nu ai semnătură electronică calificată sau dacă îți trebuie în
-        aceeași comandă cu{' '}
-        <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar</Link>, o traducere sau apostila
-        de la Haga. Dacă ești în țară, ai o oră liberă și un ghișeu în apropiere, du-te singur.
+        avocațiale, sau prin altă persoană, cu procură notarială autentică; mandatarul depune cererea,
+        iar certificatul se ridică de la ghișeu. Are sens dacă ești în străinătate sau dacă nu ai
+        semnătură electronică calificată. Rezumatul documentului e și pe pagina despre{' '}
+        <Link href={serviceUrl('certificat-integritate')}>certificatul de integritate</Link>, iar
+        diferențele față de{' '}
+        <Link href={serviceUrl('cazier-judiciar')}>cazierul judiciar</Link> sunt explicate separat.
+        Dacă ești în țară, ai o oră liberă și un ghișeu în apropiere, du-te singur.
       </p>
 
       <h2>Când certificatul iese cu mențiuni</h2>

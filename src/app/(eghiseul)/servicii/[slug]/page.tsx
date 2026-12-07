@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import type { Service, ServiceOption, ServiceCategory } from '@/types/services';
 import { serviceHasDedicatedPage } from '@/lib/seo';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 
 // Revalidate once per hour — services rarely change
 export const revalidate = 3600;
@@ -64,7 +65,9 @@ async function getServiceBySlug(slug: string): Promise<Service | null> {
     .eq('is_active', true)
     .maybeSingle();
 
-  if (error || !data) {
+  // Discontinued services have their own informational page; the generic
+  // priced template must not render for them.
+  if (error || !data || isServiceDiscontinued((data as { slug: string }).slug)) {
     return null;
   }
 
@@ -114,7 +117,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     .eq('is_active', true);
 
   return (data || [])
-    .filter((s: { slug: string }) => !serviceHasDedicatedPage(s.slug))
+    // Discontinued services have dedicated informational pages; this generic
+    // route (price, options, order button) must never render them.
+    .filter((s: { slug: string }) => !serviceHasDedicatedPage(s.slug) && !isServiceDiscontinued(s.slug))
     .map((s: { slug: string }) => ({ slug: s.slug }));
 }
 

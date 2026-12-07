@@ -15,7 +15,7 @@ const inter = Inter({
 // stă doar în tabela `services` și pe pagina fiecărui serviciu.
 const HOME_TITLE = "eGhișeul.ro — Servicii de obținere a documentelor, fără ghișeu";
 const HOME_DESCRIPTION =
-  "Obținem cazier judiciar, fiscal și auto, acte de stare civilă, extras de carte funciară și certificat constatator, fără să mergi la ghișeu.";
+  "Obținem extras de carte funciară, extras de plan cadastral și alte acte cadastrale, plus certificatul constatator ONRC, fără să mergi la ghișeu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://eghiseul.ro"),

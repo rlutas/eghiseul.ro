@@ -20,7 +20,7 @@ export const metadata = buildPageMetadata({
 export default function Page() {
   return (
     <CalculatorLayout
-      dateModified="2026-07-14"
+      dateModified="2026-12-07"
       slug={SLUG}
       title={TITLE}
       heading="Mai e valabil documentul meu?"
@@ -54,7 +54,7 @@ export default function Page() {
         },
         {
           q: 'Pot prelungi un document expirat?',
-          a: 'Nu. Documentele de acest tip nu se prelungesc și nu se vizează — se emite unul nou. Vestea bună: online, fără drumuri, cazierul se obține în câteva zile, iar extrasul CF și constatatorul în câteva minute.',
+          a: 'Nu. Documentele de acest tip nu se prelungesc și nu se vizează — se emite unul nou. Extrasul CF și constatatorul se pot obține online în câteva minute; cazierele și certificatul de integritate se cer din nou de la instituția care le eliberează.',
         },
         {
           q: 'Instituția mi-a cerut document „nu mai vechi de 30 de zile”, dar al meu e legal valabil 6 luni. Cine are dreptate?',
@@ -123,17 +123,17 @@ export default function Page() {
         judiciar, integritate) pot fi scoase din timp.
       </p>
 
-      <h2>A expirat? Rezolvi online, fără drumuri</h2>
+      <h2>A expirat? Ce faci</h2>
       <p>
-        Toate documentele din calculator se obțin prin eGhișeul, fără deplasare:{' '}
-        <Link href="/servicii/extras-de-carte-funciara/">extrasul CF</Link> și{' '}
-        <Link href="/servicii/certificat-constatator-online/">certificatul constatator</Link> se
-        eliberează automat, în câteva minute, 24/7;{' '}
+        <Link href="/servicii/extras-de-carte-funciara/">Extrasul CF</Link> și{' '}
+        <Link href="/servicii/certificat-constatator-online/">certificatul constatator</Link> se obțin
+        prin eGhișeul, automat, în câteva minute, 24/7. Pentru{' '}
         <Link href="/servicii/cazier-judiciar-online/">cazierul judiciar</Link>,{' '}
         <Link href="/servicii/cazier-fiscal-online/">cel fiscal</Link>,{' '}
         <Link href="/servicii/cazier-auto-online/">cel auto</Link> și{' '}
         <Link href="/servicii/certificat-de-integritate-comportamentala/">certificatul de integritate</Link>{' '}
-        în câteva zile lucrătoare, cu livrare pe email și opțional în original, prin curier.
+        se cere un document nou de la instituția care îl eliberează (Poliția sau ANAF); pașii sunt în
+        ghidul fiecăruia.
       </p>
     </CalculatorLayout>
   );

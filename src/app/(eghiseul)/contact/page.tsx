@@ -10,7 +10,7 @@ const PAGE_PATH = '/contact/';
 const TITLE = 'Contact — eGhișeul.ro';
 const DESCRIPTION =
   'Contactează eGhișeul.ro: telefon +40 757 708 181, email contact@eghiseul.ro. ' +
-  'Asistență pentru cazier, carte funciară, certificat constatator și alte documente online.';
+  'Asistență pentru extras de carte funciară, acte cadastrale, certificat constatator și alte documente online.';
 
 export const metadata = buildPageMetadata({ title: TITLE, description: DESCRIPTION, path: PAGE_PATH });
 

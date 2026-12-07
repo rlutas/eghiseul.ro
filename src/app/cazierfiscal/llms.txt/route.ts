@@ -7,17 +7,14 @@ export function GET(): Response {
   const lines = [
     '# cazierfiscal.com',
     '',
-    '> Serviciu privat din România (eDigitalizare SRL, Satu Mare) care obține certificatul de cazier fiscal pentru persoane fizice online, fără cont SPV și fără drum la ANAF. Clientul completează formularul și semnează împuternicirea pe telefon; cererea se depune la ANAF pe bază de împuternicire; certificatul vine scanat pe email, iar originalul prin curier, la cerere. Nu suntem instituție publică și nu suntem afiliați ANAF; certificatul îl eliberează ANAF și se poate obține și gratuit, la ghișeu sau din SPV.',
+    '> Ghid informativ despre certificatul de cazier fiscal pentru persoane fizice din România: ce arată, cât e valabil și cum se obține. Certificatul îl eliberează ANAF, gratuit, din Spațiul Privat Virtual (SPV) sau de la ghișeul oricărei unități ANAF; cererea o poate depune și un împuternicit. cazierfiscal.com nu este instituție publică și nu are legătură cu ANAF.',
     '',
-    '## Serviciu',
-    `- [Cazier fiscal online, fără SPV](${base}/): preț, termen, cum funcționează, variantele gratuite`,
+    '## Ghid',
+    `- [Cazier fiscal online: cum îl obții](${base}/): SPV, ghișeu, împuternicit, conținut, valabilitate, întrebări frecvente`,
     ...(CAZIERFISCAL_GUIDES.length ? ['', '## Ghiduri', ...CAZIERFISCAL_GUIDES.map((g) => `- [${g.label}](${base}${g.href}): ${g.hint}`)] : []),
     '',
     '## Despre',
-    `- [Despre noi](${base}/despre/)`,
-    `- [Contact](${base}/contact/)`,
-    `- [Termeni și condiții](${base}/termeni-si-conditii/)`,
-    `- [Politica de anulare](${base}/politica-de-anulare/)`,
+    `- [Despre site](${base}/despre/)`,
     '',
   ];
   return new Response(lines.join('\n'), {

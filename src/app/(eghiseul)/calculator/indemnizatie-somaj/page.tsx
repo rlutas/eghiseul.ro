@@ -223,8 +223,7 @@ export default function Page() {
       <h2>Documente utile când rămâi fără loc de muncă</h2>
       <p>
         Pentru angajarea la un nou loc de muncă, multe firme cer un{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link> recent, pe care îl poți
-        obține 100% online, fără drum la ghișeu. Dacă vrei să estimezi și salariul de la viitorul job,
+        <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link> recent, eliberat de Poliție. Dacă vrei să estimezi și salariul de la viitorul job,
         folosește <Link href="/calculator/salariu/">calculatorul de salariu net</Link>, iar pentru
         vechimea acumulată poți verifica{' '}
         <Link href="/calculator/vechime-in-munca/">calculatorul de vechime în muncă</Link>. Dacă

@@ -25,6 +25,7 @@
  * Authentication: `CRON_SECRET` în header `Authorization: Bearer ...`.
  */
 
+import { WARMUP_CAMPAIGN_PAUSED } from '@/lib/services/discontinued';
 import { NextRequest, NextResponse } from 'next/server';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { sendEmail, ResendError } from '@/lib/email/resend';
@@ -72,7 +73,10 @@ export async function POST(request: NextRequest) {
     .maybeSingle();
   const settings = { ...DEFAULT_SETTINGS, ...(settingsRow?.value ?? {}) };
 
-  if (!settings.enabled) {
+  // Paused in code since 07.12.2026: most of this audience bought services that
+  // no longer take orders (src/lib/services/discontinued.ts), and the copy
+  // promotes them. Flip WARMUP_CAMPAIGN_PAUSED after rewriting the copy.
+  if (WARMUP_CAMPAIGN_PAUSED || !settings.enabled) {
     return NextResponse.json({
       success: true,
       data: { sentCount: 0, skippedCount: 0, reason: 'disabled', processedAt: new Date().toISOString() },

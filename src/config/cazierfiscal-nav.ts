@@ -1,20 +1,16 @@
 /**
  * Navigation + indexing switch for cazierfiscal.com (third brand, 2026-11-10).
- * One service, so no mega menu: the order button goes straight to the wizard.
+ * Informational guide since 07.12.2026: no order or tracking links.
  */
 
 /** Launched 10.11.2026: pages indexable, sitemap served. */
 export const CAZIERFISCAL_INDEXABLE = true;
 
-export const CAZIERFISCAL_ORDER_HREF = '/comanda/cazier-fiscal/';
-export const CAZIERFISCAL_TRACK_HREF = '/comanda/status/';
-
 export const CAZIERFISCAL_NAV = [
-  { label: 'Cum funcționează', href: '/#cum-functioneaza' },
-  { label: 'Preț', href: '/#pret' },
+  { label: 'Cum îl obții', href: '/#variante' },
+  { label: 'Întrebări', href: '/#intrebari' },
   { label: 'Ghiduri', href: '/ghiduri/' },
   { label: 'Despre', href: '/despre/' },
-  { label: 'Contact', href: '/contact/' },
 ] as const;
 
 export interface CazierFiscalGuideEntry {
@@ -40,21 +36,21 @@ export const CAZIERFISCAL_ALL_GUIDES: ReadonlyArray<CazierFiscalGuideEntry> = [
     href: '/ghiduri/cazier-fiscal-din-spv/',
     label: 'Cazier fiscal din SPV',
     hint: 'Cum îl ceri singur, gratuit, din Spațiul Privat Virtual, și ce faci dacă nu ai cont.',
-    updated: '2026-11-11',
+    updated: '2026-12-07',
     published: true,
   },
   {
     href: '/ghiduri/cazier-fiscal-din-strainatate/',
     label: 'Cazier fiscal din străinătate',
     hint: 'SPV, împuternicit sau avocat; valabilitatea de 30 de zile, traducerea și apostila.',
-    updated: '2026-11-11',
+    updated: '2026-12-07',
     published: true,
   },
   {
     href: '/ghiduri/valabilitate-cazier-fiscal/',
     label: 'Valabilitate și conținut',
     hint: 'Cât e valabil certificatul, ce fapte se înscriu și după cât timp se șterg.',
-    updated: '2026-11-25',
+    updated: '2026-12-07',
     published: true,
     planned: '2026-11-17',
   },
@@ -62,7 +58,7 @@ export const CAZIERFISCAL_ALL_GUIDES: ReadonlyArray<CazierFiscalGuideEntry> = [
     href: '/ghiduri/cazier-fiscal-administrator-pfa/',
     label: 'Pentru administrator, firmă sau PFA',
     hint: 'Când îl verifică singur Registrul Comerțului și cum te blochează o firmă inactivă.',
-    updated: '2026-11-25',
+    updated: '2026-12-07',
     published: true,
     planned: '2026-11-24',
   },
@@ -70,7 +66,7 @@ export const CAZIERFISCAL_ALL_GUIDES: ReadonlyArray<CazierFiscalGuideEntry> = [
     href: '/ghiduri/cazier-fiscal-sau-certificat-fiscal/',
     label: 'Cazier fiscal sau certificat fiscal',
     hint: 'Cazier, atestare fiscală ANAF și certificatul de la primărie: ce arată fiecare.',
-    updated: '2026-12-01',
+    updated: '2026-12-07',
     published: false,
     planned: '2026-12-01',
   },

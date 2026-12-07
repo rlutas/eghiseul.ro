@@ -196,7 +196,7 @@ export default function Page() {
         avantajoasă față de o firmă, compară sarcina fiscală cu{' '}
         <Link href="/calculator/taxe-srl/">calculatorul de taxe SRL</Link>. Pentru deschiderea sau modificarea
         unei PFA la Registrul Comerțului, vezi{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazierul judiciar online</Link>, document adesea cerut în
+        <Link href="/servicii/cazier-judiciar-online/">ghidul despre cazierul judiciar</Link>, document adesea cerut în
         relația cu instituțiile.
       </p>
 

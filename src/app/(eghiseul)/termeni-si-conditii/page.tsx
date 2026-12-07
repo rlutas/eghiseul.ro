@@ -25,7 +25,7 @@ export default function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <LegalLayout title="Termeni și Condiții" updated="11 noiembrie 2026">
+      <LegalLayout title="Termeni și Condiții" updated="7 decembrie 2026">
         <p>
           Acești Termeni și Condiții reglementează utilizarea platformei <strong>eGhișeul.ro</strong>, operată de
           <strong> eDigitalizare SRL</strong> (CUI RO49278701, Reg. Com. J2023001097301, sediul în Jud. Satu Mare,
@@ -41,7 +41,7 @@ export default function Page() {
           <li><strong>Beneficiarul (Clientul)</strong> — orice persoană fizică sau juridică ce utilizează serviciile.</li>
           <li><strong>Serviciile</strong> — serviciile private de asistență la obținerea documentelor de la autoritățile competente din România.</li>
           <li><strong>Comanda</strong> — solicitarea fermă a beneficiarului, finalizată prin acceptarea termenilor și efectuarea plății.</li>
-          <li><strong>Colaboratorul</strong> — un specialist partener (de ex. topograf autorizat, avocat) care procesează anumite documente în numele Prestatorului.</li>
+          <li><strong>Colaboratorul</strong> — un specialist partener (de ex. topograf autorizat) care procesează anumite documente în numele Prestatorului.</li>
         </ul>
 
         <h2>2. Serviciile noastre</h2>
@@ -136,7 +136,7 @@ export default function Page() {
           <li><strong>Excepție — serviciile cu eliberare automată instantanee</strong> (extras de carte funciară, certificat constatator): documentul se emite în câteva minute de la plată, deci anularea nu este posibilă după plasarea comenzii; opțiunea de anulare nu apare pentru aceste servicii.</li>
           <li><strong>După expirarea celor 30 de minute</strong>, anularea online nu mai este posibilă — cererea este deja în curs de procesare la autorități.</li>
           <li><strong>Dacă serviciul nu poate fi prestat din culpa Prestatorului</strong>, primești rambursare integrală (100%).</li>
-          <li><strong>Dacă documentul nu poate fi eliberat din cauza unei cerințe care ține de tine</strong> (de exemplu un act de naștere sau de căsătorie întocmit în străinătate și netranscris în România, un divorț pronunțat în străinătate și neînregistrat în România, un act în original sau o semnătură pe care doar tu le poți da), te anunțăm în scris (email sau WhatsApp) și comanda se suspendă până rezolvi cerința. Dacă nu o rezolvi în 90 de zile sau ne spui că nu o vei rezolva, comanda se închide: păstrăm contravaloarea serviciului de bază și onorariul avocatului, pentru demersurile deja făcute, și îți returnăm, în 10 zile lucrătoare, ce n-a fost început (traducere, legalizare, apostilă, livrare). Poți relua comanda în 12 luni fără să plătești din nou serviciul de bază.</li>
+          <li><strong>Dacă documentul nu poate fi eliberat din cauza unei cerințe care ține de tine</strong> (de exemplu un act de naștere sau de căsătorie întocmit în străinătate și netranscris în România, un divorț pronunțat în străinătate și neînregistrat în România, un act în original sau o semnătură pe care doar tu le poți da), te anunțăm în scris (email sau WhatsApp) și comanda se suspendă până rezolvi cerința. Dacă nu o rezolvi în 90 de zile sau ne spui că nu o vei rezolva, comanda se închide: păstrăm contravaloarea serviciului de bază, pentru demersurile deja făcute, și îți returnăm, în 10 zile lucrătoare, ce n-a fost început (traducere, legalizare, apostilă, livrare). Poți relua comanda în 12 luni fără să plătești din nou serviciul de bază.</li>
         </ul>
         <p>
           Rambursările se procesează prin aceeași metodă de plată, în 5–10 zile lucrătoare. Detalii
@@ -165,14 +165,13 @@ export default function Page() {
           <strong>Onorarii specialiști.</strong> Din suma totală plătită:
         </p>
         <ul>
-          <li>pentru documentele judiciare, fiscale și de stare civilă, suma de <strong>15 lei (TVA inclus)</strong> reprezintă <strong>onorariul avocatului partener</strong> pentru reprezentare în fața autorităților;</li>
           <li>pentru documentele cadastrale (ANCPI/OCPI), suma de <strong>15 lei (TVA inclus)</strong> reprezintă <strong>onorariul topografului/colaboratorului autorizat</strong> care obține și pregătește documentul.</li>
         </ul>
         <p>Documentele semnate sunt stocate securizat și pot fi descărcate din contul tău sau solicitate pe email.</p>
 
         <h2>11. Cesionarea și subcontractarea</h2>
         <p>
-          Prestatorul poate cesiona și/sau subcontracta o terță parte (de ex. avocat partener, topograf autorizat,
+          Prestatorul poate cesiona și/sau subcontracta o terță parte (de ex. topograf autorizat,
           traducător, curier) pentru serviciile aferente onorării comenzii, cu informarea prealabilă a Clientului,
           fără a fi necesar acordul acestuia. În orice situație, Prestatorul rămâne responsabil față de Client pentru
           îndeplinirea tuturor obligațiilor contractuale.

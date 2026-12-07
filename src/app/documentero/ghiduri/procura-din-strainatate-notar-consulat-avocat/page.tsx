@@ -4,7 +4,6 @@ import { HeaderDocumentero } from '@/components/documentero/header';
 import { Card, Eyebrow, H2, InfoTable, Section } from '@/components/documentero/ui';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { documenteroArticleGraph } from '@/lib/seo/documentero-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { fmtDateRo, GUIDES, guideHref, LEGAL_BASIS } from '@/lib/documentero/content';
 import { SITE_AUTHOR } from '@/lib/seo/author';
 import { DOCUMENTERO_INDEXABLE } from '@/config/documentero-nav';
@@ -17,7 +16,7 @@ const TITLE = 'Procură din străinătate pentru acte de stare civilă: notar, c
 const DESCRIPTION =
   'Ești plecat și ai nevoie de certificatul de naștere, de căsătorie sau de celibat din România. Trei căi ca să ceară cineva în locul tău: procura la notarul de acolo, procura la consulat, împuternicirea avocațială. Ce costă, cât durează, ce poate merge prost.';
 const DATE_PUBLISHED = '2026-09-21';
-const DATE_MODIFIED = '2026-11-02';
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   brand: 'documentero',
@@ -65,9 +64,7 @@ function UL({ items }: { items: string[] }) {
  * Adeverința privind statutul civil (celibat) e în atribuțiile ofițerilor din S.P.C.L.E.P./primării (art. 12
  * lit. o); pentru consulate normele nu o spun la fel de clar, deci nu afirmăm.
  */
-export default async function GhidProcuraPage() {
-  const nastere = await getServicePricing('certificat-nastere');
-  const celibat = await getServicePricing('certificat-celibat');
+export default function GhidProcuraPage() {
   const graph = documenteroArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -98,22 +95,22 @@ export default async function GhidProcuraPage() {
               <Image src={SITE_AUTHOR.photo} alt={SITE_AUTHOR.name} width={48} height={48} className="h-12 w-12 rounded-full object-cover" />
               <div className="flex flex-col">
                 <span className="text-[14px] font-bold">
-                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>, fondator eghiseul.ro și documentero.ro
+                  <a href={SITE_AUTHOR.url} className="hover:underline">{SITE_AUTHOR.name}</a>
                 </span>
                 <span className="text-[13px] text-d-muted">Actualizat {fmtDateRo(DATE_MODIFIED)}</span>
               </div>
             </div>
             <div className="h-[240px] overflow-hidden rounded-[20px] sm:h-[380px]">
-              <Image src="/images/documentero/clienta-usa-certificat.webp" alt="Clientă cu certificatul primit prin curier, scos din plic" width={1370} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
+              <Image src="/images/documentero/clienta-usa-certificat.webp" alt="Femeie în ușa apartamentului, cu un certificat de stare civilă în mână" width={1370} height={1148} className="h-full w-full object-cover" sizes="(min-width: 1024px) 860px, 100vw" priority />
             </div>
 
             <Card className="flex flex-col gap-2 border-l-4 border-l-d-acc p-5">
               <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-muted">Pe scurt</span>
-              <P>Actele de stare civilă din România (certificat de naștere, de căsătorie, adeverința de celibat, extrasul multilingv) se eliberează titularului sau unei persoane împuternicite. Din străinătate ai trei căi: procură la un notar de acolo (apoi apostilă și traducere), procură la consulatul României (programare, apoi tot un om în țară care să depună) sau împuternicire avocațială ({LEGAL_BASIS.short}), semnată electronic, cu care avocatul depune și ridică fără să ai pe nimeni în România.</P>
+              <P>Actele de stare civilă din România (certificat de naștere, de căsătorie, adeverința de celibat, extrasul multilingv) se eliberează titularului sau unei persoane împuternicite. Din străinătate ai trei căi: procură la un notar de acolo (apoi apostilă și traducere), procură la consulatul României (programare, apoi tot un om în țară care să depună) sau împuternicire avocațială ({LEGAL_BASIS.short}), cu care avocatul depune și ridică fără să ai pe nimeni în România.</P>
             </Card>
 
             <H id="s1">De ce ai nevoie de cineva în locul tău</H>
-            <P>Primăria nu trimite certificate prin poștă la cerere prin email și nu eliberează nimic unui străin de dosar. Certificatul se dă titularului, părintelui pentru minor, sau unei persoane cu împuternicire. Consulatul de carieră al României poate elibera el însuși certificatele de naștere și de căsătorie și extrasele multilingve, dacă prinzi o programare și mergi personal. Cine nu poate merge are nevoie de un împuternicit. De aici întrebarea pe care o primim cel mai des de la diaspora: „pe cine împuternicesc și cum?”.</P>
+            <P>Primăria nu trimite certificate prin poștă la cerere prin email și nu eliberează nimic unui străin de dosar. Certificatul se dă titularului, părintelui pentru minor, sau unei persoane cu împuternicire. Consulatul de carieră al României poate elibera el însuși certificatele de naștere și de căsătorie și extrasele multilingve, dacă prinzi o programare și mergi personal. Cine nu poate merge are nevoie de un împuternicit. De aici întrebarea cea mai frecventă din diaspora: „pe cine împuternicesc și cum?”.</P>
 
             <H id="s2">Calea 1: procura la notarul din străinătate</H>
             <P>Mergi la un notar din țara unde locuiești și faci o procură specială pentru „obținerea duplicatului certificatului de naștere” (sau ce act îți trebuie), pe numele unei rude sau al unui prieten din România. Procura străină nu e valabilă în România așa cum e: are nevoie de apostilă (în statele Convenției de la Haga) sau de supralegalizare, apoi de traducere autorizată în română, făcută în România sau de un traducător recunoscut. Abia atunci persoana împuternicită merge la primărie.</P>
@@ -132,24 +129,24 @@ export default async function GhidProcuraPage() {
             ]} />
 
             <H id="s4">Calea 3: împuternicirea avocațială</H>
-            <P>Legea 119/1996 (art. 10) permite ca certificatele de stare civilă să fie cerute și de un avocat, în baza împuternicirii avocațiale, iar Legea 51/1995 și Statutul profesiei îi dau împuternicirii forța necesară în fața instituțiilor. Practic: semnezi împuternicirea electronic, de pe telefon, iar cererea se depune pe baza ei la primăria competentă; documentul îți vine prin curier oriunde ești. Fără notar, fără consulat, fără rudă în țară.</P>
+            <P>Legea 119/1996 (art. 10) permite ca certificatele de stare civilă să fie cerute și de un avocat, în baza împuternicirii avocațiale, iar Legea 51/1995 și Statutul profesiei îi dau împuternicirii forța necesară în fața instituțiilor. Practic: încheii împuternicirea direct cu avocatul, fără notar, iar avocatul depune cererea pe baza ei și ridică documentul. Fără consulat și fără rudă în țară.</P>
             <UL items={[
-              `Costă: ${lei(nastere.basePrice)} lei pentru duplicatul de naștere sau de căsătorie, ${lei(celibat.basePrice)} lei pentru certificatul de celibat, cu TVA, plus curierul la final.`,
-              'Durează: semnezi în 5 minute; depunerea a doua zi lucrătoare; termenul legal de eliberare de cel mult 30 de zile; curier 3–7 zile în UE.',
+              'Costă: onorariul avocatului, plus trimiterea documentului la tine.',
+              'Durează: semnarea împuternicirii, depunerea, apoi termenul legal de eliberare de cel mult 30 de zile.',
               'Depinde de: un act de identitate valabil și de datele corecte ale actului.',
             ]} />
             <P>Cât stă cererea la primărie după depunere, pe etape: <A href="/ghiduri/cat-dureaza-duplicat-certificat-de-nastere/">cât durează duplicatul certificatului de naștere</A>.</P>
 
             <H id="s5">Comparația, pe scurt</H>
             <InfoTable
-              head={['', 'Notar în străinătate', 'Consulat', 'Online, prin noi']}
+              head={['', 'Notar în străinătate', 'Consulat', 'Avocat cu împuternicire']}
               rows={[
-                ['Drumuri pe care le faci tu', 'notar + poștă', 'consulat, cu programare', 'niciunul; semnezi pe telefon'],
+                ['Drumuri pe care le faci tu', 'notar + poștă', 'consulat, cu programare', 'niciunul la notar sau consulat'],
                 ['Apostilă și traducere pe procură', 'da, amândouă', 'nu', 'nu'],
-                ['Om în România care să depună', 'da, obligatoriu', 'da, pentru procură; nu, dacă ceri actul direct la consulat', 'nu; cererea se depune pe bază de împuternicire'],
-                ['Cost estimat', '50–150 € + apostilă + traducere', 'taxă consulară mică', `${lei(nastere.basePrice)} lei, tot inclus`],
-                ['Timp până depune cineva la primărie', '2–4 săptămâni', '3–8 săptămâni (programarea)', '1–2 zile lucrătoare'],
-                ['Cine ridică și trimite', 'ruda', 'ruda; sau consulatul, dacă îi ceri actul direct', 'se ridică pe bază de împuternicire; curier oriunde'],
+                ['Om în România care să depună', 'da, obligatoriu', 'da, pentru procură; nu, dacă ceri actul direct la consulat', 'avocatul'],
+                ['Cost estimat', '50–150 € + apostilă + traducere', 'taxă consulară mică', 'onorariul avocatului'],
+                ['Timp până depune cineva la primărie', '2–4 săptămâni', '3–8 săptămâni (programarea)', 'după semnarea împuternicirii'],
+                ['Cine ridică și trimite', 'ruda', 'ruda; sau consulatul, dacă îi ceri actul direct', 'avocatul, pe bază de împuternicire'],
               ]}
             />
 
@@ -159,12 +156,12 @@ export default async function GhidProcuraPage() {
               'Apostila lipsește sau e pe copie, nu pe original. Procura străină fără apostilă nu se acceptă.',
               'Ruda are buletinul expirat sau nu are timp. Cererea stă.',
               'Actul tău de identitate e expirat. Nicio cale nu merge fără act valabil; pașaportul valabil salvează situația.',
-              'Datele actului sunt scrise altfel în pașaportul străin (nume fără diacritice, altă dată). Îți spunem înainte de plată dacă vedem o diferență; uneori e nevoie de rectificare, nu de duplicat.',
+              'Datele actului sunt scrise altfel în pașaportul străin (nume fără diacritice, altă dată). Verifică datele înainte; uneori e nevoie de rectificare, nu de duplicat.',
               'Te-ai născut în străinătate și nu ai avut niciodată act românesc: atunci nu e duplicat, e transcriere, altă procedură.',
             ]} />
 
             <H id="s7">Ce faci cu documentul după ce ajunge la tine</H>
-            <P>Dacă îl folosești într-un stat al Convenției CIEC nr. 16 (Italia, Spania, Germania, Franța și altele), cere de la început <A href="/extras-multilingv/">extrasul multilingv</A>: instituțiile de acolo îl acceptă fără traducere și fără apostilă. În celelalte state, duplicatul are nevoie de traducere și, în afara UE, de <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> pe original; le facem noi, în ordinea corectă, înainte să plece curierul. Pentru căsătoria în străinătate, lângă certificatul de naștere ți se cere și <A href="/certificat-de-celibat/">certificatul de celibat</A>. Formularul lui nu are termen de valabilitate, dar instituțiile străine îl vor de regulă eliberat în ultimele 3–6 luni (vezi <A href="/ghiduri/valabilitate-certificat-de-celibat/">cât e valabil certificatul de celibat</A>), deci comandă-l când știi data depunerii dosarului.</P>
+            <P>Dacă îl folosești într-un stat al Convenției CIEC nr. 16 (Italia, Spania, Germania, Franța și altele), cere de la început <A href="/extras-multilingv/">extrasul multilingv</A>: instituțiile de acolo îl acceptă fără traducere și fără apostilă. În celelalte state, duplicatul are nevoie de traducere și, în afara UE, de <A href="/ghiduri/apostila-acte-stare-civila/">apostilă</A> pe original, în ordinea corectă: întâi apostila, apoi traducerea. Pentru căsătoria în străinătate, lângă certificatul de naștere ți se cere și <A href="/certificat-de-celibat/">certificatul de celibat</A>. Formularul lui nu are termen de valabilitate, dar instituțiile străine îl vor de regulă eliberat în ultimele 3–6 luni (vezi <A href="/ghiduri/valabilitate-certificat-de-celibat/">cât e valabil certificatul de celibat</A>), deci cere-l când știi data depunerii dosarului.</P>
           </article>
 
           <aside className="flex flex-col gap-5 self-start lg:sticky lg:top-24 lg:col-span-3 lg:col-start-10">
@@ -175,12 +172,11 @@ export default async function GhidProcuraPage() {
               ))}
             </Card>
             <div className="flex flex-col gap-3 rounded-2xl bg-d-ink p-5 text-d-bg">
-              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Fără om în țară</span>
-              <span className="text-[18px] font-bold leading-[1.25]">Comandă online, cu împuternicirea semnată pe telefon</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-d-acc">Actele</span>
               <div className="flex flex-col gap-1.5 text-[14px]">
-                <Link href="/certificat-de-nastere/" className="underline underline-offset-2 hover:text-d-acc">Certificat de naștere · {lei(nastere.basePrice)} lei</Link>
+                <Link href="/certificat-de-nastere/" className="underline underline-offset-2 hover:text-d-acc">Certificat de naștere</Link>
                 <Link href="/certificat-de-casatorie/" className="underline underline-offset-2 hover:text-d-acc">Certificat de căsătorie</Link>
-                <Link href="/certificat-de-celibat/" className="underline underline-offset-2 hover:text-d-acc">Certificat de celibat · {lei(celibat.basePrice)} lei</Link>
+                <Link href="/certificat-de-celibat/" className="underline underline-offset-2 hover:text-d-acc">Certificat de celibat</Link>
                 <Link href="/extras-multilingv/" className="underline underline-offset-2 hover:text-d-acc">Extras multilingv</Link>
               </div>
             </div>

@@ -60,12 +60,16 @@ describe('parseHostOverrides', () => {
 });
 
 describe('brandSellsService', () => {
-  it('eghiseul sells every slug, documentero civil status + the two cazier ads landings', () => {
-    expect(brandSellsService(BRANDS.eghiseul, 'cazier-judiciar')).toBe(true);
-    expect(brandSellsService(BRANDS.documentero, 'cazier-judiciar')).toBe(false);
-    expect(brandSellsService(BRANDS.documentero, 'cazier-judiciar-persoana-fizica')).toBe(true);
-    expect(brandSellsService(BRANDS.documentero, 'cazier-auto')).toBe(false);
-    expect(brandSellsService(BRANDS.documentero, 'certificat-nastere')).toBe(true);
+  it('no brand sells a discontinued service', () => {
+    expect(brandSellsService(BRANDS.eghiseul, 'cazier-judiciar')).toBe(false);
+    expect(brandSellsService(BRANDS.documentero, 'cazier-judiciar-persoana-fizica')).toBe(false);
+    expect(brandSellsService(BRANDS.documentero, 'certificat-nastere')).toBe(false);
+  });
+
+  it('eghiseul still sells the live services; brand lists still apply', () => {
+    expect(brandSellsService(BRANDS.eghiseul, 'certificat-constatator')).toBe(true);
+    expect(brandSellsService(BRANDS.eghiseul, 'extras-carte-funciara')).toBe(true);
+    expect(brandSellsService(BRANDS.documentero, 'certificat-constatator')).toBe(false);
     expect(brandSellsService(BRANDS.documentero, null)).toBe(false);
   });
 });

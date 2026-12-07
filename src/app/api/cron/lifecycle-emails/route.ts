@@ -31,6 +31,7 @@ import { renderReviewRequestEmail } from '@/lib/email/templates/review-request';
 import { renderExpiryReminderEmail, validityLabel } from '@/lib/email/templates/expiry-reminder';
 import { renderCrossSellEmail } from '@/lib/email/templates/cross-sell';
 import { serviceUrl } from '@/lib/seo/constants';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 import { GOOGLE_REVIEW_WRITE_URL } from '@/config/contact';
 import { appBaseForOrder, brandForOrder } from '@/lib/brand/for-order';
 import { brandSellsService, type Brand } from '@/lib/brand/brands';
@@ -279,7 +280,10 @@ export async function POST(request: NextRequest) {
 
   // ── 2. Expirare ─────────────────────────────────────────────────────────
   if (settings.expiryReminder) {
-    const candidates = orders.filter((o) => isInExpiryWindow(new Date(o.completed_at!), o.services!.slug, now));
+    // No "reorder" reminder for services that no longer take orders.
+    const candidates = orders.filter(
+      (o) => !isServiceDiscontinued(o.services!.slug) && isInExpiryWindow(new Date(o.completed_at!), o.services!.slug, now)
+    );
     // Cine a recomandat deja același serviciu după finalizare nu primește reminder.
     const reordered = new Set<string>();
     if (candidates.length) {

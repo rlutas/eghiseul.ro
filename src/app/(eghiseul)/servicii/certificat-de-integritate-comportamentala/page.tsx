@@ -1,91 +1,46 @@
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
-import { createPublicClient } from '@/lib/supabase/public';
 import { Badge } from '@/components/ui/badge';
-import { ServiceOptionsSection } from '@/components/services/service-options-section';
-import { Card, CardContent } from '@/components/ui/card';
 import {
   Clock,
-  Shield,
-  Zap,
-  FileText,
   CheckCircle,
   ChevronRight,
-  Mail,
   Landmark,
   Scale,
   GraduationCap,
   Baby,
   HeartHandshake,
   Stethoscope,
-  CreditCard,
-  ScanFace,
 } from 'lucide-react';
-import { Service, ServiceOption, formatEstimatedDays, formatUrgentDays } from '@/types/services';
 import { Footer } from '@/components/home/footer';
-import { MobileStickyCTA } from '@/components/services/mobile-sticky-cta';
-import { WhatsAppButton } from '@/components/services/whatsapp-button';
-import { GoogleReviewsBadge } from '@/components/services/google-reviews-badge';
-import { OrderButton } from '@/components/services/order-button';
 import { ServiceFAQ } from '@/components/services/service-faq';
-import { ReviewsSection } from '@/components/services/reviews-section';
-import { buildPageMetadata, buildServicePageGraph, BASE_URL } from '@/lib/seo';
-import { ServicePrice } from '@/components/services/service-price';
+import { buildPageMetadata, buildInformationalPageGraph, BASE_URL } from '@/lib/seo';
 import { PrivateServiceNotice } from '@/components/services/private-service-notice';
+import { HowToObtainBox } from '@/components/services/how-to-obtain-box';
 
-// Database slug (order pipeline identifier). URL path uses the WP-parity slug
-// (certificat-DE-integritate-comportamentala) to preserve indexed URL + backlinks.
-const SERVICE_SLUG = 'certificat-integritate';
+// Informational guide (no ordering): certificat de integritate is in
+// DISCONTINUED_SERVICE_SLUGS (src/lib/services/discontinued.ts). The page does
+// not read the `services` row, so it renders whatever the DB says.
+// URL path keeps the WP-parity slug: indexed URL + backlinks.
 const PAGE_PATH = '/servicii/certificat-de-integritate-comportamentala/';
-const SCHEMA_SLUG = 'certificat-de-integritate-comportamentala';
-const TITLE = 'Certificat Integritate Comportamentală Online IGPR';
+const TITLE = 'Certificat de integritate comportamentală: ce este, cum îl obții';
 const DESCRIPTION =
-  'Obții certificatul de integritate comportamentală online, fără drum la Poliție. ' +
-  'Preț final, livrare pe email în zile lucrătoare. Comandă acum.';
+  'Certificatul de integritate comportamentală (Legea 118/2019) îl eliberează Poliția Română, ' +
+  'gratuit, la ghișeu sau pe hub.mai.gov.ro. Cine îl cere, cât e valabil, diferența față de cazier.';
 const DATE_PUBLISHED = '2026-06-14';
-const DATE_MODIFIED = '2026-11-02';
-
-export const revalidate = 3600;
-
-async function getService(): Promise<{ service: Service; options: ServiceOption[] } | null> {
-  const supabase = createPublicClient();
-
-  const { data: service, error } = await supabase
-    .from('services')
-    .select('*')
-    .eq('slug', SERVICE_SLUG)
-    .eq('is_active', true)
-    .single();
-
-  if (error || !service) return null;
-
-  const { data: options } = await supabase
-    .from('service_options')
-    .select('*')
-    .eq('service_id', service.id)
-    .eq('is_active', true)
-    .order('display_order', { ascending: true });
-
-  return { service: service as Service, options: (options as ServiceOption[]) || [] };
-}
+const DATE_MODIFIED = '2026-12-07';
 
 export const metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: PAGE_PATH,
-  ogImage: '/og/services/certificat-integritate.png',
+  ogImage: '/og/ghid-informativ.png',
 });
 
-const jsonLdGraph = buildServicePageGraph({
-  slug: SCHEMA_SLUG,
-  name: 'Certificat de Integritate Comportamentală',
-  description:
-    'Serviciu de obținere a Certificatului de Integritate Comportamentală de la Inspectoratul ' +
-    'General al Poliției Române (IGPR), conform Legii 118/2019. Document care atestă că persoana ' +
-    'nu a fost sancționată pentru infracțiuni împotriva unor categorii vulnerabile, în special ' +
-    'minori. Procesare 100% online, livrare email.',
-  serviceType: 'Document Processing — Legal',
+const jsonLdGraph = buildInformationalPageGraph({
+  path: PAGE_PATH,
+  name: TITLE,
+  description: DESCRIPTION,
+  about: 'Certificat de integritate comportamentală',
   datePublished: DATE_PUBLISHED,
   dateModified: DATE_MODIFIED,
   breadcrumb: [
@@ -93,21 +48,9 @@ const jsonLdGraph = buildServicePageGraph({
     { name: 'Servicii', url: `${BASE_URL}/servicii/` },
     { name: 'Certificat de Integritate Comportamentală', url: `${BASE_URL}${PAGE_PATH}` },
   ],
-  offers: [
-    {
-      name: 'Certificat de Integritate Comportamentală (Standard)',
-      price: 250,
-      url: `${BASE_URL}${PAGE_PATH}`,
-    },
-  ],
 });
 
-export default async function CertificatIntegritatePage() {
-  const data = await getService();
-  if (!data) notFound();
-
-  const { service, options } = data;
-
+export default function CertificatIntegritatePage() {
   // Targets the "cand ai nevoie de certificat de integritate comportamentala" cluster
   const useCases = [
     {
@@ -168,12 +111,6 @@ export default async function CertificatIntegritatePage() {
                     <Scale className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                     Juridice
                   </Badge>
-                  {service.urgent_available && (
-                    <Badge className="bg-orange-500 text-white font-bold px-3 py-1">
-                      <Zap className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
-                      Urgent Disponibil
-                    </Badge>
-                  )}
                   <Badge variant="outline" className="text-white/80 border-white/30 px-3 py-1">
                     <Landmark className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                     IGPR / Poliție
@@ -182,25 +119,24 @@ export default async function CertificatIntegritatePage() {
 
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-5">
                   Certificat de Integritate Comportamentală{' '}
-                  <span className="block text-primary-500">Online</span>
+                  <span className="block text-primary-500">Ghid complet</span>
                 </h1>
 
                 <p className="text-lg sm:text-xl text-white/85 leading-relaxed mb-6">
-                  {service.description}
+                  Ce atestă certificatul introdus prin Legea 118/2019, cine îl cere, cum îl obții de la Poliția
+                  Română și cât timp e valabil.
                 </p>
 
                 <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20 mb-6">
                   <p className="text-white/90 leading-relaxed text-sm sm:text-base">
-                    <strong className="text-primary-500">Certificatul de Integritate Comportamentală</strong> se
-                    obține de la IGPR. Prin eGhișeul.ro îl comanzi online, fără deplasare; cererea se depune
-                    pe bază de împuternicire, pe care o semnezi online:
+                    <strong className="text-primary-500">Certificatul de Integritate Comportamentală</strong> îl
+                    eliberează Poliția Română (IGPR), fără taxă:
                   </p>
                   <ul className="mt-3 space-y-1.5 text-white/85 text-sm">
                     {[
-                      'Completezi formularul cu datele tale personale',
-                      'Încarci actul de identitate și faci verificarea KYC',
-                      'Plătești securizat, preț final',
-                      `Primești certificatul scanat pe email în ${formatEstimatedDays(service)}`,
+                      'La ghișeul Poliției, cu actul de identitate',
+                      'Online, pe hub.mai.gov.ro, dacă ai cont',
+                      'Cerut la angajarea în lucrul cu minori',
                     ].map((step) => (
                       <li key={step} className="flex items-center gap-2">
                         <CheckCircle className="w-4 h-4 text-primary-500 flex-shrink-0" aria-hidden="true" />
@@ -211,99 +147,35 @@ export default async function CertificatIntegritatePage() {
                 </div>
               </div>
 
-              {/* Price card */}
               <div className="lg:w-[360px] flex-shrink-0 lg:self-center">
-                <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-neutral-100">
-                  <div className="relative bg-gradient-to-br from-secondary-900 via-secondary-800 to-[#0C1A2F] p-6 text-center">
-                    <div className="relative">
-                      <span className="inline-block px-3 py-1 bg-primary-500 text-secondary-900 text-xs font-bold rounded-full mb-3">
-                        PREȚ FINAL
-                      </span>
-                      <ServicePrice basePrice={service.base_price} />
-                      <p className="text-white/60 text-sm mt-2">Fără taxe ascunse</p>
-                    </div>
-                  </div>
-
-                  <div className="p-5 space-y-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <Clock className="h-5 w-5 text-green-600" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-secondary-900 text-sm">Livrare în {formatEstimatedDays(service)}</p>
-                        <p className="text-xs text-neutral-500">Zile lucrătoare</p>
-                      </div>
-                    </div>
-
-                    {service.urgent_days && (
-                      <div className="flex items-center gap-3 p-3 bg-gradient-to-r from-primary-50 to-primary-100/50 rounded-xl border border-primary-200">
-                        <div className="w-10 h-10 bg-primary-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                          <Zap className="h-5 w-5 text-secondary-900" aria-hidden="true" />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="font-bold text-secondary-900 text-sm">Urgent: {formatUrgentDays(service)}</p>
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <Mail className="h-5 w-5 text-blue-600" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <p className="font-semibold text-secondary-900 text-sm">Livrare pe Email</p>
-                        <p className="text-xs text-neutral-500">Scan pe email; originalul prin curier, la cerere</p>
-                      </div>
-                    </div>
-
-                    <OrderButton href={`/comanda/${SERVICE_SLUG}`} className="w-full mt-4">Comandă Acum</OrderButton>
-
-                    <div className="flex items-center justify-center gap-4 pt-3 border-t border-neutral-100">
-                      <div className="flex items-center gap-1 text-neutral-500">
-                        <Shield className="h-4 w-4" aria-hidden="true" />
-                        <span className="text-xs">Securizat</span>
-                      </div>
-                      <div className="flex items-center gap-1 text-neutral-500">
-                        <CheckCircle className="h-4 w-4" aria-hidden="true" />
-                        <span className="text-xs">Document</span>
-                      </div>
-                    </div>
-
-                    <GoogleReviewsBadge variant="bar" className="mt-3" />
-                  </div>
-                </div>
+                <HowToObtainBox
+                  documentName="certificatul de integritate"
+                  issuer="Poliția Română (IGPR)"
+                  methods={[
+                    {
+                      title: 'La ghișeul Poliției (IPJ)',
+                      description: 'Fără taxă. Certificatul se eliberează pe hârtie, la ghișeu.',
+                    },
+                    {
+                      title: 'Online, pe hub.mai.gov.ro',
+                      description: 'Dacă ai cont pe platformă și mijloacele de autentificare cerute.',
+                    },
+                    {
+                      title: 'Prin împuternicit',
+                      description: 'Cererea poate fi depusă și de altă persoană, pe bază de împuternicire.',
+                    },
+                  ]}
+                />
               </div>
             </div>
           </div>
         </section>
 
         <PrivateServiceNotice
+          informational
           institutionLabel="gratuit, la ghișeul IPJ sau online pe hub.mai.gov.ro"
           institutionUrl="https://hub.mai.gov.ro"
         />
-
-
-        {/* Trust strip */}
-        <section className="bg-white border-b border-neutral-200">
-          <div className="container mx-auto px-4 max-w-[1100px] py-6 lg:py-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              {[
-                { icon: Landmark, value: 'IGPR', label: 'Document al Poliției' },
-                { icon: Clock, value: formatEstimatedDays(service), label: 'Livrare estimată' },
-                { icon: Mail, value: 'Scan pe email', label: 'Originalul, la cerere' },
-                { icon: CheckCircle, value: '4.9/5', label: 'Peste 450 recenzii' },
-              ].map((t) => (
-                <div key={t.label} className="flex flex-col items-center gap-1.5">
-                  <div className="w-11 h-11 bg-primary-50 rounded-xl flex items-center justify-center">
-                    <t.icon className="h-5 w-5 text-primary-600" aria-hidden="true" />
-                  </div>
-                  <p className="text-base lg:text-lg font-extrabold text-secondary-900 leading-tight">{t.value}</p>
-                  <p className="text-xs text-neutral-500 leading-tight">{t.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* SEO Intro */}
         <section className="py-12 lg:py-16 bg-neutral-50">
@@ -321,22 +193,10 @@ export default async function CertificatIntegritatePage() {
                 presupun contact direct cu copiii sau cu persoane aflate în situații de risc.
               </p>
               <p>
-                Prin eGhișeul obții <strong>certificatul de integritate comportamentala online</strong>, fără drum
-                la ghișeul Poliției. Procesul de <strong>eliberare certificat de integritate comportamentala
-                online</strong> este complet digital: completezi datele, faci verificarea de identitate, plătești
-                și semnezi împuternicirea pe baza căreia se depune cererea, iar documentul îl primești pe email.
+                <strong>Eliberarea certificatului de integritate comportamentală</strong> se face la Poliție:
+                personal, la ghișeu, sau online, pe <strong>hub.mai.gov.ro</strong>, dacă ai cont și mijloacele de
+                autentificare cerute. Cererea poate fi depusă și de un împuternicit.
               </p>
-              <div className="rounded-2xl border border-neutral-200 bg-white p-5">
-                <h3 className="font-bold text-secondary-900 mb-2">
-                  Îl poți obține și direct — dar prin noi e online, fără deplasare
-                </h3>
-                <p className="text-sm text-neutral-700">
-                  Poți solicita <strong>certificat integritate comportamentala</strong> și personal, la ghișeul
-                  IGPR sau prin platforma oficială (dacă ai cont și mijloacele de autentificare). Prin noi plătești
-                  <strong> {service.base_price} RON, preț final</strong>, 100% online, fără cont la
-                  Poliție și fără deplasare — primești documentul pe email.
-                </p>
-              </div>
               <div className="rounded-2xl border border-neutral-200 bg-white p-6">
                 <h3 className="font-bold text-secondary-900 mb-2">
                   Cât costă certificatul de integritate comportamentală? Este gratuit?
@@ -345,10 +205,7 @@ export default async function CertificatIntegritatePage() {
                 <p className="text-sm text-neutral-700 leading-relaxed">
                   Mulți caută „certificat de integritate comportamentala online gratuit”. La ghișeul Poliției nu se
                   plătește taxă: pagina IGPR nu prevede niciuna, iar taxele extrajudiciare de timbru au fost abrogate
-                  din februarie 2017. Costul de acolo e drumul și timpul. Prin eGhișeul plătești{' '}
-                  <strong>{service.base_price} RON, preț final</strong>, adică serviciul nostru: completezi
-                  totul online și primești documentul pe email — fără cont pe platforma oficială și fără drum la sediu.
-                  Nu există costuri ascunse.
+                  din februarie 2017.
                 </p>
                 <p className="text-sm text-neutral-700 leading-relaxed mt-3">
                   <Link
@@ -396,120 +253,6 @@ export default async function CertificatIntegritatePage() {
           </div>
         </section>
 
-        <ReviewsSection />
-
-        {/* Service options (dynamic) */}
-        {options.length > 0 && <ServiceOptionsSection options={options} />}
-
-        {/* How it works */}
-        {/* How it works — dark connected timeline (CF parity) */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-secondary-900 to-[#0C1A2F] py-14 lg:py-24">
-          <div className="absolute inset-0 opacity-5">
-            <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, #ECB95F 1px, transparent 0)', backgroundSize: '40px 40px' }} />
-          </div>
-          <div className="relative container mx-auto px-4 max-w-[1100px]">
-            <div className="text-center mb-14">
-              <span className="inline-block px-4 py-1.5 bg-primary-500/15 text-primary-400 text-sm font-semibold rounded-full mb-4 border border-primary-500/30">
-                Proces simplu
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3">Cum Funcționează?</h2>
-              <p className="text-white/70 max-w-2xl mx-auto">Obții certificatul de integritate comportamentală în 4 pași, 100% online — fără drum la Poliție.</p>
-            </div>
-            <div className="relative grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
-              <div className="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-primary-500/0 via-primary-500/50 to-primary-500/0" aria-hidden="true" />
-              {[
-                { step: 1, title: 'Completezi Formularul', desc: 'Introduci datele personale și semnezi online împuternicirea pe baza căreia se depune cererea la IGPR.', icon: FileText },
-                { step: 2, title: 'Verificare Identitate', desc: 'Încarci actul de identitate și faci un selfie pentru verificarea KYC.', icon: ScanFace },
-                { step: 3, title: 'Plătești Securizat', desc: 'Card, Apple Pay, Google Pay. Prețul afișat e final.', icon: CreditCard },
-                { step: 4, title: 'Primești Certificatul', desc: `În ${formatEstimatedDays(service)} primești documentul scanat pe email; originalul prin curier, dacă îl ceri.`, icon: CheckCircle },
-              ].map((item) => (
-                <div key={item.step} className="relative text-center">
-                  <div className="relative z-10 mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-400 to-primary-600 text-secondary-900 shadow-[0_8px_24px_rgba(236,185,95,0.35)]">
-                    <item.icon className="h-7 w-7" aria-hidden="true" />
-                    <span className="absolute -top-2 -right-2 flex h-7 w-7 items-center justify-center rounded-full bg-white text-sm font-extrabold text-secondary-900 shadow-md">{item.step}</span>
-                  </div>
-                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-sm text-white/65 leading-relaxed max-w-[240px] mx-auto">{item.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Specimen — what the certificate looks like */}
-        <section className="py-12 lg:py-20 bg-white">
-          <div className="container mx-auto px-4 max-w-[1200px]">
-            <div className="text-center mb-12">
-              <span className="inline-block px-4 py-1.5 bg-primary-100 text-primary-700 text-sm font-semibold rounded-full mb-4">
-                Specimen
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-secondary-900 mb-3">
-                Cum Arată Certificatul de Integritate Comportamentală — Specimen
-              </h2>
-              <p className="text-neutral-600 max-w-2xl mx-auto">
-                Certificatul îl eliberează Poliția Română, conform Legii 118/2019, pe hârtie, la ghișeu, de unde se ridică.
-                Îl primești scanat pe email; originalul ajunge la tine prin curier doar dacă îl ceri.
-              </p>
-            </div>
-
-            <div className="grid lg:grid-cols-[5fr_6fr] gap-8 lg:gap-14 items-center">
-              {/* Specimen image — framed */}
-              <div className="relative">
-                <div className="absolute -inset-3 bg-gradient-to-br from-primary-500/10 to-secondary-900/5 rounded-[2rem] blur-xl" aria-hidden="true" />
-                <div className="relative bg-white rounded-2xl p-3 ring-1 ring-neutral-200 shadow-[0_20px_50px_rgba(6,16,31,0.16)]">
-                  <Image
-                    src="/images/specimens/certificat-integritate.png"
-                    alt="Specimen certificat de integritate comportamentală emis de IGPR — exemplu cu date anonimizate"
-                    width={1000}
-                    height={1414}
-                    className="w-full h-auto rounded-lg"
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 500px"
-                  />
-                  <p className="text-xs text-neutral-400 mt-2 text-center italic">
-                    Exemplu — date anonimizate.
-                  </p>
-                </div>
-              </div>
-
-              {/* Why it's official + legally valid */}
-              <div>
-                <h3 className="text-xl lg:text-2xl font-bold text-secondary-900 mb-3">
-                  Un document, valabil legal
-                </h3>
-                <p className="text-neutral-600 leading-relaxed mb-6">
-                  Certificatul pe care îl primești este <strong>identic cu cel eliberat la ghișeul IGPR</strong> —
-                  doar că îl primești scanat pe email, fără drum și fără cont pe platforma oficială.
-                </p>
-                <ul className="space-y-4">
-                  {[
-                    { icon: Landmark, title: 'Emis de IGPR (Poliția Română)', desc: 'Eliberat de Inspectoratul General al Poliției Române, conform Legii 118/2019.' },
-                    { icon: Shield, title: 'Certificatul original, pe hârtie', desc: 'Același document ca la ghișeul poliției. Dacă angajatorul cere originalul, alegi livrarea prin curier.' },
-                    { icon: Scale, title: 'Atestă integritatea comportamentală', desc: 'Confirmă lipsa sancțiunilor pentru infracțiuni asupra minorilor și a persoanelor vulnerabile.' },
-                    { icon: Mail, title: 'Scanul, pe email', desc: 'Îl vezi imediat ce e eliberat; unde e acceptată o copie, îl poți trimite mai departe.' },
-                  ].map((f) => (
-                    <li key={f.title} className="flex items-start gap-3.5">
-                      <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary-100 to-primary-200">
-                        <f.icon className="h-5 w-5 text-primary-700" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="font-bold text-secondary-900 text-[15px]">{f.title}</p>
-                        <p className="text-sm text-neutral-600 leading-relaxed">{f.desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6">
-                  <span className="inline-flex items-center gap-2 rounded-xl bg-green-50 border border-green-200 px-4 py-2.5 text-sm font-semibold text-green-800">
-                    <CheckCircle className="h-4 w-4 text-green-600" aria-hidden="true" />
-                    Acceptat de angajatori și instituții
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Difference vs cazier judiciar + validity — neutral-50 so the white
             Specimen section above alternates cleanly; inner cards → bg-white. */}
         <section className="py-12 lg:py-20 bg-neutral-50">
@@ -536,9 +279,9 @@ export default async function CertificatIntegritatePage() {
                   .
                 </p>
                 <p className="text-sm text-neutral-700 leading-relaxed">
-                  Ai nevoie și de cazierul judiciar?{' '}
+                  Ai nevoie și de cazierul judiciar? Vezi{' '}
                   <Link href="/servicii/cazier-judiciar-online/" className="text-primary-600 font-semibold hover:text-primary-700">
-                    Obține cazierul judiciar online
+                    ce este cazierul judiciar și cum îl obții
                   </Link>
                   .
                 </p>
@@ -561,24 +304,18 @@ export default async function CertificatIntegritatePage() {
           </div>
         </section>
 
-        {/* Online indiferent de oraș — white, keeps the pre-FAQ section bg-white */}
+        {/* Denumiri + oraș — white, keeps the pre-FAQ section bg-white */}
         <section className="py-12 lg:py-20 bg-white">
           <div className="container mx-auto px-4 max-w-[900px]">
             <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 lg:p-8">
               <h2 className="text-xl font-bold text-secondary-900 mb-4">
-                Obții certificatul online, indiferent de oraș
+                Certificat sau adeverință de integritate comportamentală?
               </h2>
-              <p className="text-sm text-neutral-700 leading-relaxed mb-3">
-                Serviciul este <strong>100% online</strong>, așa că nu contează în ce localitate te afli: poți obține
-                certificatul de integritate comportamentală din <strong>București, Cluj, Iași, Timișoara, Constanța
-                sau orice alt județ</strong>, fără să te prezinți la un ghișeu IGPR local. Cererea se depune electronic
-                la Inspectoratul General al Poliției Române, iar documentul îți este livrat pe email.
-              </p>
               <p className="text-sm text-neutral-700 leading-relaxed">
                 Unele instituții sau angajatori folosesc denumirea de{' '}
                 <strong>„adeverință de integritate comportamentală”</strong> — este vorba despre <strong>același
-                document</strong> emis de IGPR conform Legii 118/2019. Indiferent de denumirea cerută în
-                dosar, certificatul obținut prin eGhișeul este documentul valabil legal.
+                document</strong> emis de IGPR conform Legii 118/2019. Cererea online, pe hub.mai.gov.ro, se poate
+                face din orice localitate.
               </p>
             </div>
           </div>
@@ -591,47 +328,15 @@ export default async function CertificatIntegritatePage() {
             { q: 'Ce este certificatul de integritate comportamentală?', a: 'Este documentul eliberat de IGPR (Poliția Română) care atestă că persoana nu a fost sancționată pentru infracțiuni împotriva unor categorii vulnerabile, în special minori. A fost introdus prin Legea 118/2019.' },
             { q: 'Care este diferența față de cazierul judiciar?', a: 'Nu sunt același document. Cazierul judiciar arată toate condamnările penale, pe când certificatul de integritate comportamentală are un scop mult mai restrâns — atestă strict lipsa sancțiunilor pentru infracțiuni asupra minorilor și a persoanelor vulnerabile.' },
             { q: 'Când este obligatoriu?', a: 'Conform Legii 118/2019, este cerut la angajarea în roluri care presupun contact direct cu minori sau cu persoane vulnerabile: școli, creșe, after-school, cluburi sportive de copii, voluntariat și medii sensibile precum cel medical sau social.' },
-            { q: 'În cât timp primesc certificatul de integritate?', a: `${formatEstimatedDays(service)} în mod standard. Există și opțiunea Urgent, în ${formatUrgentDays(service)}.` },
             { q: 'Cât este valabil certificatul?', a: 'De regulă aproximativ 6 luni de la eliberare, însă valabilitatea efectivă depinde de cerințele instituției sau angajatorului care îl solicită. Verifică termenul cerut înainte de depunere.' },
-            { q: 'De ce aveți nevoie de datele mele personale?', a: 'Datele personale și actul de identitate sunt necesare pentru cererea care se depune la IGPR pe baza împuternicirii tale și pentru verificarea de identitate (KYC), cerută de procedura oficială. Datele sunt prelucrate securizat.' },
-            { q: 'Pot obține certificatul de integritate comportamentală online, fără să merg la Poliție?', a: 'Da. Întregul proces este online: completezi formularul, faci verificarea de identitate și plătești, iar cererea se depune la IGPR pe baza împuternicirii pe care o semnezi online. Primești certificatul scanat pe email, fără deplasare și fără cont pe platforma oficială.' },
+            { q: 'Pot obține certificatul de integritate comportamentală online, fără să merg la Poliție?', a: 'Da, pe hub.mai.gov.ro, dacă ai cont pe platformă și mijloacele de autentificare cerute. Altfel, cererea se depune la ghișeul Poliției, personal sau prin împuternicit.' },
             // Taxă (verificat 02.11.2026): pagina IGPR pentru certificatul de integritate nu prevede nicio taxă https://politiaromana.ro/ro/utile/documente-eliberari-acte/obtinerea-certificatului-de-cazier-judiciar-de-integritate-comportamentala/obtinerea-certificatului-de-integritate-comportamentala1 ; Legea nr. 1/2017 art. VI a abrogat taxele extrajudiciare de timbru (Legea 117/1999) https://legislatie.just.ro/Public/DetaliiDocument/185507 . Nu plătim IGPR nimic pe aceste comenzi (fără taxa_institutie în supplier_tariffs).
-            { q: 'Certificatul de integritate comportamentală este gratuit?', a: 'La ghișeul Poliției nu se plătește taxă: pagina IGPR nu prevede niciuna, iar taxele extrajudiciare de timbru au fost abrogate din februarie 2017. Prin eGhișeul plătești serviciul nostru (toată procedura: depunere pe bază de împuternicire, ridicare, scanare, livrare), la prețul afișat, care e final.' },
-            { q: 'Pot obține certificatul în Cluj, București sau alt oraș?', a: 'Da. Pentru că serviciul este 100% online, îl poți obține din orice județ — București, Cluj, Iași, Timișoara, Constanța sau oriunde te afli — fără să te deplasezi la un sediu IGPR local.' },
+            { q: 'Certificatul de integritate comportamentală este gratuit?', a: 'Da. La ghișeul Poliției nu se plătește taxă: pagina IGPR nu prevede niciuna, iar taxele extrajudiciare de timbru au fost abrogate din februarie 2017.' },
             { q: '„Adeverința de integritate comportamentală” este același lucru cu certificatul?', a: 'Da. Unele instituții folosesc denumirea de adeverință, dar se referă la același document emis de IGPR conform Legii 118/2019.' },
-            { q: 'Certificatul vine pe email sau pe hârtie?', a: 'Îl primești scanat pe email. Poliția Română îl eliberează pe hârtie, la ghișeu; de acolo se ridică și se scanează. Originalul ți-l trimitem prin curier doar dacă îl ceri.' },
+            { q: 'Certificatul vine pe email sau pe hârtie?', a: 'La ghișeu, Poliția Română eliberează certificatul pe hârtie.' },
           ]}
         />
-
-        {/* CTA */}
-        <section className="relative py-16 lg:py-24 bg-gradient-to-b from-secondary-900 to-[#0C1A2F] overflow-hidden">
-          <div className="absolute inset-0 opacity-5">
-            <div
-              className="absolute inset-0"
-              style={{
-                backgroundImage: 'radial-gradient(circle at 1px 1px, #ECB95F 1px, transparent 0)',
-                backgroundSize: '40px 40px',
-              }}
-            />
-          </div>
-          <div className="relative container mx-auto px-4 max-w-[900px]">
-            <div className="text-center">
-              <h2 className="text-2xl lg:text-4xl font-extrabold text-white mb-4">
-                Gata să obții Certificatul de Integritate Comportamentală?
-              </h2>
-              <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto">
-                Completezi formularul, faci verificarea de identitate și primești documentul în {formatEstimatedDays(service)}.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <OrderButton href={`/comanda/${SERVICE_SLUG}`}>Comandă Acum</OrderButton>
-                <WhatsAppButton />
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
-
-      <MobileStickyCTA href={`/comanda/${SERVICE_SLUG}`} basePrice={service.base_price} />
 
       <Footer />
     </>

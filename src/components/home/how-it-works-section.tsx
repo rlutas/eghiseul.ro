@@ -6,9 +6,8 @@ const STEPS = [
     title: 'Alegi documentul și completezi cererea',
     desc: (
       <>
-        Selectează serviciul dorit — <strong>cazier judiciar online</strong>, <strong>certificat de integritate</strong>,{' '}
-        <strong>cazier fiscal</strong>, <strong>cazier auto</strong> sau certificat de stare civilă. Completezi
-        formularul în doar 2 minute.
+        Selectează serviciul dorit — <strong>extras de carte funciară</strong>, <strong>extras de plan cadastral</strong>,{' '}
+        <strong>certificat constatator</strong> sau alt document imobiliar. Completezi formularul în doar 2 minute.
       </>
     ),
     benefits: ['Formular simplu, pași clari', 'Disponibil 24/7'],
@@ -18,9 +17,9 @@ const STEPS = [
     title: 'Cererea ta ajunge la instituție',
     desc: (
       <>
-        Plătești online cu cardul în siguranță (criptare SSL). Cererea se depune la instituția competentă,
-        pe baza împuternicirii semnate în formular, pentru <strong>certificate de naștere</strong>,{' '}
-        <strong>căsătorie</strong>, <strong>celibat</strong> sau alte <strong>acte</strong>.
+        Plătești online cu cardul în siguranță (criptare SSL). Cererea se depune la instituția competentă:
+        <strong> ANCPI (OCPI)</strong> pentru actele imobiliare, <strong>Registrul Comerțului</strong> pentru
+        certificatul constatator.
       </>
     ),
     benefits: ['Protecție date GDPR', 'Verificare automată a erorilor'],
@@ -30,10 +29,8 @@ const STEPS = [
     title: 'Primești documentul acasă sau pe email',
     desc: (
       <>
-        <strong>Cazierul judiciar</strong>, <strong>certificatele de naștere</strong>, <strong>căsătorie</strong>,{' '}
-        <strong>celibat</strong> și <strong>cazierul fiscal/auto</strong> ajung la tine prin curier.
         Extrasul de carte funciară și certificatul constatator le primești pe email, în termenul afișat pe
-        pagina fiecărui serviciu.
+        pagina fiecărui serviciu. Documentele pe hârtie, acolo unde e cazul, ajung la tine prin curier.
       </>
     ),
     benefits: ['Livrare națională și internațională', 'Tracking și notificare email'],
@@ -56,8 +53,8 @@ export function HowItWorksSection() {
             Cum obții <span className="text-primary-500">documente online</span> în 3 pași
           </h2>
           <p className="text-lg text-neutral-600 leading-relaxed max-w-[650px] mx-auto">
-            Cazier judiciar, certificate de stare civilă, extras carte funciară și alte acte — direct la
-            tine acasă, fără cozi la ghișee.
+            Extras carte funciară, certificat constatator, acte cadastrale și alte documente — fără cozi
+            la ghișee.
           </p>
         </div>
 

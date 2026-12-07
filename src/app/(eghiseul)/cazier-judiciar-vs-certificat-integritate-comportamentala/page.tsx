@@ -11,7 +11,7 @@ const DESCRIPTION =
 // Înainte aici scria '2024-01-01' — un placeholder identic pe 12 articole, adică
 // o dată inventată în schema. Dacă apare dovada datei reale de pe WP, se corectează.
 const DATE_PUBLISHED = '2026-06-16';
-const DATE_MODIFIED = '2026-06-16';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -32,19 +32,15 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="ianuarie 2024"
-      updatedLabel="16 iunie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
-        { slug: 'cazier-judiciar', label: 'Cazier Judiciar Online', desc: 'Document IGPR, livrat rapid.' },
+        { slug: 'cazier-judiciar', label: 'Cazier Judiciar', desc: 'Document eliberat de Poliția Română: ce arată și cum se cere.' },
         { slug: 'certificat-integritate', label: 'Certificat de Integritate Comportamentală', desc: 'Necesar pentru lucrul cu minori.' },
       ]}
       faqs={[
         {
           q: 'Pot obține ambele documente simultan?',
-          a: 'Da, poți obține atât certificatul de cazier judiciar, cât și certificatul de integritate comportamentală în același timp, fie la un ghișeu al Poliției Române, fie online prin eGhișeul.ro. Trebuie să completezi două cereri distincte, întrucât cele două documente sunt reglementate de legi diferite și vizează scopuri diferite, fiecare implicând o verificare separată în bazele de date specifice.',
-        },
-        {
-          q: 'Cât durează eliberarea certificatului online?',
-          a: 'Timpul de procesare variază, dar în majoritatea cazurilor documentele sunt disponibile în 1 până la 2 zile lucrătoare. În zilele aglomerate sau în cazul unor erori de completare a cererii, timpul de procesare poate fi extins. Platforma notifică utilizatorii prin email sau WhatsApp imediat ce certificatul este gata de livrare.',
+          a: 'Da, poți obține atât certificatul de cazier judiciar, cât și certificatul de integritate comportamentală în același timp, la un ghișeu al Poliției Române. Trebuie să completezi două cereri distincte, întrucât cele două documente sunt reglementate de legi diferite și vizează scopuri diferite, fiecare implicând o verificare separată în bazele de date specifice.',
         },
         {
           q: 'Se poate refuza eliberarea certificatului de integritate?',
@@ -90,12 +86,7 @@ export default function Page() {
       <p>
         Mențiunile nu rămân acolo pentru totdeauna: o condamnare se șterge prin reabilitare, la un
         termen care depinde de pedeapsă. Data o poți estima cu{' '}
-        <Link href="/calculator/reabilitare/">calculatorul de reabilitare</Link>, iar ce se întâmplă
-        în caz de amnistie sau grațiere e explicat în articolul despre{' '}
-        <a href="https://cazierjudiciaronline.com/dupa-cat-timp-se-sterge-cazierul">
-          după cât timp se șterge o condamnare din cazier
-        </a>
-        .
+        <Link href="/calculator/reabilitare/">calculatorul de reabilitare</Link>.
       </p>
 
       <h3>Când este necesar</h3>
@@ -203,49 +194,17 @@ export default function Page() {
         sau în procesele de naturalizare.
       </p>
 
-      <h2>Obținerea certificatelor prin platforma eGhișeul.ro</h2>
+      <h2>Cum se obțin cele două certificate</h2>
       <p>
-        Pentru o experiență digitală rapidă și fără deplasări la ghișeu, eGhișeul.ro oferă o soluție eficientă pentru
-        obținerea{' '}
-        <Link href={serviceUrl('cazier-judiciar')}>certificatului de cazier judiciar</Link> și a{' '}
-        <Link href={serviceUrl('certificat-integritate')}>certificatului de integritate comportamentală</Link>.
-        Platforma poate fi accesată de către cetățeni români, persoane juridice și cetățeni străini, fiecare având
-        condiții specifice de aplicare.
+        Ambele documente le eliberează Poliția Română, la ghișeu, pe baza unui act de identitate valabil (carte
+        de identitate, pașaport sau carte de identitate provizorie). Pentru fiecare se completează o cerere
+        separată, pentru că sunt reglementate de legi diferite și presupun verificări în baze de date diferite.
+        Certificatul este emis în format fizic, semnat și ștampilat de Poliția Română.
       </p>
       <p>
-        Vezi serviciul:{' '}
-        <Link href="/servicii/cazier-judiciar-online/">comanzi cazierul judiciar online</Link>, fără deplasare la
-        ghișeu, cu livrare rapidă în format electronic sau la domiciliu.
-      </p>
-
-      <h3>Documente necesare pentru obținerea certificatelor</h3>
-      <p>
-        Pentru a obține certificatul de cazier judiciar sau certificatul de integritate comportamentală prin
-        intermediul platformei <strong>eGhișeul.ro</strong>, cetățenii români trebuie să pregătească următoarele:
-      </p>
-      <ul>
-        <li>
-          <strong>Un act de identitate valabil</strong>, cum ar fi cartea de identitate, pașaportul sau cartea de
-          identitate provizorie;
-        </li>
-        <li>
-          <strong>O fotografie tip selfie</strong>, utilizată pentru verificarea identității vizuale;
-        </li>
-        <li>
-          <strong>Completarea datelor personale corecte</strong>, incluzând numele complet, numele părinților, codul
-          numeric personal (CNP), adresa de domiciliu și alte informații relevante.
-        </li>
-      </ul>
-      <p>
-        După completarea cererii online, certificatul este emis în format fizic, semnat și ștampilat de Poliția
-        Română, iar ulterior poate fi livrat în format electronic (email sau WhatsApp) sau fizic, direct la
-        domiciliu.
-      </p>
-      <p>
-        Toate datele furnizate pe platforma eGhișeul.ro sunt tratate cu maximă responsabilitate, în conformitate cu
-        normele legale privind protecția datelor cu caracter personal. Informațiile sunt transmise și stocate prin
-        protocoale securizate, iar elemente sensibile precum CNP-ul, domiciliul sau fotografia selfie sunt complet
-        criptate.
+        Pașii pentru fiecare document, cu actele cerute și valabilitatea, sunt în ghidurile despre{' '}
+        <Link href={serviceUrl('cazier-judiciar')}>certificatul de cazier judiciar</Link> și despre{' '}
+        <Link href={serviceUrl('certificat-integritate')}>certificatul de integritate comportamentală</Link>.
       </p>
 
       <h2>Situații în care cazierul afectează angajarea</h2>
@@ -345,9 +304,7 @@ export default function Page() {
       </p>
       <p>
         Uneori lista angajatorului cuprinde și un cazier fiscal sau unul auto, emise de alte instituții. Dacă nu
-        ești sigur ce document ți se cere, pornește de la{' '}
-        <a href="https://ecazier.ro/ghid-alegere-tip-cazier">ghidul despre alegerea între cazierul judiciar, fiscal și auto</a>
-        , organizat pe situații concrete.
+        ești sigur ce document ți se cere, întreabă angajatorul exact ce act și de la ce instituție.
       </p>
     </ArticleLayout>
   );

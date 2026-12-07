@@ -2,14 +2,11 @@ import Link from 'next/link';
 import { CazierFiscalGuide } from '@/components/cazierfiscal/guide';
 import { buildPageMetadata } from '@/lib/seo/metadata';
 import { cazierFiscalArticleGraph } from '@/lib/seo/cazierfiscal-schema';
-import { getServicePricing, lei } from '@/lib/documentero/services';
 import { CAZIERFISCAL_INDEXABLE } from '@/config/cazierfiscal-nav';
-
-export const revalidate = 3600;
 
 const PATH = '/ghiduri/cazier-fiscal-din-spv/';
 const PUBLISHED = '2026-11-10';
-const UPDATED = '2026-11-11';
+const UPDATED = '2026-12-07';
 const TITLE = 'Cazier fiscal din SPV (ANAF): cum îl ceri online, gratuit';
 const DESCRIPTION =
   'Cum ceri certificatul de cazier fiscal din Spațiul Privat Virtual (SPV) al ANAF: ce îți trebuie, unde e meniul, ce primești și cât e valabil. Plus ce faci dacă nu ai cont SPV.';
@@ -25,8 +22,7 @@ const SOURCES = [
   ['ANAF: înregistrarea în Spațiul Privat Virtual', 'https://www.anaf.ro/anaf/internet/ANAF/servicii_online/inregistrare_utilizatori'],
 ] as const;
 
-export default async function Page() {
-  const p = await getServicePricing('cazier-fiscal');
+export default function Page() {
   const graph = cazierFiscalArticleGraph({
     path: PATH,
     headline: TITLE,
@@ -41,11 +37,10 @@ export default async function Page() {
       path={PATH}
       crumb="Cazier fiscal din SPV"
       title={TITLE}
-      lead="Dacă ai cont în Spațiul Privat Virtual (SPV) al ANAF, cazierul fiscal îl ceri singur, de acasă, și nu plătești nimic. Îți arătăm drumul, ce primești la final și ce faci dacă nu ai cont."
+      lead="Dacă ai cont în Spațiul Privat Virtual (SPV) al ANAF, cazierul fiscal îl ceri singur, de acasă, și nu plătești nimic. Aici găsești drumul, ce primești la final și ce faci dacă nu ai cont."
       updated={UPDATED}
       graph={graph}
       sources={SOURCES}
-      price={lei(p.basePrice)}
       summary={[
         <>Cazierul fiscal se cere din SPV, din <strong>Solicitări → Eliberare documente → Certificat de cazier fiscal</strong>.</>,
         <>Răspunsul vine în secțiunea <strong>Mesaje</strong> din SPV, ca PDF cu semnătura electronică a Ministerului Finanțelor.</>,
@@ -59,7 +54,6 @@ export default async function Page() {
         ['daca-nu-ai-cont-spv', 'Dacă nu ai cont SPV'],
       ]}
       readMinutes={3}
-      orderLead="Fără cont SPV, cazierul fiscal se cere la ghișeul ANAF sau printr-un împuternicit. La noi, semnezi împuternicirea pe telefon, cererea se depune pe baza ei, iar certificatul îl primești pe email."
     >
       <h2 id="ce-iti-trebuie-inainte">Ce îți trebuie înainte</h2>
       <p>
@@ -82,7 +76,7 @@ export default async function Page() {
       </ol>
       <p>
         Legea spune că certificatul se eliberează „de îndată” (OG 39/2015, art. 9 alin. 8), dar ANAF nu publică un
-        termen în zile pentru cererile din SPV, așa că nu îți promitem noi unul. Dacă dosarul tău are o dată limită,
+        termen în zile pentru cererile din SPV. Dacă dosarul tău are o dată limită,
         nu lăsa cererea pe ultima zi și nici nu o face prea devreme: certificatul expiră după 30 de zile.
       </p>
 
@@ -113,8 +107,8 @@ export default async function Page() {
         </li>
         <li>
           <strong>Printr-un împuternicit sau avocat.</strong> Cererea o poate depune un împuternicit (OG 39/2015, art. 9
-          alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). Online, fără SPV: <Link href="/">cazier fiscal online</Link>,
-          {' '}{lei(p.basePrice)} lei, în 1–3 zile lucrătoare.
+          alin. 1), inclusiv un avocat cu împuternicire avocațială (Codul de procedură fiscală, art. 18 alin. 3). Toate variantele, pe
+          scurt: <Link href="/">cazier fiscal online</Link>.
         </li>
       </ul>
       <p>

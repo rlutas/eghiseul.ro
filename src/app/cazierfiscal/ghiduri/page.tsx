@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
   noindex: !CAZIERFISCAL_INDEXABLE || CAZIERFISCAL_GUIDES.length === 0,
 });
 
-/** Guide index. One guide per week at most (content rules §2); empty at launch. */
+/** Guide index. One guide per week at most (content rules §2). */
 export default function GhiduriPage() {
   const graph = {
     '@context': 'https://schema.org',
@@ -33,9 +33,9 @@ export default function GhiduriPage() {
         <Section className="mt-10 grid gap-5 md:grid-cols-2">
           {CAZIERFISCAL_GUIDES.length === 0 ? (
             <Card className="flex flex-col gap-2 p-6 md:col-span-2">
-              <span className="text-[18px] font-bold">Primul ghid apare în curând.</span>
+              <span className="text-[18px] font-bold">Răspunsuri despre cazierul fiscal</span>
               <span className="text-[15px] text-d-muted">
-                Până atunci, răspunsurile la cele mai frecvente întrebări sunt pe <Link href="/#intrebari" className="font-semibold text-d-ink underline decoration-d-acc underline-offset-2">pagina principală</Link>.
+                Răspunsurile la cele mai frecvente întrebări sunt pe <Link href="/#intrebari" className="font-semibold text-d-ink underline decoration-d-acc underline-offset-2">pagina principală</Link>.
               </span>
             </Card>
           ) : (

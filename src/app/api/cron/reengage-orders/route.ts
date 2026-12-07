@@ -16,6 +16,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { sendEmail } from '@/lib/email/resend';
 import { renderReengageOrderEmail } from '@/lib/email/templates/reengage-order';
@@ -125,8 +126,10 @@ export async function POST(request: NextRequest) {
       rows.push(...((data ?? []) as CandidateRow[]));
       if (!data || data.length < 1000) break;
     }
-    const byId = new Map(rows.map((r) => [r.id, r]));
-    const orders: ReengageOrder[] = rows.map((r) => ({
+    // No re-engagement for services that no longer take orders.
+    const liveRows = rows.filter((r) => !isServiceDiscontinued(r.services?.slug));
+    const byId = new Map(liveRows.map((r) => [r.id, r]));
+    const orders: ReengageOrder[] = liveRows.map((r) => ({
       id: r.id,
       email: contactOf(r.customer_data).email ?? null,
       status: r.status,

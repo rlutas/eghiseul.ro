@@ -129,8 +129,8 @@ export default function Page() {
           influența alcoolului peste limita legală sau fără permis depășește cadrul amenzii și poate
           lăsa o mențiune în cazierul judiciar — caz în care, ulterior, poate fi nevoie de{' '}
           <Link href="/calculator/reabilitare/">calculul termenului de reabilitare</Link> sau de
-          obținerea unui{' '}
-          <Link href="/servicii/cazier-judiciar-online/">cazier judiciar online</Link>.
+          un{' '}
+          <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link> nou, ca să vezi ce mențiuni apar.
         </li>
       </ul>
       <p className="text-sm text-neutral-500">

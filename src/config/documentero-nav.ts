@@ -11,7 +11,11 @@ export interface DocumenteroServiceMenuItem {
   hint: string;
   /** Public page for this service. */
   href: string;
-  /** DB service slug — the menu's "Comandă" link goes straight to its wizard. */
+  /**
+   * DB service slug. Not linked from the site (documentero.ro is an
+   * informational site and takes no orders); the lifecycle-emails cron maps
+   * a past order's slug back to this page.
+   */
   orderSlug: string;
   icon: DocumenteroServiceIcon;
 }
@@ -31,9 +35,8 @@ export interface DocumenteroNavItem {
 export const DOCUMENTERO_INDEXABLE = true;
 
 /**
- * All five services, as listed in the "Servicii" mega menu (header, desktop
- * and mobile). Order = what sells most first. Each has its page and its
- * wizard; the mega menu shows both.
+ * The five document pages, as listed in the "Acte" mega menu (header,
+ * desktop and mobile). Informational pages only: no order links.
  */
 export const DOCUMENTERO_SERVICES_MENU: DocumenteroServiceMenuItem[] = [
   { label: 'Certificat de naștere', hint: 'Duplicat: pierdut, deteriorat, model vechi', href: '/certificat-de-nastere/', orderSlug: 'certificat-nastere', icon: 'nastere' },
@@ -44,27 +47,17 @@ export const DOCUMENTERO_SERVICES_MENU: DocumenteroServiceMenuItem[] = [
 ];
 
 /**
- * Header menu (Raul, 19.09.2026, second pass): the five service links made
- * the bar cramped, so services live in ONE "Servicii" mega menu; the rest
- * are plain links. No account entry — documentero sells without an account;
- * order tracking is the `/comanda/status/` page, as on eghiseul.
+ * Header menu: the document pages live in ONE "Acte" mega menu; the rest are
+ * plain links. documentero.ro is informational (12.2026): no order, tracking
+ * or contact entries. `/contact/` redirects to the home page.
  */
 export const DOCUMENTERO_NAV: DocumenteroNavItem[] = [
-  { label: 'Servicii', href: '/#acte', mega: true },
+  { label: 'Acte', href: '/#acte', mega: true },
   { label: 'Ghiduri', href: '/ghiduri/' },
   { label: 'Despre', href: '/despre/' },
-  { label: 'Contact', href: '/contact/' },
 ];
 
-/** Public path of the order wizard for a documentero service. */
-export function documenteroOrderHref(orderSlug: string): string {
-  return `/comanda/${orderSlug}/`;
-}
-
-/** Shared order-tracking page (code + email), served on this host with the documentero chrome. */
-export const DOCUMENTERO_TRACK_HREF = '/comanda/status/';
-
-/** Footer columns. The legal links are rendered directly in footer.tsx (documentero's own pages). */
+/** Footer columns. The legal links are rendered directly in footer.tsx. */
 export const DOCUMENTERO_FOOTER = {
   certificate: [
     { label: 'Certificat de naștere', href: '/certificat-de-nastere/' },
@@ -78,9 +71,5 @@ export const DOCUMENTERO_FOOTER = {
     { label: 'Apostila pe acte de stare civilă', href: '/ghiduri/apostila-acte-stare-civila/' },
     { label: 'Toate ghidurile', href: '/ghiduri/' },
   ],
-  companie: [
-    { label: 'Despre noi', href: '/despre/' },
-    { label: 'Contact', href: '/contact/' },
-    { label: 'Urmărește comanda', href: DOCUMENTERO_TRACK_HREF },
-  ],
+  site: [{ label: 'Despre site', href: '/despre/' }],
 } as const;

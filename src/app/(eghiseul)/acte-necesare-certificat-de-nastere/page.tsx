@@ -9,7 +9,7 @@ const DESCRIPTION =
   'sau deteriorare, copilul născut în străinătate (înscriere la consulat sau transcriere) și unde ți se cere ' +
   'certificatul. Cu articolele din Legea 119/1996 și HG 255/2024.';
 const DATE_PUBLISHED = '2026-06-19';
-const DATE_MODIFIED = '2026-09-09';
+const DATE_MODIFIED = '2026-12-07';
 
 export const revalidate = 86400;
 
@@ -17,7 +17,7 @@ export const metadata = buildPageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: `/${SLUG}/`,
-  ogImage: '/og/services/certificat-nastere.png',
+  ogImage: '/og/ghid-informativ.png',
 });
 
 export default function Page() {
@@ -32,12 +32,12 @@ export default function Page() {
       datePublished={DATE_PUBLISHED}
       dateModified={DATE_MODIFIED}
       publishedLabel="19 iunie 2026"
-      updatedLabel="9 septembrie 2026"
+      updatedLabel="7 decembrie 2026"
       relatedServices={[
         {
           slug: 'certificat-nastere',
           label: 'Certificat de Naștere',
-          desc: 'Exemplar nou de la starea civilă, livrat prin curier.',
+          desc: 'Cine îl poate cere și de unde se eliberează un exemplar nou.',
         },
         {
           slug: 'extras-multilingv-certificat-nastere',
@@ -195,11 +195,6 @@ export default function Page() {
       <p>
         Odată eliberat, noul exemplar îl anulează pe cel anterior (art. 166 alin. (2)). Dacă cel
         vechi reapare într-un sertar peste un an, nu mai are valoare; nu îl folosi la un dosar.
-        Dacă ești plecat din țară și l-ai pierdut, pașii sunt în{' '}
-        <a href="https://documentero.ro/ghiduri/certificat-de-nastere-pierdut/">
-          ghidul pentru certificatul de naștere pierdut
-        </a>
-        .
       </p>
 
       <h3>De unde și cât durează</h3>
@@ -235,12 +230,10 @@ export default function Page() {
         Legea 119/1996 art. 10 alin. (1) permite eliberarea către titular sau reprezentantul legal,
         către o persoană împuternicită prin <strong>procură specială</strong> și către un avocat cu{' '}
         <strong>împuternicire avocațială</strong>. Cuvântul „specială” nu e decorativ: procura trebuie
-        să spună pentru ce document și ce operațiune e dată. Pe bază de împuternicire, pe care o semnezi
-        online, funcționează și{' '}
-        <Link href={serviceUrl('certificat-nastere')}>serviciul nostru de certificat de naștere</Link>:
-        cererea se depune la starea civilă, care eliberează documentul, iar ce plătești e demersul și
-        transportul. Dacă ești în țară și ai o dimineață liberă, drumul până la orice ghișeu de stare
-        civilă e acum scurt.
+        să spună pentru ce document și ce operațiune e dată. Pașii, pe scurt, sunt și în{' '}
+        <Link href={serviceUrl('certificat-nastere')}>ghidul despre certificatul de naștere</Link>:
+        cererea se depune la starea civilă, care eliberează documentul. Dacă ești în țară și ai o
+        dimineață liberă, drumul până la orice ghișeu de stare civilă e acum scurt.
       </p>
       <p>
         Nu confunda exemplarul nou cu copia legalizată. Copia legalizată e o fotocopie certificată de
@@ -363,12 +356,7 @@ export default function Page() {
         <Link href="/cum-vor-arata-documentele-de-stare-civila-2025/">
           articolul despre documentele de stare civilă
         </Link>
-        . Cine pune apostila (Prefectura pe original, Camera Notarilor pe traducerea legalizată) și
-        în ce ordine se fac apostila și traducerea e explicat în{' '}
-        <a href="https://documentero.ro/ghiduri/apostila-acte-stare-civila/">
-          ghidul despre apostila pe actele de stare civilă
-        </a>
-        .
+        . Apostila o pune Prefectura pe original și Camera Notarilor pe traducerea legalizată.
       </p>
       <p>
         Dacă modelul vechi al certificatului te preocupă, nu e un motiv de înlocuire în sine:

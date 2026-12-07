@@ -8,7 +8,7 @@
  * the HTTP status stays 200 and the tab title still names the service. The
  * proxy asks this helper first and answers a real 404.
  *
- * eghiseul sells everything → never blocked. Checkout, status and success are
+ * eghiseul sells everything except discontinued services. Checkout, status and success are
  * not service slugs.
  */
 import { brandFromHost, brandSellsService } from './brands';
@@ -21,6 +21,6 @@ export function isOrderPathBlockedOnHost(host: string | null | undefined, pathna
   const slug = decodeURIComponent(m[1]);
   if (NOT_A_SERVICE.has(slug)) return false;
   const brand = brandFromHost(host);
-  if (brand.serviceSlugs === null) return false;
+  // brandSellsService also refuses discontinued services, on every brand.
   return !brandSellsService(brand, slug);
 }

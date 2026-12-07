@@ -5,17 +5,10 @@
  * through a 301 redirect.
  */
 import {
-  Scale,
-  ShieldCheck,
-  Car,
   Ticket,
   Home,
-  Baby,
-  Heart,
   UserRound,
   Building2,
-  Receipt,
-  Globe,
   FileText,
   Map as MapIcon,
   type LucideIcon,
@@ -35,52 +28,18 @@ export interface ServiceNavGroup {
   items: ServiceNavItem[];
 }
 
+// Discontinued services (src/lib/services/discontinued.ts) are not in the
+// menu: cazier judiciar/auto/fiscal, certificat de integritate, naștere,
+// căsătorie, celibat, extras multilingv. Their pages stay as informational
+// guides, linked from the related articles, not from the order navigation.
 export const SERVICES_NAV: ServiceNavGroup[] = [
-  {
-    category: 'Juridice',
-    items: [
-      {
-        name: 'Cazier Judiciar',
-        href: serviceUrl('cazier-judiciar'),
-        icon: Scale,
-        children: [
-          { name: 'Persoană Fizică', href: serviceUrl('cazier-judiciar-persoana-fizica'), icon: UserRound },
-          { name: 'Persoană Juridică', href: serviceUrl('cazier-judiciar-persoana-juridica'), icon: Building2 },
-        ],
-      },
-      { name: 'Certificat Integritate', href: serviceUrl('certificat-integritate'), icon: ShieldCheck },
-    ],
-  },
   {
     category: 'Auto',
     items: [
-      { name: 'Cazier Auto', href: serviceUrl('cazier-auto'), icon: Car },
       // Points to the verification tool (widget + the high-traffic /tools URL),
       // not the order page — that's what users searching "verificare rovinietă" want.
       { name: 'Verificare Rovinietă', href: '/tools/verificare-rovinieta-online/', icon: Ticket },
       { name: 'Rovinietă Online', href: '/servicii/rovinieta-online/', icon: Ticket },
-    ],
-  },
-  {
-    category: 'Personale',
-    items: [
-      {
-        name: 'Certificat Naștere',
-        href: serviceUrl('certificat-nastere'),
-        icon: Baby,
-        children: [
-          { name: 'Extras Multilingv', href: '/servicii/extras-multilingv-certificat-nastere/', icon: Globe },
-        ],
-      },
-      {
-        name: 'Certificat Căsătorie',
-        href: serviceUrl('certificat-casatorie'),
-        icon: Heart,
-        children: [
-          { name: 'Extras Multilingv', href: '/servicii/extras-multilingv-certificat-casatorie/', icon: Globe },
-        ],
-      },
-      { name: 'Certificat Celibat', href: serviceUrl('certificat-celibat'), icon: UserRound },
     ],
   },
   {
@@ -105,12 +64,6 @@ export const SERVICES_NAV: ServiceNavGroup[] = [
           { name: 'Cu Istoric', href: serviceUrl('certificat-constatator'), icon: FileText },
         ],
       },
-    ],
-  },
-  {
-    category: 'Fiscale',
-    items: [
-      { name: 'Cazier Fiscal', href: serviceUrl('cazier-fiscal'), icon: Receipt },
     ],
   },
 ];

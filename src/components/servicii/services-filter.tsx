@@ -21,6 +21,7 @@ import {
 import type { Service, ServiceCategory } from '@/types/services';
 import { serviceUrl } from '@/lib/seo/constants';
 import { filterServices, CATEGORY_LABELS } from '@/lib/services/service-search';
+import { isServiceDiscontinued } from '@/lib/services/discontinued';
 import { cn } from '@/lib/utils';
 
 const categoryIcons: Record<ServiceCategory, React.ReactNode> = {
@@ -43,18 +44,9 @@ const INSTITUTION_GROUPS: { key: ServiceCategory; title: string; authority: stri
 ];
 
 const SERVICE_SPECIMENS: Record<string, string> = {
-  'cazier-judiciar': '/images/specimens/cazier-judiciar.png',
-  'cazier-fiscal': '/images/specimens/cazier-fiscal.png',
-  'cazier-auto': '/images/specimens/cazier-auto.png',
-  'certificat-integritate': '/images/specimens/certificat-integritate.png',
-  'certificat-nastere': '/images/specimens/certificat-nastere.webp',
-  'certificat-casatorie': '/images/specimens/certificat-casatorie.webp',
-  'certificat-celibat': '/images/specimens/certificat-celibat.webp',
   'certificat-constatator': '/images/specimens/certificat-constatator.png',
   rovinieta: '/images/specimens/rovinieta.webp',
   'extras-carte-funciara': '/images/specimens/extras-cf-anonim.png',
-  'extras-multilingv-certificat-nastere': '/images/specimens/extras-multilingv-nastere.webp',
-  'extras-multilingv-certificat-casatorie': '/images/specimens/extras-multilingv-casatorie.webp',
 };
 
 function serviceSpecimen(service: Service): string | null {
@@ -67,8 +59,8 @@ function serviceSpecimen(service: Service): string | null {
 function ServiceCardItem({ service }: { service: Service }) {
   const icon = categoryIcons[service.category] ?? <FileText className="h-6 w-6" />;
   const detailHref = serviceUrl(service.slug);
-  const orderHref =
-    service.slug === 'cazier-judiciar' ? serviceUrl(service.slug) : `/comanda/${service.slug}`;
+  // Discontinued services never reach this card (filtered in ServicesFilter).
+  const orderHref = `/comanda/${service.slug}`;
   const specimen = serviceSpecimen(service);
 
   return (
@@ -147,7 +139,13 @@ function ServiceCardItem({ service }: { service: Service }) {
   );
 }
 
-export function ServicesFilter({ services }: { services: Service[] }) {
+export function ServicesFilter({ services: allServices }: { services: Service[] }) {
+  // Discontinued services (src/lib/services/discontinued.ts) are not listed,
+  // even if a caller passes the raw `services` rows.
+  const services = useMemo(
+    () => allServices.filter((s) => !isServiceDiscontinued(s.slug)),
+    [allServices]
+  );
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<ServiceCategory | 'all'>('all');
 
@@ -182,7 +180,7 @@ export function ServicesFilter({ services }: { services: Service[] }) {
             inputMode="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Caută serviciu (ex. cazier, carte funciară, firmă)…"
+            placeholder="Caută serviciu (ex. carte funciară, cadastru, firmă)…"
             aria-label="Caută serviciu"
             className="h-12 w-full rounded-xl border border-neutral-200 bg-white pl-12 pr-11 text-[15px] text-secondary-900 shadow-sm outline-none placeholder:text-neutral-400 focus:border-primary-400 focus:ring-2 focus:ring-primary-100"
           />

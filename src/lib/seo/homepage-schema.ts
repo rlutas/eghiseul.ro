@@ -13,13 +13,13 @@ interface HomepageFaq {
   answer: string;
 }
 
+// Only services eGhișeul.ro still obtains. The discontinued ones
+// (src/lib/services/discontinued.ts) must not appear as offered services.
 const FEATURED_SERVICES: [name: string, slug: string][] = [
-  ['Cazier judiciar online', 'cazier-judiciar'],
-  ['Cazier fiscal online', 'cazier-fiscal'],
-  ['Certificat constatator online', 'certificat-constatator'],
   ['Extras de carte funciară', 'extras-carte-funciara'],
-  ['Certificat de integritate comportamentală', 'certificat-integritate'],
-  ['Cazier auto online', 'cazier-auto'],
+  ['Extras de plan cadastral', 'extras-plan-cadastral'],
+  ['Identificare imobil', 'identificare-imobil'],
+  ['Certificat constatator online', 'certificat-constatator'],
 ];
 
 export function buildHomepageGraph(faqs: HomepageFaq[]) {
@@ -35,8 +35,8 @@ export function buildHomepageGraph(faqs: HomepageFaq[]) {
         logo: { '@type': 'ImageObject', url: ORGANIZATION.logo },
         image: `${BASE_URL}/og/default.png`,
         description:
-          'Platformă online pentru obținerea de documente în România: cazier judiciar, ' +
-          'cazier fiscal, certificat constatator, extras de carte funciară și altele. Rapid, legal, fără cozi.',
+          'Platformă online pentru obținerea de documente în România: extras de carte funciară, ' +
+          'extras de plan cadastral, certificat constatator și altele. Rapid, legal, fără cozi.',
         vatID: ORGANIZATION.cui,
         taxID: ORGANIZATION.cui,
         identifier: ORGANIZATION.regCom,

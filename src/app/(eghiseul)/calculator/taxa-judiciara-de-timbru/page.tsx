@@ -177,7 +177,7 @@ export default function Page() {
       </p>
       <p>
         Dacă ai nevoie să verifici antecedentele penale înainte de o reabilitare judecătorească sau pentru
-        un dosar, poți comanda online un{' '}
+        un dosar, vezi ce arată și cum se cere un{' '}
         <Link href="/servicii/cazier-judiciar-online/">cazier judiciar</Link>. Pentru alte estimări utile,
         vezi și calculatorul de{' '}
         <Link href="/calculator/reabilitare/">termen de reabilitare</Link>.

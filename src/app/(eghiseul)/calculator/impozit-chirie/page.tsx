@@ -178,9 +178,8 @@ export default function Page() {
         <Link href="/calculator/dividende/">calculatorul de impozit pe dividende</Link> (care intră
         în același plafon CASS) sau{' '}
         <Link href="/calculator/salariu/">calculatorul de salariu net/brut</Link>. Pentru
-        formalități precum dovada de bună reputație la administrarea unor proprietăți, poți obține
-        rapid{' '}
-        <Link href="/servicii/cazier-judiciar-online/">cazierul judiciar online</Link>.
+        formalități precum dovada de bună reputație la administrarea unor proprietăți, vezi{' '}
+        <Link href="/servicii/cazier-judiciar-online/">ghidul despre cazierul judiciar</Link>.
       </p>
 
       <p className="text-sm text-neutral-500">
