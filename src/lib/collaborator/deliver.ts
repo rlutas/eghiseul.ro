@@ -12,6 +12,7 @@ import { createAdminClient } from '@/lib/supabase/admin';
 import { sendEmail } from '@/lib/email/resend';
 import { renderDocumentReadyEmail } from '@/lib/email/templates/document-ready';
 import { appBaseForOrder, brandForOrder } from '@/lib/brand/for-order';
+import { countCollaboratorDeletions, deliveryEmailKey } from '@/lib/collaborator/delete-upload';
 
 export interface DeliverResult {
   ok: boolean;
@@ -74,7 +75,8 @@ export async function deliverCollaboratorResult(orderId: string): Promise<Delive
         subject: mail.subject,
         html: mail.html,
         text: mail.text,
-        idempotencyKey: `collaborator-deliver-${orderId}`,
+        // A removed (wrong) document starts a new round, so the correct one is emailed.
+        idempotencyKey: deliveryEmailKey(orderId, await countCollaboratorDeletions(supabase, orderId)),
       });
     } catch (err) {
       // Email failure must not block the status update — operator can re-deliver.

@@ -9,6 +9,7 @@ import { taxaLivrareDirecta } from '@/lib/ancpi/taxe-eliberare';
 import { cereriForOrderSlug, type OrderForCereri } from '@/lib/ancpi/cereri-for-order';
 import { cerereDateRo } from '@/lib/ancpi/cerere-date';
 import { SUPPLIER_ANCPI } from '@/lib/admin/supplier-costs';
+import { deleteCollaboratorUpload } from '@/lib/collaborator/delete-upload';
 
 /**
  * CF obținut ONLINE, pe loc: colaboratorul sare peste „Am depus cererea la
@@ -195,5 +196,52 @@ export async function POST(
   } catch (error) {
     console.error('[collaborator] upload-pdf error:', error);
     return NextResponse.json({ success: false, error: 'Eroare la încărcarea documentului' }, { status: 500 });
+  }
+}
+
+/**
+ * DELETE ?docId=<uuid> — the collaborator removes a PDF he uploaded by mistake
+ * (only his own uploads; see lib/collaborator/delete-upload.ts for the rules).
+ */
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const supabase = await createClient();
+    const { id: orderId } = await params;
+
+    const { data: { user }, error: authError } = await supabase.auth.getUser();
+    if (authError || !user) {
+      return NextResponse.json({ success: false, error: 'Authentication required' }, { status: 401 });
+    }
+    try {
+      await requireCollaboratorForOrder(user.id, orderId);
+    } catch (error) {
+      if (error instanceof Response) return error;
+      throw error;
+    }
+    if (!(await checkPermission(user.id, 'orders.pdf_upload'))) {
+      return NextResponse.json({ success: false, error: 'Insufficient permissions' }, { status: 403 });
+    }
+
+    const docId = request.nextUrl.searchParams.get('docId');
+    if (!docId) {
+      return NextResponse.json({ success: false, error: 'docId lipsește' }, { status: 400 });
+    }
+
+    const result = await deleteCollaboratorUpload({
+      orderId,
+      docId,
+      actor: user.email ?? 'colaborator',
+      uploaderId: user.id,
+    });
+    if (!result.ok) {
+      return NextResponse.json({ success: false, error: result.error }, { status: result.status });
+    }
+    return NextResponse.json({ success: true, data: { reverted: !!result.reverted } });
+  } catch (error) {
+    console.error('[collaborator] delete upload error:', error);
+    return NextResponse.json({ success: false, error: 'Eroare la ștergerea documentului' }, { status: 500 });
   }
 }

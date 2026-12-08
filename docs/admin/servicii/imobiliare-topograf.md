@@ -78,6 +78,7 @@ singur la el, în caseta „Note pe comandă”, sub datele lucrării.
   - **„Acte trimise de client”** (în „Date pentru lucrare”): pozele/PDF-urile încărcate de client la comandă (extras CF vechi, titlu, contract).
   - **Statusul**: În lucru · Depusă la OCPI · Blocată — instituția indisponibilă (termenul pe pauză) · Problemă — necesare informații de la client (obligatoriu ce lipsește; comanda intră în „Așteptare client”, echipa îl contactează) · Documentul este eliberat · Finalizată · Livrată, încarcă document suplimentar.
   - **„Încarcă PDF și trimite clientului”**: documentul pleacă pe email, statusul se schimbă singur.
+  - **Document încărcat greșit** (din 08.12.2026): în cardul „Documente”, lângă fișierul tău, apasă **„Șterge”**, apoi **„Da, șterge”**. Clientul nu-l mai vede; dacă era singurul document, comanda revine „În procesare”. Încarcă apoi documentul corect: clientul primește din nou emailul. Poți șterge doar ce ai încărcat tu, iar ștergerea rămâne în istoricul comenzii.
 - **Decont** și **Tarife**: ce i se datorează și grila ANCPI.
 - **Parola internă**: angajatul lui intră pe contul lui cu o parolă separată pentru paginile private.
 

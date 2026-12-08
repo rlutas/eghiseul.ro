@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { ArrowLeft, Upload, CheckCircle2, FileText } from 'lucide-react';
+import { ArrowLeft, Upload, CheckCircle2, FileText, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { findStatusLabel } from '@/lib/admin/status-options';
 import { usePreviewAs, withPreview } from '@/lib/collaborator/preview';
@@ -109,6 +109,9 @@ export default function CollaboratorOrderDetail() {
   const [order, setOrder] = useState<OrderDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  // Two clicks to delete: the first arms the button, the second deletes.
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [note, setNote] = useState('');
   const [savingNote, setSavingNote] = useState(false);
   const [regNumber, setRegNumber] = useState('');
@@ -206,6 +209,28 @@ export default function CollaboratorOrderDetail() {
     } finally {
       setUploading(false);
       if (fileRef.current) fileRef.current.value = '';
+    }
+  };
+
+  const handleDeleteDoc = async (docId: string) => {
+    setDeletingId(docId);
+    try {
+      const res = await fetch(`/api/collaborator/orders/${orderId}/upload-pdf?docId=${encodeURIComponent(docId)}`, {
+        method: 'DELETE',
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.error || 'Eroare la ștergere');
+      toast.success(
+        json.data?.reverted
+          ? 'Document șters. Comanda a revenit „În procesare" — încarcă documentul corect.'
+          : 'Document șters. Clientul nu-l mai vede.'
+      );
+      await load();
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : 'Eroare la ștergere');
+    } finally {
+      setDeletingId(null);
+      setConfirmDeleteId(null);
     }
   };
 
@@ -810,6 +835,40 @@ export default function CollaboratorOrderDetail() {
                   <span className="text-xs text-green-600">livrat</span>
                 ) : (
                   <span className="text-xs text-amber-600">nelivrat</span>
+                )}
+                {d.metadata?.source === 'collaborator' && !readOnly && (
+                  confirmDeleteId === d.id ? (
+                    <span className="flex items-center gap-1">
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        className="h-7 px-2 text-xs"
+                        disabled={deletingId === d.id}
+                        onClick={() => handleDeleteDoc(d.id)}
+                      >
+                        {deletingId === d.id ? 'Se șterge...' : 'Da, șterge'}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 px-2 text-xs"
+                        disabled={deletingId === d.id}
+                        onClick={() => setConfirmDeleteId(null)}
+                      >
+                        Anulează
+                      </Button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(d.id)}
+                      className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      title="Șterge documentul încărcat greșit"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Șterge
+                    </button>
+                  )
                 )}
               </li>
             ))}
